@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #151b20;
+  --bg-charcoal: #11171b;
+  --bg-secondary: #202b31;
+  --bg-elevated: #26333a;
+  --text-primary: #e9e8e0;
+  --text-secondary: #c5cbc9;
+  --text-muted: #9fb3bf;
+  --accent-rain: #829aa8;
+  --accent-silver: #c5cbc9;
+  --accent-leaf: #788f7b;
+  --accent-sunset: #d5b68e;
+  --border-hairline: rgba(197, 203, 201, 0.14);
+  --border-active: rgba(213, 182, 142, 0.45);
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-rain: var(--accent-rain);
+  --color-mist: var(--accent-silver);
+  --color-leaf: var(--accent-leaf);
+  --color-sunset: var(--accent-sunset);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-script: var(--font-caveat), Georgia, cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(214, 182, 140, 0.25);
+  color: #e9e8e0;
+}
+
+/* Restrained 56px technical grid */
+.bg-calm-grid {
+  background-image:
+    linear-gradient(to right, rgba(130, 154, 168, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(130, 154, 168, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Lightweight fine matte grain pattern using tiled CSS radial micro-dots */
+.bg-fine-grain {
+  background-image: radial-gradient(rgba(233, 232, 224, 0.045) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Subtle architectural editorial panel (sharp edges, hairline rim) */
+.editorial-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(32, 43, 49, 0.72) 0%,
+    rgba(17, 23, 27, 0.9) 100%
+  );
+  border: 1px solid var(--border-hairline);
+}
+
+/* Tactile dashed architectural hairline border (inspired by print/editorial layouts) */
+.border-dashed-subtle {
+  border-color: rgba(197, 203, 201, 0.2);
+  border-style: dashed;
+}
+
+@keyframes pulse-subtle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-status-dot {
+  animation: pulse-subtle 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-status-dot {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-sunset);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #151b20;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #263540;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334756;
+}
