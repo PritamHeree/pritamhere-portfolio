@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/resume/:path*",
+        headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
+      },
     ];
   },
 };

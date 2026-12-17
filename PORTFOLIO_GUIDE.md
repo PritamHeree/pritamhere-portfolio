@@ -16,6 +16,10 @@ Edit `src/data/skills.ts`:
 Edit `src/data/research.ts`:
 - Update `researchInterests` and `researchStudies`, or add confirmed peer-reviewed publications when verified (never label unpublished drafts as accepted).
 
+## 4. Update Series Sections (Premiere Intro, Viewer Profiles, Seasons, Top Picks, Skill Evidence)
+Edit `src/data/series.ts`:
+- Update `viewerProfiles`, `seriesSeasons`, `topPicks`, `skillEvidence`, and `introSlides`.
+
 ## 3. Add or Update Projects (Including Urochithi.me)
 Edit `src/data/projects.ts`:
 - Update the `urochithi-me` entry with verified problem statement, architecture, features, technologies, and results once live (and set `isPendingRelease: false`).

@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { AlertCircle, ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2, ExternalLink, RotateCcw } from "lucide-react";
 import { profile } from "@/data/profile";
 import { KakashiMotif } from "@/components/KakashiMotif";
 import { SlotText } from "@/components/SlotText";
@@ -126,15 +126,26 @@ export function Footer() {
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
               <p className="font-mono text-[11px] tracking-[0.2em] text-[#3F4E59] uppercase">
-                FINALE // {profile.terminalPrompt}
+                TO BE CONTINUED // {profile.terminalPrompt}
               </p>
               <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl leading-tight font-semibold tracking-tight text-[#151B20] sm:text-4xl">
-                You made it to the bottom.
+                You made it to the finale.
               </h2>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#2C3942]">
-                Appreciate you taking the time. Open to thoughtful engineering
-                conversations, AI/ML research discussions, and collaborative builds.
+                Appreciate you watching through. Open to thoughtful software
+                engineering, AI/ML research discussions, and collaborative builds.
               </p>
+              <button
+                type="button"
+                onClick={() => {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  window.dispatchEvent(new CustomEvent("pritam-replay-series"));
+                }}
+                className="mt-5 inline-flex w-fit items-center gap-2 border border-[#151B20]/25 bg-white/70 px-3.5 py-2 font-mono text-[11px] font-semibold tracking-wider text-[#151B20] uppercase transition hover:border-[#151B20] hover:bg-white"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Replay Premiere Intro</span>
+              </button>
             </div>
 
             <div className="mt-8 flex items-center gap-4">

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Caveat, Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Bebas_Neue, Caveat, Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionPrimitives";
+import { SmoothScrollProvider } from "@/hooks/smoothScroll";
 import { BackgroundEffects } from "@/components/BackgroundEffects";
 import { ScrollRingButton } from "@/components/ScrollRingButton";
 import { CustomCursor } from "@/components/CustomCursor";
@@ -9,6 +10,13 @@ import { AmbientSpotlight } from "@/components/AmbientSpotlight";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { profile } from "@/data/profile";
+
+const bebasNeue = Bebas_Neue({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-bebas",
+  display: "swap",
+});
 
 const caveat = Caveat({
   subsets: ["latin"],
@@ -108,7 +116,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${caveat.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${caveat.variable} ${bebasNeue.variable}`}
     >
       <body className="min-h-screen bg-[#151B20] text-[#E9E8E0] antialiased">
         <script
@@ -116,23 +124,25 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <MotionProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:rounded-[2px] focus:bg-[#D5B68E] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#151B20]"
-          >
-            Skip to main content
-          </a>
-          <ScrollRingButton />
-          <AmbientSpotlight />
-          <CustomCursor />
-          <BackgroundEffects />
-          <div className="relative flex min-h-screen flex-col">
-            <Navbar />
-            <div id="main-content" className="flex-1">
-              {children}
+          <SmoothScrollProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:rounded-[2px] focus:bg-[#D5B68E] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#151B20]"
+            >
+              Skip to main content
+            </a>
+            <ScrollRingButton />
+            <AmbientSpotlight />
+            <CustomCursor />
+            <BackgroundEffects />
+            <div className="relative flex min-h-screen flex-col">
+              <Navbar />
+              <div id="main-content" className="relative z-10 flex-1">
+                {children}
+              </div>
+              <Footer />
             </div>
-            <Footer />
-          </div>
+          </SmoothScrollProvider>
         </MotionProvider>
       </body>
     </html>

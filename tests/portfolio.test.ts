@@ -7,6 +7,12 @@ import { profile } from "../src/data/profile.ts";
 import { projects, featuredProject } from "../src/data/projects.ts";
 import { skillCategories } from "../src/data/skills.ts";
 import { researchInterests, researchStudies } from "../src/data/research.ts";
+import {
+  viewerProfiles,
+  seriesSeasons,
+  topPicks,
+  introSlides,
+} from "../src/data/series.ts";
 import { educationRecord, experienceItems } from "../src/data/experience.ts";
 import { achievements } from "../src/data/achievements.ts";
 import { blogPosts, publishedBlogPosts } from "../src/data/blog.ts";
@@ -70,6 +76,20 @@ test("research studies avoid claiming peer-reviewed publication acceptance", () 
       false
     );
   }
+});
+
+test("series configuration uses verified projects without fabricated claims", () => {
+  assert.ok(viewerProfiles.length >= 4);
+  assert.ok(seriesSeasons.length >= 3);
+  assert.ok(topPicks.length >= 6);
+  assert.ok(introSlides.length >= 4);
+  const seriesJson = JSON.stringify({
+    viewerProfiles,
+    seriesSeasons,
+    topPicks,
+    introSlides,
+  });
+  assert.equal(/\[Editable|\[ADD|Sushmita/i.test(seriesJson), false);
 });
 
 test("unpublished blog drafts remain private and never leak into publishedBlogPosts", () => {

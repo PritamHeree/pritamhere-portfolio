@@ -3,14 +3,31 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, Download, FileText, Sparkles, X } from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import {
+  ArrowDown,
+  Download,
+  FileText,
+  Play,
+  SlidersHorizontal,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { profile } from "@/data/profile";
+import { projects } from "@/data/projects";
 import { ProfileImage } from "@/components/ProfileImage";
 import { MagneticButton } from "@/components/MagneticButton";
 import { QuietOrbitFallback } from "@/components/QuietOrbit";
 import { SlotText } from "@/components/SlotText";
-import { IntroCurtain } from "@/components/IntroCurtain";
+import { SeriesMark } from "@/components/Poster";
+import { useFinePointer } from "@/hooks/useMedia";
 
 const QuietOrbit = dynamic(
   () => import("@/components/QuietOrbit").then((mod) => mod.QuietOrbitCanvas),
@@ -20,9 +37,50 @@ const QuietOrbit = dynamic(
   }
 );
 
-export function Hero() {
+interface HeroProps {
+  onPlayIntro?: () => void;
+  onOpenResume?: () => void;
+  onSwitchProfile?: () => void;
+  viewerName?: string;
+}
+
+const FLOATING_CHIPS = [
+  {
+    text: "AIUB · B.Sc. CSE",
+    sub: "Dhaka, Bangladesh",
+    pos: "-top-2 right-2",
+    depth: 14,
+  },
+  {
+    text: "NLP · XAI · LLMs",
+    sub: "Research Focus",
+    pos: "top-1/3 -left-6",
+    depth: -12,
+  },
+  {
+    text: "Next.js · Python · PyTorch",
+    sub: `${projects.length} Public Builds`,
+    pos: "bottom-32 -right-5",
+    depth: 10,
+  },
+];
+
+export function Hero({
+  onPlayIntro,
+  onOpenResume,
+  onSwitchProfile,
+  viewerName,
+}: HeroProps) {
   const [noteOpen, setNoteOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const finePointer = useFinePointer();
+
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const px = useSpring(mx, { stiffness: 70, damping: 20 });
+  const py = useSpring(my, { stiffness: 70, damping: 20 });
+  const chipBaseX = useTransform(px, [-1, 1], [1, -1]);
+  const chipBaseY = useTransform(py, [-1, 1], [1, -1]);
 
   const pulseOrbit = () => {
     window.dispatchEvent(new CustomEvent("quiet-orbit-pulse"));
@@ -38,18 +96,35 @@ export function Hero() {
   }, [noteOpen]);
 
   return (
-    <>
-      <IntroCurtain />
-      <section
-        aria-labelledby="hero-heading"
-        className="relative pt-10 pb-12 sm:pt-16 sm:pb-16"
-      >
+    <section
+      aria-labelledby="hero-heading"
+      onPointerMove={(e) => {
+        if (!finePointer || prefersReducedMotion) return;
+        mx.set((e.clientX / window.innerWidth) * 2 - 1);
+        my.set((e.clientY / window.innerHeight) * 2 - 1);
+      }}
+      className="relative mx-auto max-w-6xl px-5 pt-10 pb-12 sm:px-8 sm:pt-14 sm:pb-16 lg:px-10"
+    >
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-        {/* LEFT COLUMN: Exact Editorial Typography & Narrative Hierarchy */}
+        {/* LEFT COLUMN: Editorial Billboard Hierarchy */}
         <div className="lg:col-span-7">
-          {/* 1. Small Introductory Label (Discipline + Location) */}
+          <div className="mb-3 flex flex-wrap items-center gap-4">
+            <SeriesMark />
+            {viewerName && onSwitchProfile ? (
+              <button
+                type="button"
+                onClick={onSwitchProfile}
+                className="inline-flex items-center gap-1.5 border border-[rgba(197,203,201,0.22)] bg-[#202B31]/75 px-2.5 py-1 font-mono text-[10.5px] text-[#C5CBC9] transition hover:border-[#D5B68E] hover:text-[#D5B68E]"
+              >
+                <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
+                <span>Lens: {viewerName}</span>
+              </button>
+            ) : null}
+          </div>
+
+          {/* 1. Discipline & Location Label */}
           <motion.div
-            initial={{ opacity: 0.9, y: 8 }}
+            initial={{ opacity: 0.92, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="flex items-start gap-3 font-mono text-[11px] leading-snug tracking-[0.18em] text-[#9FB3BF] uppercase sm:text-xs"
@@ -63,15 +138,15 @@ export function Hero() {
             </div>
           </motion.div>
 
-          {/* 2. Primary Heading — DEBABRATA PRITAM (No trailing punctuation) */}
+          {/* 2. Primary Heading — DEBABRATA PRITAM (No trailing full stop) */}
           <motion.h1
             id="hero-heading"
             initial={{ opacity: 0.95, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 font-[family-name:var(--font-display)] text-5xl leading-[0.95] font-bold tracking-[-0.03em] text-[#E9E8E0] sm:text-6xl lg:text-7xl"
+            className="mt-5 font-[family-name:var(--font-display)] text-5xl leading-[0.94] font-bold tracking-[-0.03em] text-[#E9E8E0] sm:text-6xl lg:text-7xl"
           >
-            <span className="block">DEBABRATA</span>
+            <span className="shimmer-cinema block">DEBABRATA</span>
             <span className="mt-1 block text-[#C5CBC9]">PRITAM</span>
           </motion.h1>
 
@@ -95,7 +170,7 @@ export function Hero() {
             {profile.brandStatement}
           </motion.p>
 
-          {/* 5. Supporting Description & Focus Line */}
+          {/* 5. Supporting Description */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -110,39 +185,63 @@ export function Hero() {
             </p>
           </motion.div>
 
-          {/* 6. Primary CTAs with Slot-Roll Labels */}
+          {/* 6. Streaming Billboard Actions */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+            className="mt-9 flex flex-wrap items-center gap-3.5"
           >
+            {onPlayIntro ? (
+              <MagneticButton>
+                <button
+                  type="button"
+                  onClick={onPlayIntro}
+                  data-cursor="play"
+                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] bg-[#E9E8E0] px-6 py-3.5 font-mono text-xs font-bold tracking-[0.14em] text-[#151B20] uppercase transition-colors hover:bg-[#D5B68E]"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                  <SlotText>Play Intro</SlotText>
+                </button>
+              </MagneticButton>
+            ) : null}
+
             <MagneticButton>
               <Link
                 href="/projects"
-                className="group/slot inline-flex items-center gap-3 rounded-[2px] bg-[#D5B68E] px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#151B20] uppercase transition-colors hover:bg-[#E9E8E0]"
+                className="group/slot inline-flex items-center gap-2.5 rounded-[2px] bg-[#D5B68E] px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#151B20] uppercase transition-colors hover:bg-[#E9E8E0]"
               >
                 <SlotText>Explore My Work</SlotText>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform group-hover/slot:translate-x-1"
-                  aria-hidden="true"
-                />
               </Link>
             </MagneticButton>
 
-            <MagneticButton>
-              <a
-                href={profile.resume.href}
-                download={profile.resume.filename}
-                className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[rgba(197,203,201,0.3)] bg-[#202B31]/80 px-6 py-3.5 font-mono text-xs font-medium tracking-[0.14em] text-[#E9E8E0] uppercase transition-colors hover:border-[#D5B68E] hover:text-[#D5B68E]"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <SlotText>Download Resume</SlotText>
-              </a>
-            </MagneticButton>
+            {onOpenResume ? (
+              <MagneticButton>
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  data-cursor="view"
+                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[rgba(197,203,201,0.3)] bg-[#202B31]/80 px-5 py-3.5 font-mono text-xs font-medium tracking-[0.14em] text-[#E9E8E0] uppercase transition-colors hover:border-[#D5B68E] hover:text-[#D5B68E]"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  <SlotText>Download Resume</SlotText>
+                </button>
+              </MagneticButton>
+            ) : (
+              <MagneticButton>
+                <a
+                  href={profile.resume.href}
+                  download={profile.resume.filename}
+                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[rgba(197,203,201,0.3)] bg-[#202B31]/80 px-5 py-3.5 font-mono text-xs font-medium tracking-[0.14em] text-[#E9E8E0] uppercase transition-colors hover:border-[#D5B68E] hover:text-[#D5B68E]"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  <SlotText>Download Resume</SlotText>
+                </a>
+              </MagneticButton>
+            )}
           </motion.div>
 
-          {/* 7. Subtle Hairline Metadata & Social Row */}
+          {/* 7. Social & Affiliation Metadata Row */}
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[rgba(197,203,201,0.14)] pt-6 font-mono text-xs">
             {profile.socials.map((social) => (
               <a
@@ -162,13 +261,27 @@ export function Hero() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Framed Portrait + Desktop Quiet Orbit + Spatial Controls */}
+        {/* RIGHT COLUMN: Framed Portrait + Quiet Orbit 3D + Floating Telemetry Chips */}
         <div className="relative lg:col-span-5">
           <div className="relative mx-auto max-w-[440px] py-4">
             <QuietOrbit />
             <ProfileImage variant="hero" priority />
 
-            {/* Tactile Desktop Artifacts (Hidden on small mobile to preserve clarity) */}
+            {/* Floating Desktop Parallax Info Chips */}
+            {FLOATING_CHIPS.map((chip, idx) => (
+              <ParallaxChip
+                key={chip.text}
+                text={chip.text}
+                sub={chip.sub}
+                pos={chip.pos}
+                depth={chip.depth}
+                index={idx}
+                baseX={chipBaseX}
+                baseY={chipBaseY}
+              />
+            ))}
+
+            {/* Tactile Desktop Artifacts */}
             <div className="mt-3 hidden flex-wrap items-center justify-between gap-2.5 md:flex">
               <button
                 type="button"
@@ -198,12 +311,12 @@ export function Hero() {
       </div>
 
       {/* Subtle Scroll Cue */}
-      <div className="mt-10 hidden justify-center md:flex">
+      <div className="mt-8 hidden justify-center md:flex">
         <a
-          href="#identity"
+          href="#episodes"
           className="group/slot inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[#9FB3BF] uppercase transition-colors hover:text-[#D5B68E]"
         >
-          <SlotText>Keep Exploring</SlotText>
+          <SlotText>Start Series</SlotText>
           <ArrowDown
             className={`h-3.5 w-3.5 text-[#D5B68E] ${
               prefersReducedMotion ? "" : "animate-bounce"
@@ -221,7 +334,7 @@ export function Hero() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setNoteOpen(false)}
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[130] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
             aria-label="Personal reflection note"
@@ -266,6 +379,43 @@ export function Hero() {
         ) : null}
       </AnimatePresence>
     </section>
-    </>
+  );
+}
+
+type MotionNumber = ReturnType<typeof useTransform<number, number>>;
+
+function ParallaxChip({
+  text,
+  sub,
+  pos,
+  depth,
+  index,
+  baseX,
+  baseY,
+}: {
+  text: string;
+  sub: string;
+  pos: string;
+  depth: number;
+  index: number;
+  baseX: MotionNumber;
+  baseY: MotionNumber;
+}) {
+  const x = useTransform(baseX, (v) => v * depth);
+  const y = useTransform(baseY, (v) => v * depth);
+
+  return (
+    <motion.div
+      style={{ x, y }}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.45 + index * 0.12 }}
+      className={`pointer-events-none absolute z-20 hidden border border-[rgba(197,203,201,0.24)] bg-[#11171B]/90 px-3 py-2 backdrop-blur-md xl:block ${pos}`}
+    >
+      <p className="font-mono text-[11px] font-semibold text-[#E9E8E0]">{text}</p>
+      <p className="font-mono text-[9.5px] tracking-wider text-[#D5B68E] uppercase">
+        {sub}
+      </p>
+    </motion.div>
   );
 }
