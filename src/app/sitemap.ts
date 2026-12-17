@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about",
     "/projects",
+    "/research",
     "/experience",
     "/hackathons",
     "/blog",

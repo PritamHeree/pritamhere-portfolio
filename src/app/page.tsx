@@ -6,6 +6,7 @@ import { PageShell, Reveal } from "@/components/MotionPrimitives";
 import { SlotText } from "@/components/SlotText";
 import { profile } from "@/data/profile";
 import { skillCategories } from "@/data/skills";
+import { researchInterests, researchStudies } from "@/data/research";
 import { experienceItems } from "@/data/experience";
 
 export default function HomePage() {
@@ -14,7 +15,7 @@ export default function HomePage() {
       {/* 1. Asymmetric Editorial Hero + Quiet Orbit + Spatial Note */}
       <Hero />
 
-      {/* 2. Concise Bio & Dashed Core Toolkit (No Redundant Philosophy Walls) */}
+      {/* 2. Concise Builder Bio + Core Toolkit + Research Pillars */}
       <Reveal>
         <section
           id="identity"
@@ -45,10 +46,10 @@ export default function HomePage() {
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
                 <Link
-                  href="/experience"
+                  href="/research"
                   className="group/slot inline-flex items-center gap-2 text-[#9FB3BF] hover:text-[#D5B68E]"
                 >
-                  <SlotText>Education &amp; Focus</SlotText>
+                  <SlotText>Research Agenda</SlotText>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
@@ -75,13 +76,40 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+
+          {/* Research Focus Strip */}
+          <div className="mt-10 border-t border-dashed border-[rgba(197,203,201,0.16)] pt-8">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="font-mono text-[11px] tracking-[0.16em] text-[#9FB3BF] uppercase">
+                (Research Interests · {researchStudies.length} Active Studies)
+              </p>
+              <Link
+                href="/research"
+                className="group/slot inline-flex items-center gap-1.5 font-mono text-xs text-[#D5B68E] hover:text-[#E9E8E0]"
+              >
+                <SlotText>Explore Research</SlotText>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {researchInterests.map((interest) => (
+                <Link
+                  key={interest.id}
+                  href="/research"
+                  className="border border-[rgba(197,203,201,0.18)] bg-[#202B31]/65 px-3 py-1.5 font-mono text-xs text-[#E9E8E0] transition-colors hover:border-[#D5B68E] hover:text-[#D5B68E]"
+                >
+                  {interest.name}
+                </Link>
+              ))}
+            </div>
+          </div>
         </section>
       </Reveal>
 
       {/* 3. Selected Work Spread + Monochrome-to-Warmth Interactive Index */}
       <DualPolarityShowcase />
 
-      {/* 4. Minimalist Milestones Ledger */}
+      {/* 4. Minimalist Milestones & Contact Invitation */}
       <Reveal>
         <section
           aria-labelledby="milestones-heading"
@@ -112,7 +140,14 @@ export default function HomePage() {
                 href="/hackathons"
                 className="group/slot inline-flex items-center gap-1.5 text-[#9FB3BF] hover:text-[#D5B68E]"
               >
-                <SlotText>Hackathons</SlotText>
+                <SlotText>Competitions</SlotText>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/contact"
+                className="group/slot inline-flex items-center gap-1.5 text-[#E9E8E0] hover:text-[#D5B68E]"
+              >
+                <SlotText>Get in Touch</SlotText>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>

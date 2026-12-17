@@ -13,7 +13,7 @@ export default function ExperiencePage() {
   return (
     <PageShell className="py-12 sm:py-16">
       <CommandHeader
-        index="03"
+        index="04"
         command="cat ~/experience"
         title="Experience & Education"
         subtitle="My continuous learning journey across Computer Science at AIUB, independent AI/ML exploration, and software engineering projects."

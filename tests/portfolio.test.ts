@@ -6,6 +6,7 @@ import path from "node:path";
 import { profile } from "../src/data/profile.ts";
 import { projects, featuredProject } from "../src/data/projects.ts";
 import { skillCategories } from "../src/data/skills.ts";
+import { researchInterests, researchStudies } from "../src/data/research.ts";
 import { educationRecord, experienceItems } from "../src/data/experience.ts";
 import { achievements } from "../src/data/achievements.ts";
 import { blogPosts, publishedBlogPosts } from "../src/data/blog.ts";
@@ -13,6 +14,7 @@ import { validateContactPayload } from "../src/lib/contactValidation.ts";
 
 test("profile data matches verified identity and assets exist on disk", () => {
   assert.equal(profile.fullName, "Debabrata Pritam");
+  assert.equal(profile.fullName.endsWith("."), false);
   assert.equal(profile.brandStatement, "CALM IN CHAOS.");
   assert.equal(
     profile.supportingStatement,
@@ -20,6 +22,9 @@ test("profile data matches verified identity and assets exist on disk", () => {
   );
   assert.equal(profile.location, "Dhaka, Bangladesh");
   assert.ok(fs.existsSync(path.join(process.cwd(), "public", profile.photo.src)));
+  assert.ok(
+    fs.existsSync(path.join(process.cwd(), "public", profile.photo.neutralSrc))
+  );
   const pdfPath = path.join(process.cwd(), "public", profile.resume.href);
   assert.ok(fs.existsSync(pdfPath));
   const pdfText = fs.readFileSync(pdfPath, "latin1");
@@ -39,6 +44,8 @@ test("featured project is Urochithi.me and no raw developer bracket placeholders
     profile,
     projects,
     skillCategories,
+    researchInterests,
+    researchStudies,
     educationRecord,
     experienceItems,
     achievements,
@@ -50,6 +57,19 @@ test("featured project is Urochithi.me and no raw developer bracket placeholders
     false,
     "Public data should not expose raw [Editable] or [ADD VERIFIED] bracket markers"
   );
+});
+
+test("research studies avoid claiming peer-reviewed publication acceptance", () => {
+  assert.ok(researchInterests.length >= 6);
+  assert.ok(researchStudies.length >= 2);
+  for (const study of researchStudies) {
+    assert.equal(
+      /\b(published in|accepted at|ieee|neurips|icml|cvpr)\b/i.test(
+        study.currentStatus
+      ),
+      false
+    );
+  }
 });
 
 test("unpublished blog drafts remain private and never leak into publishedBlogPosts", () => {

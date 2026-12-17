@@ -43,13 +43,13 @@ export const projects: Project[] = [
       "Personal web platform and custom domain infrastructure configured on GitHub Pages.",
     category: "Full-Stack Development",
     featured: true,
-    status: "Custom Domain Configured · Active Build",
+    status: "Custom Domain Configured · Deployment Pending",
     isPendingRelease: true,
     summary:
-      "Urochithi.me is my flagship web initiative connecting custom DNS routing (`CNAME: urochithi.me`) with GitHub Pages edge delivery (`PritamHeree.github.io`) as the primary home for upcoming releases.",
+      "Urochithi.me is my flagship domain-backed web initiative. Direct inspection of PritamHeree/PritamHeree.github.io confirms the configured CNAME (`urochithi.me`) and initial GitHub Pages pipeline while the public web application is still awaiting deployment.",
     overview: [
-      "Urochithi.me serves as the flagship web address for my engineering releases, built cleanly on custom DNS domain routing (`CNAME: urochithi.me`) inside `PritamHeree/PritamHeree.github.io`.",
-      "Repository configuration and domain plumbing are live while the full interactive application layer continues active iteration.",
+      "Direct verification of `PritamHeree/PritamHeree.github.io` confirms a clean GitHub Pages setup containing `README.md` (`# PritamHeree.github.io`) and `CNAME` (`urochithi.me`), with GitHub Pages deployment actions configured.",
+      "The public application bundle itself has not shipped yet, so `https://urochithi.me` currently awaits full release rather than serving an active web app.",
     ],
     problemStatement:
       "Establishing a permanent, fast-resolving custom web identity with zero hosting bloat and reliable DNS-to-Pages routing.",

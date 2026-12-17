@@ -10,7 +10,11 @@ Edit `src/data/profile.ts`:
 
 ## 2. Update Skills & Frameworks
 Edit `src/data/skills.ts`:
-- Replace the placeholder entry under `FRAMEWORKS AND LIBRARIES` (`isEditableSlot: true`) with your verified frameworks (e.g., React, Next.js, PyTorch, Scikit-Learn) and remove `isEditableSlot: true`.
+- Add or update categories under `skillCategories` keeping only tools you actively use.
+
+## 3. Update Research Interests & Studies
+Edit `src/data/research.ts`:
+- Update `researchInterests` and `researchStudies`, or add confirmed peer-reviewed publications when verified (never label unpublished drafts as accepted).
 
 ## 3. Add or Update Projects (Including Urochithi.me)
 Edit `src/data/projects.ts`:

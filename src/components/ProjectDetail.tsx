@@ -77,10 +77,14 @@ export function ProjectDetail({ project }: { project: Project }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[2px] bg-[#D6B68C] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#151B20] uppercase transition-colors hover:bg-[#E9E8E0]"
+              className="inline-flex items-center gap-2 rounded-[2px] bg-[#D5B68E] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#151B20] uppercase transition-colors hover:bg-[#E9E8E0]"
             >
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              <span>Visit Live Project</span>
+              <span>
+                {project.isPendingRelease
+                  ? "Domain (Deployment Pending)"
+                  : "Visit Live Project"}
+              </span>
             </a>
           ) : null}
 
@@ -105,14 +109,16 @@ export function ProjectDetail({ project }: { project: Project }) {
             aria-hidden="true"
           />
           <div>
-            <p className="font-mono text-xs font-semibold text-[#D6B68C]">
-              ACTIVE RELEASE PREPARATION
+            <p className="font-mono text-xs font-semibold text-[#D5B68E]">
+              DOMAIN CONFIGURED · DEPLOYMENT PENDING
             </p>
             <p className="mt-1 text-xs leading-relaxed text-[#C5C9C4]">
-              Domain routing (CNAME: urochithi.me) is verified in{" "}
-              <code className="text-[#E9E8E0]">PritamHeree/PritamHeree.github.io</code>.
-              Full product documentation and release screenshots will be published
-              here once deployment goes live.
+              Repository verification confirms{" "}
+              <code className="text-[#E9E8E0]">CNAME: urochithi.me</code> in{" "}
+              <code className="text-[#E9E8E0]">PritamHeree/PritamHeree.github.io</code>,
+              while application pages are not yet published. Real screenshots
+              and production architecture details will be added once the live
+              site ships.
             </p>
           </div>
         </div>

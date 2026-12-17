@@ -12,7 +12,7 @@ export default function HackathonsPage() {
   return (
     <PageShell className="py-12 sm:py-16">
       <CommandHeader
-        index="04"
+        index="05"
         command="cat ~/achievements"
         title="Hackathons, Competitions & Certifications"
         subtitle="Chronological ledger for verified participation, Kaggle competitions, datathons, programming contests, and certifications."

@@ -24,7 +24,7 @@ export const profile = {
   supportingStatement:
     "A quiet mind. A steady smile. An unstoppable spirit.",
   heroDescription:
-    "Exploring intelligent technologies, building meaningful digital experiences, and approaching every challenge with curiosity, patience, and determination.",
+    "Exploring intelligent technologies, building meaningful digital experiences, and moving forward through every challenge with curiosity and a smile.",
   heroFocusLine:
     "Interested in NLP, Explainable AI, Trustworthy AI, and modern software engineering.",
   philosophySignOff: "CALM IN CHAOS · THE JOURNEY CONTINUES",
@@ -37,6 +37,7 @@ export const profile = {
 
   photo: {
     src: "/images/debabrata-pritam-studio.jpg",
+    neutralSrc: "/images/debabrata-pritam-neutral.jpg",
     alt: "Debabrata Pritam — Aspiring AI/ML Engineer and Full-Stack Developer",
     width: 1024,
     height: 948,

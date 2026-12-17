@@ -168,15 +168,15 @@ export function Hero() {
             <QuietOrbit />
             <ProfileImage variant="hero" priority />
 
-            {/* Tactile Desktop Artifact (Hidden on small mobile to preserve clarity) */}
-            <div className="mt-3 hidden items-center justify-between gap-3 md:flex">
+            {/* Tactile Desktop Artifacts (Hidden on small mobile to preserve clarity) */}
+            <div className="mt-3 hidden flex-wrap items-center justify-between gap-2.5 md:flex">
               <button
                 type="button"
                 onClick={() => setNoteOpen(true)}
                 aria-label="Open personal engineering reflection note"
-                className="group inline-flex items-center gap-2.5 border border-[rgba(213,182,142,0.45)] bg-[#11171B]/95 px-3.5 py-2 font-mono text-[11px] text-[#E9E8E0] shadow-lg backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#D5B68E] hover:text-[#D5B68E]"
+                className="group inline-flex items-center gap-2 border border-[rgba(213,182,142,0.45)] bg-[#11171B]/95 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#E9E8E0] shadow-lg backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#D5B68E] hover:text-[#D5B68E]"
               >
-                <FileText className="h-3.5 w-3.5 text-[#D5B68E]" aria-hidden="true" />
+                <FileText className="h-3.5 w-3.5 shrink-0 text-[#D5B68E]" aria-hidden="true" />
                 <span>NOTE // 01</span>
                 <span className="text-[#9FB3BF] group-hover:text-[#D5B68E]">
                   Read ethos
@@ -187,9 +187,9 @@ export function Hero() {
                 type="button"
                 onClick={pulseOrbit}
                 aria-label="Send rotational pulse to The Quiet Orbit 3D rings"
-                className="group inline-flex items-center gap-2 border border-[rgba(130,154,168,0.35)] bg-[#11171B]/90 px-3 py-2 font-mono text-[11px] text-[#9FB3BF] transition-all hover:-translate-y-0.5 hover:border-[#D5B68E] hover:text-[#D5B68E]"
+                className="group inline-flex items-center gap-2 border border-[rgba(130,154,168,0.35)] bg-[#11171B]/90 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#9FB3BF] transition-all hover:-translate-y-0.5 hover:border-[#D5B68E] hover:text-[#D5B68E]"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[#829AA8] group-hover:text-[#D5B68E]" aria-hidden="true" />
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#829AA8] group-hover:text-[#D5B68E]" aria-hidden="true" />
                 <span>ORBIT // 3D PULSE</span>
               </button>
             </div>

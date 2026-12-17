@@ -94,7 +94,8 @@ export function CommandPalette() {
     const routeItems: CommandItem[] = [
       { id: "nav-home", label: "Home", category: "Navigate", keywords: "hero calm", action: () => go("/"), icon: "home" },
       { id: "nav-about", label: "About & Philosophy", category: "Navigate", keywords: "aiub bio skills", action: () => go("/about"), icon: "user" },
-      { id: "nav-projects", label: "Projects", category: "Navigate", keywords: "urochithi work github", action: () => go("/projects"), icon: "code" },
+      { id: "nav-projects", label: "Projects", category: "Navigate", keywords: "urochithi work github schoolpro", action: () => go("/projects"), icon: "code" },
+      { id: "nav-research", label: "Research & AI Focus", category: "Navigate", keywords: "nlp explainable trustworthy llm rag", action: () => go("/research"), icon: "book" },
       { id: "nav-experience", label: "Experience & Education", category: "Navigate", keywords: "aiub timeline", action: () => go("/experience"), icon: "briefcase" },
       { id: "nav-hackathons", label: "Hackathons & Achievements", category: "Navigate", keywords: "kaggle certs", action: () => go("/hackathons"), icon: "trophy" },
       { id: "nav-blog", label: "Technical Blog", category: "Navigate", keywords: "writing notes ai", action: () => go("/blog"), icon: "book" },

@@ -180,7 +180,7 @@ export function ProjectArchitectureDiagram({ project }: { project: Project }) {
         </span>
       </div>
 
-      <div className="grid items-center gap-4 md:grid-cols-5">
+      <div className="grid items-stretch gap-3 md:grid-cols-[minmax(0,1fr)_36px_minmax(0,1fr)_36px_minmax(0,1fr)] md:items-center">
         {nodes.map((node, idx) => {
           const isActive = idx === activeIndex;
           return (

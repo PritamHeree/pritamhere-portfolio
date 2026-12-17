@@ -2,18 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { KakashiMotif } from "@/components/KakashiMotif";
 
-const SESSION_KEY = "pritam-calm-curtain-seen";
+const SESSION_KEY = "pritam-calm-curtain-v2";
 
 /**
- * Classy session-once architectural split curtain inspired by horizontal shoji/scroll openings.
- * Fast (~0.85s), skips automatically under prefers-reduced-motion or repeat visits,
- * and never blocks SEO/SSR markup underneath.
+ * Brief architectural entrance overlay:
+ * Displays minimal geometric mark + "INITIALIZING EXPERIENCE..." -> "DEBABRATA PRITAM"
+ * then parts horizontally into the dark slate canvas. Skipped under prefers-reduced-motion.
  */
 export function IntroCurtain() {
   const prefersReducedMotion = useReducedMotion();
-  const [phase, setPhase] = useState<"hidden" | "counting" | "opening">("hidden");
-  const [count, setCount] = useState(0);
+  const [phase, setPhase] = useState<
+    "hidden" | "init" | "reveal-name" | "opening"
+  >("hidden");
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -24,27 +26,15 @@ export function IntroCurtain() {
       return;
     }
 
-    const startFrame = window.requestAnimationFrame(() => setPhase("counting"));
-    const startedAt = performance.now();
-    const duration = 520;
-    let raf = 0;
-
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - startedAt) / duration);
-      setCount(Math.round(progress * 100));
-      if (progress < 1) {
-        raf = window.requestAnimationFrame(tick);
-      } else {
-        setPhase("opening");
-      }
-    };
-
-    raf = window.requestAnimationFrame(tick);
-    const doneTimer = window.setTimeout(() => setPhase("hidden"), 1250);
+    const startFrame = window.requestAnimationFrame(() => setPhase("init"));
+    const nameTimer = window.setTimeout(() => setPhase("reveal-name"), 440);
+    const openTimer = window.setTimeout(() => setPhase("opening"), 880);
+    const doneTimer = window.setTimeout(() => setPhase("hidden"), 1500);
 
     return () => {
       window.cancelAnimationFrame(startFrame);
-      window.cancelAnimationFrame(raf);
+      window.clearTimeout(nameTimer);
+      window.clearTimeout(openTimer);
       window.clearTimeout(doneTimer);
     };
   }, [prefersReducedMotion]);
@@ -52,6 +42,7 @@ export function IntroCurtain() {
   if (prefersReducedMotion || phase === "hidden") return null;
 
   const isOpening = phase === "opening";
+  const showName = phase === "reveal-name" || isOpening;
 
   return (
     <AnimatePresence>
@@ -63,30 +54,53 @@ export function IntroCurtain() {
         <motion.div
           initial={{ x: "0%" }}
           animate={{ x: isOpening ? "-100%" : "0%" }}
-          transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
-          className="relative h-full w-1/2 border-r border-[rgba(213,182,142,0.22)] bg-[#11171B]"
+          transition={{ duration: 0.62, ease: [0.76, 0, 0.24, 1] }}
+          className="h-full w-1/2 border-r border-[rgba(213,182,142,0.22)] bg-[#11171B]"
         />
 
         {/* Right Sliding Panel */}
         <motion.div
           initial={{ x: "0%" }}
           animate={{ x: isOpening ? "100%" : "0%" }}
-          transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
-          className="relative h-full w-1/2 border-l border-[rgba(213,182,142,0.22)] bg-[#11171B]"
+          transition={{ duration: 0.62, ease: [0.76, 0, 0.24, 1] }}
+          className="h-full w-1/2 border-l border-[rgba(213,182,142,0.22)] bg-[#11171B]"
         />
 
-        {/* Center Monospace Counter & Tagline */}
+        {/* Center Identity Sequence */}
         <motion.div
-          animate={{ opacity: isOpening ? 0 : 1, scale: isOpening ? 0.96 : 1 }}
-          transition={{ duration: 0.25 }}
-          className="absolute inset-0 flex flex-col items-center justify-center text-center"
+          animate={{ opacity: isOpening ? 0 : 1, scale: isOpening ? 0.97 : 1 }}
+          transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
+          className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
         >
-          <span className="font-mono text-3xl font-medium tracking-[0.18em] text-[#E9E8E0] tabular-nums sm:text-4xl">
-            {String(count).padStart(3, "0")}
-          </span>
-          <span className="mt-2 font-mono text-[11px] tracking-[0.28em] text-[#D5B68E] uppercase">
-            CALM IN CHAOS
-          </span>
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+          >
+            <KakashiMotif className="h-10 w-10" />
+          </motion.div>
+
+          <p className="mt-5 font-mono text-[11px] tracking-[0.26em] text-[#9FB3BF] uppercase">
+            {showName ? "CALM IN CHAOS" : "INITIALIZING EXPERIENCE..."}
+          </p>
+
+          <div className="mt-3 h-px w-44 overflow-hidden bg-[rgba(197,203,201,0.18)]">
+            <motion.div
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: showName ? 1 : 0.45 }}
+              transition={{ duration: 0.42, ease: [0.23, 1, 0.32, 1] }}
+              style={{ transformOrigin: "left" }}
+              className="h-full w-full bg-[#D5B68E]"
+            />
+          </div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: showName ? 1 : 0, y: showName ? 0 : 6 }}
+            transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+            className="mt-4 font-[family-name:var(--font-display)] text-2xl font-bold tracking-[0.06em] text-[#E9E8E0] sm:text-3xl"
+          >
+            DEBABRATA PRITAM
+          </motion.p>
         </motion.div>
       </div>
     </AnimatePresence>

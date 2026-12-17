@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { useReducedMotion } from "framer-motion";
 
 interface RainDrop {
@@ -42,8 +43,14 @@ interface MistCloud {
  * Automatically stops and hides canvas animation under prefers-reduced-motion.
  */
 export function BackgroundEffects() {
+  const pathname = usePathname();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  const isProjects = pathname.startsWith("/projects");
+  const isResearch = pathname.startsWith("/research");
+  const isContact = pathname.startsWith("/contact");
+  const isAbout = pathname.startsWith("/about");
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -199,30 +206,65 @@ export function BackgroundEffects() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
+      {/* Upper Calm Blue-Grey Atmosphere (Balanced & subtle per route mood) */}
       <div
-        className="absolute -top-52 left-1/2 h-[540px] w-[1100px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
+        className={`absolute -top-52 left-1/2 h-[540px] w-[1100px] -translate-x-1/2 rounded-full blur-3xl transition-opacity duration-700 ${
+          isContact ? "opacity-25" : isAbout ? "opacity-45" : "opacity-38"
+        }`}
         style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(137, 157, 169, 0.24) 0%, rgba(38, 53, 64, 0.16) 55%, transparent 78%)",
+          background: isContact
+            ? "radial-gradient(ellipse at center, rgba(213, 182, 142, 0.24) 0%, rgba(38, 53, 64, 0.14) 55%, transparent 78%)"
+            : "radial-gradient(ellipse at center, rgba(130, 154, 168, 0.24) 0%, rgba(38, 53, 64, 0.16) 55%, transparent 78%)",
         }}
       />
       <div
         className="absolute top-[38%] -left-44 h-[420px] w-[420px] rounded-full opacity-22 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(117, 139, 119, 0.24) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(120, 143, 123, 0.24) 0%, transparent 70%)",
         }}
       />
       <div
-        className="absolute -bottom-52 right-[-120px] h-[460px] w-[640px] rounded-full opacity-24 blur-3xl"
+        className={`absolute -bottom-52 right-[-120px] h-[460px] w-[640px] rounded-full blur-3xl transition-opacity duration-700 ${
+          isContact ? "opacity-42" : "opacity-24"
+        }`}
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(214, 182, 140, 0.22) 0%, rgba(137, 157, 169, 0.09) 55%, transparent 78%)",
+            "radial-gradient(ellipse at center, rgba(213, 182, 142, 0.24) 0%, rgba(130, 154, 168, 0.09) 55%, transparent 78%)",
         }}
       />
 
-      <div className="bg-calm-grid absolute inset-0 opacity-75" />
+      {/* Focused Technical Grid on Projects vs Calm Subtle Texture Elsewhere */}
+      <div
+        className={`bg-calm-grid absolute inset-0 transition-opacity duration-700 ${
+          isProjects ? "opacity-95" : "opacity-70"
+        }`}
+      />
       <div className="bg-fine-grain absolute inset-0 opacity-65" />
+
+      {/* Research Route: Subtle Vector Constellation Graph */}
+      {isResearch ? (
+        <svg
+          viewBox="0 0 1200 700"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="absolute inset-0 h-full w-full opacity-[0.14]"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <path
+            d="M140 160 L380 240 L640 150 L920 260 L1080 180 M380 240 L500 440 L820 390 L920 260"
+            stroke="#829AA8"
+            strokeWidth="1"
+            strokeDasharray="4 6"
+          />
+          <circle cx="140" cy="160" r="3" fill="#D5B68E" />
+          <circle cx="380" cy="240" r="3.5" fill="#829AA8" />
+          <circle cx="640" cy="150" r="3" fill="#788F7B" />
+          <circle cx="920" cy="260" r="3.5" fill="#D5B68E" />
+          <circle cx="500" cy="440" r="3" fill="#829AA8" />
+          <circle cx="820" cy="390" r="3" fill="#C5CBC9" />
+        </svg>
+      ) : null}
 
       <svg
         viewBox="0 0 1440 240"
@@ -233,11 +275,11 @@ export function BackgroundEffects() {
       >
         <path
           d="M0 185 C220 135, 390 190, 630 130 C830 80, 1040 160, 1250 112 C1335 94, 1395 112, 1440 124 L1440 240 L0 240 Z"
-          fill="#899DA9"
+          fill="#829AA8"
         />
         <path
           d="M0 205 C290 168, 520 206, 770 164 C1000 126, 1230 185, 1440 156 L1440 240 L0 240 Z"
-          fill="#758B77"
+          fill="#788F7B"
         />
       </svg>
 

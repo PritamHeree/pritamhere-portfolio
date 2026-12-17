@@ -15,6 +15,7 @@ const aroundHereLinks = [
   { href: "/", label: "HOME" },
   { href: "/about", label: "ABOUT" },
   { href: "/projects", label: "PROJECTS" },
+  { href: "/research", label: "RESEARCH" },
   { href: "/experience", label: "EXPERIENCE" },
   { href: "/hackathons", label: "HACKATHONS" },
   { href: "/blog", label: "BLOG" },
