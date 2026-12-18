@@ -412,9 +412,9 @@ function ParallaxChip({
   return (
     <motion.div
       style={{ x, y }}
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.45 + index * 0.12 }}
+      transition={{ duration: 0.42, delay: 0.14 + index * 0.06 }}
       className={`pointer-events-none absolute z-20 hidden border border-[rgba(197,203,201,0.24)] bg-[#11171B]/90 px-3 py-2 backdrop-blur-md xl:block ${pos}`}
     >
       <p className="font-mono text-[11px] font-semibold text-[#E9E8E0]">{text}</p>

@@ -20,25 +20,25 @@ Edit `src/data/research.ts`:
 Edit `src/data/series.ts`:
 - Update `viewerProfiles`, `seriesSeasons`, `topPicks`, `skillEvidence`, and `introSlides`.
 
-## 3. Add or Update Projects (Including Urochithi.me)
+## 5. Add or Update Projects (Including Urochithi.me)
 Edit `src/data/projects.ts`:
 - Update the `urochithi-me` entry with verified problem statement, architecture, features, technologies, and results once live (and set `isPendingRelease: false`).
 - Add real screenshots into `public/images/projects/<filename>.png` and attach `screenshot: { src: "/images/projects/<filename>.png", alt: "...", caption: "..." }`.
-- Append additional projects to the `projects` array following the `Project` type; they automatically appear in the homepage showcase (`DualPolarityShowcase`), `/projects`, `/sitemap.xml`, and `/projects/<slug>`.
+- Append additional projects to the `projects` array following the `Project` type; they automatically appear in the homepage showcase (`Originals`), `/projects`, `/sitemap.xml`, and `/projects/<slug>`.
 
-## 4. Add Experience, Hackathons & Certifications
+## 6. Add Experience, Hackathons & Certifications
 - Education & Experience: edit `src/data/experience.ts`.
 - Hackathons, Kaggle, Contests & Certifications: add entries to `achievements` in `src/data/achievements.ts`.
 
-## 5. Publish Blog Articles
+## 7. Publish Blog Articles
 Edit `src/data/blog.ts`:
 - Add new entries to `blogPosts`.
 - Keep `published: false` while drafting; change to `published: true` when ready to appear on `/blog`, `/blog/<slug>`, and `/sitemap.xml`.
 
-## 6. Upload Your CV
+## 8. Upload Your CV
 Replace `public/resume/Debabrata_Pritam_CV.pdf` with your finalized PDF resume (keep the filename or update `profile.resume` in `src/data/profile.ts`).
 
-## 7. Enable Live Contact Form Email Delivery
+## 9. Enable Live Contact Form Email Delivery
 By default, `/api/contact` validates inputs and provides a pre-filled `mailto:` fallback without faking delivery. To send emails directly from the server, add **either** of the following in `.env.local` (or your hosting dashboard):
 - **Formspree**:
   ```env
@@ -51,7 +51,7 @@ By default, `/api/contact` validates inputs and provides a pre-filled `mailto:` 
   RESEND_FROM_EMAIL=Portfolio <onboarding@resend.dev>
   ```
 
-## 8. Local Verification & Deployment
+## 10. Local Verification & Deployment
 Run locally:
 ```bash
 npm install
