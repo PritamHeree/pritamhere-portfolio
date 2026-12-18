@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { profile } from "@/data/profile";
 import { viewerProfiles, type ProfileId } from "@/data/series";
 import { useScrollLock } from "@/hooks/smoothScroll";
 import { Tilt3D } from "@/components/Tilt3D";
+import { AnimatedLensAvatar } from "@/components/AnimatedLensAvatar";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -17,45 +17,7 @@ export function ProfileAvatar({
   id: ProfileId;
   size?: "sm" | "lg";
 }) {
-  const viewer = viewerProfiles.find((v) => v.id === id) ?? viewerProfiles[0];
-  const isLg = size === "lg";
-  const box = isLg
-    ? "h-28 w-28 sm:h-36 sm:w-36 md:h-40 md:w-40 rounded-lg"
-    : "h-5 w-5 rounded-[3px]";
-
-  return (
-    <span
-      className={`relative block overflow-hidden border bg-[#151B20] ${
-        id === "debabrata"
-          ? "border-[rgba(213,182,142,0.5)]"
-          : "border-[rgba(197,203,201,0.28)]"
-      } ${box}`}
-    >
-      <Image
-        src={viewer.imageSrc}
-        alt=""
-        fill
-        sizes={isLg ? "160px" : "24px"}
-        className={`object-cover ${
-          id === "debabrata" ? "object-top" : "object-center"
-        } transition-transform duration-500 group-hover:scale-105`}
-      />
-      {isLg && id !== "debabrata" ? (
-        <>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1216]/80 via-transparent to-transparent"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-2 left-2 rounded-[2px] border border-white/15 bg-[#11171B]/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#E9E8E0]"
-          >
-            {viewer.glyph}
-          </span>
-        </>
-      ) : null}
-    </span>
-  );
+  return <AnimatedLensAvatar id={id} size={size} />;
 }
 
 /**

@@ -115,6 +115,7 @@ test("research studies avoid claiming peer-reviewed publication acceptance", () 
 
 test("series configuration uses verified projects without fabricated claims", () => {
   assert.ok(viewerProfiles.length >= 4);
+  assert.equal(viewerProfiles[0].name, "Pritam");
   assert.ok(seriesSeasons.length >= 3);
   assert.ok(topPicks.length >= 6);
   assert.ok(introSlides.length >= 4);

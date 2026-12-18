@@ -23,9 +23,9 @@ export interface ViewerProfile {
 export const viewerProfiles: ViewerProfile[] = [
   {
     id: "debabrata",
-    name: "Debabrata",
+    name: "Pritam",
     badge: "MAIN",
-    blurb: "Full story in original episode sequence",
+    blurb: "Calm in Chaos · Full story in sequence",
     color: "#829AA8",
     glyph: "DP",
     imageSrc: "/images/debabrata-pritam-studio.jpg",
