@@ -58,16 +58,34 @@ test("viewer lenses, projects, and research artwork files exist on disk", () => 
     viewerProfiles.map((p) => p.name),
     ["Pritam", "Recruiter", "Engineer", "Explorer"]
   );
-  assert.equal(
-    fs.existsSync(path.join(process.cwd(), "public/images/art/lens-aiml.jpg")),
-    false,
-    "Obsolete lens-aiml.jpg must be removed"
-  );
-  assert.equal(
-    fs.existsSync(path.join(process.cwd(), "public/images/art/project-urochithi.jpg")),
-    false,
-    "Obsolete synthetic project-urochithi.jpg must be removed"
-  );
+  for (const obsolete of [
+    "public/images/art/lens-aiml.jpg",
+    "public/images/art/project-urochithi.jpg",
+    "public/images/art/calm-sanctuary.jpg",
+    "public/images/art/lens-recruiter.jpg",
+    "public/images/art/lens-engineer.jpg",
+  ]) {
+    assert.equal(
+      fs.existsSync(path.join(process.cwd(), obsolete)),
+      false,
+      `Obsolete asset must be removed: ${obsolete}`
+    );
+  }
+  for (const epImg of [
+    "public/images/art/ep-pilot.jpg",
+    "public/images/art/ep-research.jpg",
+    "public/images/art/ep-picks.jpg",
+    "public/images/art/ep-skills.jpg",
+    "public/images/art/ep-journey.jpg",
+    "public/images/art/ep-dossier.jpg",
+    "public/images/art/research-xai-v2.jpg",
+    "public/images/art/research-rag-v2.jpg",
+  ]) {
+    assert.ok(
+      fs.existsSync(path.join(process.cwd(), epImg)),
+      `Missing episode/research artwork on disk: ${epImg}`
+    );
+  }
   for (const viewer of viewerProfiles) {
     assert.ok(
       fs.existsSync(path.join(process.cwd(), "public", viewer.imageSrc)),

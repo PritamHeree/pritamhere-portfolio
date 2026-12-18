@@ -24,8 +24,8 @@ export function BlogGrid() {
           <div className="grid lg:grid-cols-12">
             <div className="relative aspect-[16/10] border-b border-[rgba(197,203,201,0.16)] bg-[#11171B] lg:col-span-4 lg:aspect-auto lg:border-r lg:border-b-0">
               <Image
-                src="/images/art/research-rag.jpg"
-                alt="Illuminated crystal knowledge lattice representing technical research notes in progress"
+                src="/images/art/research-rag-v2.jpg"
+                alt="Frosted-crystal archival tablets converging into a luminous glass lens representing technical notes in progress"
                 fill
                 sizes="(max-width: 1024px) 92vw, 380px"
                 className="object-cover"

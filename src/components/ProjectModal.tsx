@@ -2,11 +2,13 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink, Info, X } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
 import { projectPosterPalettes } from "@/data/series";
 import { useScrollLock } from "@/hooks/smoothScroll";
+import { ProjectInterfacePreview } from "@/components/ProjectInterfacePreview";
 import { ProjectArt } from "@/components/Poster";
 import { ProjectArchitectureDiagram } from "@/components/ProjectArchitectureDiagram";
 import { GitHubIcon } from "@/components/SocialIcons";
@@ -60,26 +62,36 @@ export function ProjectModal({
           transition={{ duration: 0.35, ease: EASE }}
           className="overflow-hidden border border-[rgba(197,203,201,0.22)] bg-[#151B20] shadow-2xl"
         >
-          {/* Poster Billboard Header */}
-          <div className="relative h-64 overflow-hidden border-b border-[rgba(197,203,201,0.16)] sm:h-80">
-            <motion.div
-              layoutId={`orig-art-${project.slug}`}
-              className="absolute inset-0"
-            >
-              <ProjectArt slug={project.slug} />
-            </motion.div>
-
+          {/* Poster / Interface Preview Billboard Header */}
+          <div className="relative overflow-hidden border-b border-[rgba(197,203,201,0.16)] bg-[#11171B]">
             <button
               type="button"
               onClick={onClose}
               aria-label="Close project overlay"
               data-cursor="close"
-              className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#11171B]/85 text-[#E9E8E0] transition hover:border-[#D5B68E] hover:text-[#D5B68E]"
+              className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#11171B]/90 text-[#E9E8E0] transition hover:border-[#D5B68E] hover:text-[#D5B68E]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            <div className="relative z-10 flex h-full flex-col justify-end p-6 sm:p-8">
+            <motion.div
+              layoutId={`orig-art-${project.slug}`}
+              className="relative h-56 w-full overflow-hidden border-b border-white/10 sm:h-72"
+            >
+              {project.screenshot ? (
+                <Image
+                  src={project.screenshot.src}
+                  alt={project.screenshot.alt}
+                  fill
+                  sizes="(max-width: 1024px) 95vw, 960px"
+                  className="object-cover object-top"
+                />
+              ) : (
+                <ProjectInterfacePreview slug={project.slug} />
+              )}
+            </motion.div>
+
+            <div className="relative z-10 flex flex-col justify-end bg-[#151B20] px-6 py-5 sm:px-8 sm:py-6">
               <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
                 <span className="border border-[rgba(213,182,142,0.45)] bg-[#11171B]/85 px-2.5 py-0.5 text-[#D5B68E]">
                   {meta.genre}
@@ -87,10 +99,13 @@ export function ProjectModal({
                 <span className="text-[#C5CBC9]">
                   {project.category} · {project.year}
                 </span>
+                <span className="text-[10.5px] text-[#9FB3BF] uppercase">
+                  · {project.screenshot ? "Verified Live Screenshot" : "Repo UI Preview"}
+                </span>
               </div>
               <motion.h2
                 layoutId={`orig-title-${project.slug}`}
-                className="mt-2 font-cinema text-4xl leading-none tracking-wide text-[#E9E8E0] sm:text-6xl"
+                className="mt-2 font-cinema text-3xl leading-none tracking-wide text-[#E9E8E0] sm:text-5xl"
               >
                 {project.title}
               </motion.h2>

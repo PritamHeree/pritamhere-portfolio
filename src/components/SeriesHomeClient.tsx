@@ -106,8 +106,8 @@ export function SeriesHomeClient() {
             <div className="lg:col-span-5">
               <div className="relative mb-5 aspect-[16/9] overflow-hidden border border-[rgba(197,203,201,0.18)] bg-[#11171B]">
                 <Image
-                  src="/images/art/calm-sanctuary.jpg"
-                  alt="Misty mountain study pavilion in twilight rain illuminated by a single warm lantern"
+                  src="/images/art/ep-pilot.jpg"
+                  alt="Quiet glass-and-slate study desk illuminated by a warm champagne lamp beside rain-streaked twilight windows"
                   fill
                   sizes="(max-width: 1024px) 92vw, 420px"
                   className="object-cover"

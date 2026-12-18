@@ -247,22 +247,23 @@ export function Hero({
           </motion.div>
 
           {/* 7. Social & Affiliation Metadata Row */}
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[rgba(197,203,201,0.14)] pt-6 font-mono text-xs">
-            {getActiveSocials().map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target={social.type === "email" ? undefined : "_blank"}
-                rel={social.type === "email" ? undefined : "noopener noreferrer"}
-                className="text-[#C5CBC9] transition-colors hover:text-[#D5B68E]"
-              >
-                <SlotText>{social.label} ↗</SlotText>
-              </a>
-            ))}
-            <span className="hidden h-3 w-px bg-[rgba(197,203,201,0.18)] sm:inline-block" />
-            <span className="text-[#9FB3BF]">
-              AIUB · {profile.degree}
-            </span>
+          <div className="mt-10 border-t border-[rgba(197,203,201,0.14)] pt-6 font-mono text-xs">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
+              {getActiveSocials().map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.type === "email" ? undefined : "_blank"}
+                  rel={social.type === "email" ? undefined : "noopener noreferrer"}
+                  className="text-[#C5CBC9] transition-colors hover:text-[#D5B68E]"
+                >
+                  <SlotText>{social.label} ↗</SlotText>
+                </a>
+              ))}
+            </div>
+            <p className="mt-2.5 text-[#9FB3BF]">
+              {profile.university}
+            </p>
           </div>
         </div>
 
@@ -304,11 +305,11 @@ export function Hero({
               <button
                 type="button"
                 onClick={pulseOrbit}
-                aria-label="Send rotational pulse to The Quiet Orbit 3D rings"
+                aria-label="Send pulse wave through the Kakashi and Itachi inspired 3D halo"
                 className="group hidden min-h-10 items-center gap-2 border border-[rgba(130,154,168,0.35)] bg-[#11171B]/90 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#9FB3BF] transition-all hover:-translate-y-0.5 hover:border-[#D5B68E] hover:text-[#D5B68E] md:inline-flex"
               >
                 <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#829AA8] group-hover:text-[#D5B68E]" aria-hidden="true" />
-                <span>ORBIT // 3D PULSE</span>
+                <span>QUIET HALO // PULSE</span>
               </button>
             </div>
           </div>

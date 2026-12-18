@@ -29,8 +29,8 @@ export function Hackathons() {
             <div className="grid lg:grid-cols-12">
               <div className="relative aspect-[16/10] border-b border-[rgba(197,203,201,0.16)] bg-[#11171B] lg:col-span-4 lg:aspect-auto lg:border-r lg:border-b-0">
                 <Image
-                  src="/images/art/lens-recruiter.jpg"
-                  alt="Sculptural slate and champagne-gold monolith representing verified competition milestones"
+                  src="/images/art/ep-picks.jpg"
+                  alt="Floating dark-slate and brushed-brass gallery plaques above an obsidian plinth representing verified competition milestones"
                   fill
                   sizes="(max-width: 1024px) 92vw, 380px"
                   className="object-cover"

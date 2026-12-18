@@ -125,7 +125,7 @@ export function Navbar() {
     >
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 xl:px-8"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 xl:px-6"
       >
         {/* Terminal Identity Prompt */}
         <Link
@@ -152,7 +152,7 @@ export function Navbar() {
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative px-2 py-2 font-mono text-[10.5px] tracking-[0.09em] whitespace-nowrap transition-colors ${
+                  className={`relative px-1.5 py-2 font-mono text-[10px] tracking-[0.07em] whitespace-nowrap transition-colors ${
                     active
                       ? "text-[#E9E8E0]"
                       : "text-[#9FB3BF] hover:text-[#E9E8E0]"

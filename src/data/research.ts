@@ -91,8 +91,8 @@ export const researchStudies: ResearchStudy[] = [
     link: "https://github.com/PritamHeree/Insurance-Predictor",
     linkLabel: "Inspect Repository",
     coverImage: {
-      src: "/images/art/research-xai.jpg",
-      alt: "Smoked optical glass prism dispersing a single white ray into blue-grey, sage, and warm gold spectral ribbons",
+      src: "/images/art/research-xai-v2.jpg",
+      alt: "Sliced smoked-obsidian glass cube revealing glowing champagne-gold, silver-blue, and sage feature attribution bars inside",
       caption:
         "Editorial plate — Decomposing tabular signals into interpretable feature attributions.",
     },
@@ -114,8 +114,8 @@ export const researchStudies: ResearchStudy[] = [
     link: "https://github.com/PritamHeree",
     linkLabel: "View GitHub Profile",
     coverImage: {
-      src: "/images/art/research-rag.jpg",
-      alt: "Illuminated translucent polyhedral crystal memory nodes orbiting a calm central core in charcoal mist",
+      src: "/images/art/research-rag-v2.jpg",
+      alt: "Arc of frosted-crystal archival tablets projecting fine champagne-gold threads into a central sapphire-slate glass lens",
       caption:
         "Editorial plate — Grounded retrieval nodes and constrained agentic state paths.",
     },

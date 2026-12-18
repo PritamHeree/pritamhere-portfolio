@@ -17,7 +17,7 @@ export const profile = {
   academicPeriod: "Ongoing Undergraduate",
 
   heroIntroLines: [
-    "COMPUTER SCIENCE & ENGINEERING",
+    "COMPUTER SCIENCE & ENGINEERING · AIUB",
     "DHAKA, BANGLADESH",
   ],
   brandStatement: "CALM IN CHAOS",

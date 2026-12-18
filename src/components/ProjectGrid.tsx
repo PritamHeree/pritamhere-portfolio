@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ExternalLink, Eye, FolderGit2, X } from "lucide-react";
+import { ArrowRight, ExternalLink, Eye, X } from "lucide-react";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { SpotlightCard } from "@/components/MotionPrimitives";
-import { ProjectArt } from "@/components/Poster";
+import { ProjectInterfacePreview } from "@/components/ProjectInterfacePreview";
 import { Tilt3D } from "@/components/Tilt3D";
 import { projects, type Project, type ProjectCategory } from "@/data/projects";
 
@@ -113,7 +113,7 @@ export function ProjectGrid() {
                   className={`relative overflow-hidden border-b border-[rgba(197,201,196,0.14)] bg-[#11161A] ${
                     project.featured && selectedCategory === "All"
                       ? "aspect-[16/10] lg:col-span-6 lg:aspect-auto lg:border-r lg:border-b-0"
-                      : "aspect-[16/9]"
+                      : "min-h-[268px] sm:min-h-0 sm:aspect-[16/10]"
                   }`}
                 >
                   {project.screenshot ? (
@@ -137,43 +137,9 @@ export function ProjectGrid() {
                       </div>
                     </>
                   ) : (
-                    <>
-                      <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-                        <ProjectArt slug={project.slug} />
-                      </div>
-                      <div className="relative z-10 flex h-full w-full flex-col justify-between p-5">
-                        <div className="flex items-center justify-between font-mono text-[11px] text-[#E9E8E0]">
-                          <span className="inline-flex items-center gap-2 border border-white/15 bg-[#11171B]/80 px-2.5 py-1 backdrop-blur-sm">
-                            <span className="font-semibold text-[#D6B68C]">
-                              {String(index + 1).padStart(2, "0")}
-                            </span>
-                            <FolderGit2
-                              className="h-3.5 w-3.5 text-[#9CB39E]"
-                              aria-hidden="true"
-                            />
-                            <span>{project.slug}</span>
-                          </span>
-                          {project.featured ? (
-                            <span className="border border-[rgba(213,182,142,0.5)] bg-[#11171B]/85 px-2.5 py-1 text-[10px] text-[#D5B68E] backdrop-blur-sm">
-                              FEATURED · {project.year}
-                            </span>
-                          ) : (
-                            <span className="border border-white/15 bg-[#11171B]/80 px-2 py-0.5 text-[10px] text-[#C5CBC9] backdrop-blur-sm">
-                              {project.year}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="min-w-0 space-y-1 border-l-2 border-[#D6B68C]/60 bg-[#11171B]/75 px-3 py-2 font-mono text-[11px] backdrop-blur-sm">
-                          <p className="truncate text-[#C5C9C4]">
-                            role: <span className="text-[#E9E8E0]">{project.role}</span>
-                          </p>
-                          <p className="truncate text-[#9FB3BF]">
-                            status: <span className="text-[#D6B68C]">{project.status}</span>
-                          </p>
-                        </div>
-                      </div>
-                    </>
+                    <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]">
+                      <ProjectInterfacePreview slug={project.slug} />
+                    </div>
                   )}
                 </div>
 

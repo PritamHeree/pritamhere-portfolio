@@ -101,8 +101,8 @@ export default function AboutPage() {
           <div className="mb-8 overflow-hidden border border-[rgba(197,201,196,0.16)] bg-[#11171B]">
             <div className="relative h-44 w-full sm:h-56">
               <Image
-                src="/images/art/calm-sanctuary.jpg"
-                alt="Misty twilight pine pavilion illustrating Calm in Chaos engineering philosophy"
+                src="/images/art/ep-pilot.jpg"
+                alt="Quiet glass-and-slate study desk overlooking misty twilight hills illustrating Calm in Chaos philosophy"
                 fill
                 sizes="(max-width: 1024px) 94vw, 1100px"
                 className="object-cover"

@@ -4,7 +4,7 @@ import { ArrowLeft, ExternalLink, Info } from "lucide-react";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { projects, type Project } from "@/data/projects";
 import { Reveal } from "@/components/MotionPrimitives";
-import { ProjectArt } from "@/components/Poster";
+import { ProjectInterfacePreview } from "@/components/ProjectInterfacePreview";
 import { ProjectArchitectureDiagram } from "@/components/ProjectArchitectureDiagram";
 
 export function ProjectDetail({ project }: { project: Project }) {
@@ -128,7 +128,7 @@ export function ProjectDetail({ project }: { project: Project }) {
       {/* Visual Plate + Verified Interactive Architecture Diagram */}
       <Reveal className="mt-8 space-y-8">
         <figure className="overflow-hidden border border-[rgba(197,201,196,0.18)] bg-[#1B242C]">
-          <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden">
+          <div className="relative min-h-[285px] w-full overflow-hidden sm:min-h-0 sm:aspect-[16/9] sm:max-h-[460px]">
             {project.screenshot ? (
               <Image
                 src={project.screenshot.src}
@@ -138,17 +138,16 @@ export function ProjectDetail({ project }: { project: Project }) {
                 className="object-cover object-top"
               />
             ) : (
-              <ProjectArt slug={project.slug} />
+              <ProjectInterfacePreview slug={project.slug} />
             )}
           </div>
           <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(197,201,196,0.12)] px-4 py-2.5 font-mono text-xs text-[#9FB3BF]">
             <span>
               {project.screenshot?.caption ??
-                project.coverImage?.caption ??
-                `Editorial visual scene — ${project.title} interactive graphics composition.`}
+                `Interface preview reconstructed from verified public repository modules (${project.title}).`}
             </span>
             <span className="text-[10px] tracking-wider text-[#D5B68E] uppercase">
-              {project.screenshot ? "VERIFIED SCREENSHOT" : "CONCEPT VISUAL PLATE"}
+              {project.screenshot ? "VERIFIED SCREENSHOT" : "REPO UI PREVIEW"}
             </span>
           </figcaption>
         </figure>

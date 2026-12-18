@@ -117,7 +117,7 @@ export const sectionMeta: Record<
   about: {
     card: "The Pilot",
     meta: "AIUB · Calm Ethos",
-    imageSrc: "/images/art/calm-sanctuary.jpg",
+    imageSrc: "/images/art/ep-pilot.jpg",
     palette: {
       bg1: "#141D1B",
       bg2: "#2B3D37",
@@ -128,7 +128,7 @@ export const sectionMeta: Record<
   research: {
     card: "Research Lab",
     meta: "NLP · XAI · LLMs",
-    imageSrc: "/images/art/research-xai.jpg",
+    imageSrc: "/images/art/ep-research.jpg",
     palette: {
       bg1: "#111820",
       bg2: "#1E3446",
@@ -139,7 +139,7 @@ export const sectionMeta: Record<
   picks: {
     card: "Top Picks",
     meta: "Curated Highlights",
-    imageSrc: "/images/art/lens-recruiter.jpg",
+    imageSrc: "/images/art/ep-picks.jpg",
     palette: {
       bg1: "#1C1814",
       bg2: "#3B2D1F",
@@ -150,7 +150,7 @@ export const sectionMeta: Record<
   skills: {
     card: "Skill Universe",
     meta: "5 Core Genres",
-    imageSrc: "/images/art/lens-engineer.jpg",
+    imageSrc: "/images/art/ep-skills.jpg",
     palette: {
       bg1: "#141B20",
       bg2: "#20303B",
@@ -161,7 +161,7 @@ export const sectionMeta: Record<
   journey: {
     card: "My Journey",
     meta: "3 Seasons",
-    imageSrc: "/images/art/project-rent-rooftop.jpg",
+    imageSrc: "/images/art/ep-journey.jpg",
     palette: {
       bg1: "#151B1E",
       bg2: "#28353D",
@@ -172,7 +172,7 @@ export const sectionMeta: Record<
   story: {
     card: "Resume Dossier",
     meta: "Inspect & PDF",
-    imageSrc: "/images/art/research-rag.jpg",
+    imageSrc: "/images/art/ep-dossier.jpg",
     palette: {
       bg1: "#181C18",
       bg2: "#2B342C",
@@ -285,7 +285,7 @@ export const seriesSeasons: Season[] = [
           "Pursuing undergraduate studies in Computer Science and Engineering in Dhaka with deliberate attention to first principles.",
         tags: ["Algorithms", "Data Structures", "C++", "Java"],
         palette: sectionMeta.about.palette,
-        imageSrc: "/images/art/calm-sanctuary.jpg",
+        imageSrc: "/images/art/ep-pilot.jpg",
       },
       {
         code: "S01 E02",
@@ -305,7 +305,7 @@ export const seriesSeasons: Season[] = [
           "Structured branch workflows, clean history hygiene, and collaborative repository practices across public coursework repos.",
         tags: ["Git", "GitHub", "Software Engineering"],
         palette: sectionMeta.journey.palette,
-        imageSrc: "/images/art/lens-engineer.jpg",
+        imageSrc: "/images/art/ep-skills.jpg",
       },
     ],
   },
@@ -372,7 +372,7 @@ export const seriesSeasons: Season[] = [
           "Independent experiments with LangChain, LangGraph, grounded retrieval, and Human-AI reliability principles.",
         tags: ["NLP", "LLMs", "XAI", "LangGraph"],
         palette: sectionMeta.research.palette,
-        imageSrc: "/images/art/research-rag.jpg",
+        imageSrc: "/images/art/ep-research.jpg",
       },
       {
         code: "S03 E03",
@@ -410,7 +410,7 @@ export const topPicks: Array<{
     detail: "Making predictions legible and inspectable rather than black-box.",
     palette: sectionMeta.research.palette,
     href: "/research",
-    imageSrc: "/images/art/research-xai.jpg",
+    imageSrc: "/images/art/research-xai-v2.jpg",
   },
   {
     label: "FULL-STACK MVC",
@@ -442,7 +442,7 @@ export const topPicks: Array<{
     detail: "Grounded retrieval & multi-step LangGraph agent exploration.",
     palette: sectionMeta.about.palette,
     href: "/research",
-    imageSrc: "/images/art/research-rag.jpg",
+    imageSrc: "/images/art/research-rag-v2.jpg",
   },
   {
     label: "GRAPHICS",
