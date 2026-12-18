@@ -7,7 +7,7 @@ import { skillEvidence } from "@/data/series";
 import { SkillLogo } from "@/components/SkillLogo";
 import { Tilt3D } from "@/components/Tilt3D";
 
-const HUES = ["#D5B68E", "#829AA8", "#788F7B", "#C5CBC9", "#D5B68E"];
+const HUES = ["#B9233D", "#999096", "#6F1528", "#ADB3BD", "#B9233D"];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
@@ -23,16 +23,16 @@ export function SeriesSkills() {
     <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:px-10">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#D5B68E] uppercase">
-            <span className="h-px w-8 bg-[#D5B68E]" aria-hidden="true" />
+          <p className="mb-2 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#B9233D] uppercase">
+            <span className="h-px w-8 bg-[#B9233D]" aria-hidden="true" />
             <span>Genres · Interactive Stack</span>
           </p>
-          <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#E9E8E0] sm:text-4xl">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#F0ECEB] sm:text-4xl">
             My Skill Universe
           </h2>
         </div>
 
-        <p className="max-w-xs text-xs leading-relaxed text-[#9FB3BF] sm:text-sm">
+        <p className="max-w-xs text-xs leading-relaxed text-[#999096] sm:text-sm">
           Hover or tap any skill card to inspect its verified trace across real
           projects and coursework.
         </p>
@@ -56,14 +56,14 @@ export function SeriesSkills() {
                 onClick={() => setCatIndex(i)}
                 className={`group relative shrink-0 px-4 py-3 text-left transition ${
                   active
-                    ? "text-[#E9E8E0]"
-                    : "text-[#9FB3BF] hover:text-[#E9E8E0]"
+                    ? "text-[#F0ECEB]"
+                    : "text-[#999096] hover:text-[#F0ECEB]"
                 }`}
               >
                 {active ? (
                   <motion.span
                     layoutId="skill-genre-bg"
-                    className="absolute inset-0 border border-[rgba(213,182,142,0.4)] bg-[#202B31]"
+                    className="absolute inset-0 border border-[rgba(185,35,61,0.4)] bg-[#28131B]"
                     transition={{ duration: 0.35, ease: EASE }}
                   />
                 ) : null}
@@ -77,7 +77,7 @@ export function SeriesSkills() {
                 <span className="relative block font-cinema text-2xl leading-none tracking-wide">
                   {c.title}
                 </span>
-                <span className="relative mt-1 hidden font-mono text-[11px] text-[#9FB3BF] lg:block">
+                <span className="relative mt-1 hidden font-mono text-[11px] text-[#999096] lg:block">
                   {c.items.length} verified tools &amp; concepts
                 </span>
               </button>
@@ -95,8 +95,8 @@ export function SeriesSkills() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: EASE }}
             >
-              <p className="mb-5 text-sm leading-relaxed text-[#C5CBC9]">
-                <span className="font-mono font-semibold text-[#D5B68E]">
+              <p className="mb-5 text-sm leading-relaxed text-[#ADB3BD]">
+                <span className="font-mono font-semibold text-[#B9233D]">
                   {category.title}
                 </span>{" "}
                 — {category.description}
@@ -131,13 +131,13 @@ function SkillTile({ name, hue }: { name: string; hue: string }) {
         aria-expanded={open}
         className={`group flex h-full min-h-[132px] w-full flex-col justify-between border p-4 text-left transition-colors duration-200 ${
           open
-            ? "border-[#D5B68E] bg-[#202B31]"
-            : "border-[rgba(197,203,201,0.16)] bg-[#151B20] hover:border-[#829AA8]"
+            ? "border-[#B9233D] bg-[#28131B]"
+            : "border-[rgba(173,179,189,0.16)] bg-[#151116] hover:border-[#999096]"
         }`}
       >
         <div className="flex w-full items-start justify-between gap-3">
           <span
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-white/15 bg-[#11171B] p-1.5 shadow-inner transition-transform duration-300 group-hover:scale-105"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-white/15 bg-[#08080B] p-1.5 shadow-inner transition-transform duration-300 group-hover:scale-105"
             style={{
               boxShadow: open ? `0 0 18px -6px ${hue}88` : undefined,
             }}
@@ -145,16 +145,16 @@ function SkillTile({ name, hue }: { name: string; hue: string }) {
           >
             <SkillLogo name={name} className="h-7 w-7" />
           </span>
-          <span className="font-mono text-[10px] tracking-wider text-[#9FB3BF]">
+          <span className="font-mono text-[10px] tracking-wider text-[#999096]">
             {open ? "EVIDENCE" : "+ TRACE"}
           </span>
         </div>
 
         <div className="mt-3.5">
-          <p className="font-[family-name:var(--font-display)] text-base font-medium text-[#E9E8E0] group-hover:text-[#D5B68E] transition-colors">
+          <p className="font-[family-name:var(--font-display)] text-base font-medium text-[#F0ECEB] group-hover:text-[#B9233D] transition-colors">
             {name}
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-[#C5CBC9]">
+          <p className="mt-1 text-xs leading-relaxed text-[#ADB3BD]">
             {evidence}
           </p>
         </div>

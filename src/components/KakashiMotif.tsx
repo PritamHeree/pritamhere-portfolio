@@ -7,48 +7,37 @@ export function KakashiMotif({ className = "h-12 w-12" }: { className?: string }
       className={className}
       aria-hidden="true"
     >
+      {/* Outer moonlight-silver orbital arc */}
       <circle
         cx="32"
         cy="32"
-        r="27"
-        stroke="#899DA9"
-        strokeOpacity="0.5"
-        strokeWidth="1.25"
-        strokeDasharray="4 3"
-      />
-      <path
-        d="M14 27 H36"
-        stroke="#C5C9C4"
-        strokeOpacity="0.45"
-        strokeWidth="1.25"
-        strokeLinecap="round"
-      />
-      <path
-        d="M28 22 H48"
-        stroke="#899DA9"
-        strokeOpacity="0.6"
-        strokeWidth="1.25"
-        strokeLinecap="round"
-      />
-      <path
-        d="M19 37 C25 43, 39 43, 45 37"
-        stroke="#D6B68C"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-      />
-      <path
-        d="M32 15 C36.5 16.5, 39 20.5, 36.5 24.5 C33.5 26 29.5 24, 28.5 20.5 C27.8 18, 29.5 16, 32 15 Z"
-        fill="#758B77"
-        fillOpacity="0.9"
-      />
-      <path
-        d="M46.5 15 L44.5 20 L47.5 20 L45.5 25"
-        stroke="#D6B68C"
-        strokeOpacity="0.8"
+        r="26"
+        stroke="#ADB3BD"
+        strokeOpacity="0.4"
         strokeWidth="1.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeDasharray="6 4"
       />
+      {/* Crimson eclipse ring */}
+      <circle
+        cx="32"
+        cy="32"
+        r="19"
+        stroke="#B9233D"
+        strokeOpacity="0.82"
+        strokeWidth="1.4"
+      />
+      {/* Minimal geometric triad */}
+      {[0, 120, 240].map((deg) => (
+        <path
+          key={deg}
+          d="M32 16 C38 21, 39 29, 32 32 C29 27, 29 21, 32 16 Z"
+          fill="#28131B"
+          stroke="#D04A57"
+          strokeWidth="1"
+          transform={`rotate(${deg} 32 32)`}
+        />
+      ))}
+      <circle cx="32" cy="32" r="4.5" fill="#08080B" stroke="#F0ECEB" strokeWidth="1" />
     </svg>
   );
 }

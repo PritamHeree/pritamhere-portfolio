@@ -27,10 +27,10 @@ export default function AboutPage() {
       <div className="grid items-start gap-12 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-7">
           <section className="space-y-4">
-            <p className="font-mono text-xs text-[#9FB3BF]">
-              <span className="text-[#9CB39E]">$</span> cat ~/about/intro.md
+            <p className="font-mono text-xs text-[#999096]">
+              <span className="text-[#D04A57]">$</span> cat ~/about/intro.md
             </p>
-            <div className="space-y-4 text-base leading-relaxed text-[#C5C9C4]">
+            <div className="space-y-4 text-base leading-relaxed text-[#ADB3BD]">
               {profile.aboutIntro.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -39,18 +39,18 @@ export default function AboutPage() {
 
           {/* Research & Technical Interests */}
           <Reveal>
-            <section className="border-t border-[rgba(197,201,196,0.16)] pt-8">
-              <p className="font-mono text-xs text-[#9FB3BF]">
-                <span className="text-[#9CB39E]">$</span> cat /etc/specialties
+            <section className="border-t border-[rgba(173,179,189,0.16)] pt-8">
+              <p className="font-mono text-xs text-[#999096]">
+                <span className="text-[#D04A57]">$</span> cat /etc/specialties
               </p>
-              <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-[#E9E8E0]">
+              <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-[#F0ECEB]">
                 Technical &amp; Research Interests
               </h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {profile.interests.map((interest) => (
                   <li
                     key={interest}
-                    className="border border-[rgba(197,201,196,0.18)] bg-[#1B242C]/80 px-3 py-1.5 font-mono text-xs text-[#E9E8E0]"
+                    className="border border-[rgba(173,179,189,0.18)] bg-[#151116]/80 px-3 py-1.5 font-mono text-xs text-[#F0ECEB]"
                   >
                     {interest}
                   </li>
@@ -65,27 +65,27 @@ export default function AboutPage() {
           <ProfileImage variant="about" surface="neutral" priority />
 
           <div className="editorial-surface p-6">
-            <p className="font-mono text-xs text-[#9FB3BF]">
-              <span className="text-[#9CB39E]">$</span> ls ~/resume
+            <p className="font-mono text-xs text-[#999096]">
+              <span className="text-[#D04A57]">$</span> ls ~/resume
             </p>
-            <h2 className="mt-2 font-[family-name:var(--font-display)] text-lg font-medium text-[#E9E8E0]">
+            <h2 className="mt-2 font-[family-name:var(--font-display)] text-lg font-medium text-[#F0ECEB]">
               Curriculum Vitae
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-[#C5C9C4]">
+            <p className="mt-2 text-xs leading-relaxed text-[#ADB3BD]">
               {profile.resume.note}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a
                 href={profile.resume.href}
                 download={profile.resume.filename}
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#D6B68C] px-4 py-2.5 font-mono text-xs font-semibold text-[#151B20] uppercase transition-colors hover:bg-[#E9E8E0]"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#B9233D] px-4 py-2.5 font-mono text-xs font-semibold text-[#F0ECEB] uppercase transition-colors hover:bg-[#F0ECEB] hover:text-[#08080B]"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Download Resume</span>
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[rgba(197,201,196,0.26)] px-4 py-2.5 font-mono text-xs text-[#E9E8E0] uppercase transition-colors hover:border-[#D6B68C] hover:text-[#D6B68C]"
+                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[rgba(173,179,189,0.26)] px-4 py-2.5 font-mono text-xs text-[#F0ECEB] uppercase transition-colors hover:border-[#B9233D] hover:text-[#B9233D]"
               >
                 <span>Contact</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -97,8 +97,8 @@ export default function AboutPage() {
 
       {/* Engineering Philosophy 3-Column Hairline Strip + Sanctuary Visual */}
       <Reveal>
-        <section className="mt-16 border-t border-[rgba(197,201,196,0.16)] pt-12">
-          <div className="mb-8 overflow-hidden border border-[rgba(197,201,196,0.16)] bg-[#11171B]">
+        <section className="mt-16 border-t border-[rgba(173,179,189,0.16)] pt-12">
+          <div className="mb-8 overflow-hidden border border-[rgba(173,179,189,0.16)] bg-[#08080B]">
             <div className="relative h-44 w-full sm:h-56">
               <Image
                 src="/images/art/ep-pilot.jpg"
@@ -109,33 +109,33 @@ export default function AboutPage() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11171B] via-[#11171B]/35 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080B] via-[#08080B]/35 to-transparent"
               />
-              <div className="absolute bottom-3 left-5 font-mono text-[11px] tracking-[0.18em] text-[#D5B68E] uppercase">
+              <div className="absolute bottom-3 left-5 font-mono text-[11px] tracking-[0.18em] text-[#B9233D] uppercase">
                 CALM IN CHAOS // ENGINEERING TEMPERAMENT
               </div>
             </div>
           </div>
 
-          <p className="font-mono text-xs text-[#9FB3BF]">
-            <span className="text-[#9CB39E]">$</span> cat ~/about/engineering-approach.md
+          <p className="font-mono text-xs text-[#999096]">
+            <span className="text-[#D04A57]">$</span> cat ~/about/engineering-approach.md
           </p>
-          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#E9E8E0]">
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#F0ECEB]">
             03 // Engineering Approach
           </h2>
-          <div className="mt-8 grid gap-8 divide-y divide-[rgba(197,201,196,0.14)] md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="mt-8 grid gap-8 divide-y divide-[rgba(173,179,189,0.14)] md:grid-cols-3 md:divide-x md:divide-y-0">
             {profile.engineeringPhilosophy.map((item, idx) => (
               <div
                 key={item.principle}
                 className={idx > 0 ? "pt-6 md:pt-0 md:pl-8" : ""}
               >
-                <span className="font-mono text-xs text-[#9FB3BF]">
+                <span className="font-mono text-xs text-[#999096]">
                   0{idx + 1}
                 </span>
-                <h3 className="mt-2 font-[family-name:var(--font-display)] text-base font-medium text-[#D6B68C]">
+                <h3 className="mt-2 font-[family-name:var(--font-display)] text-base font-medium text-[#B9233D]">
                   {item.principle}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#C5C9C4]">
+                <p className="mt-2 text-sm leading-relaxed text-[#ADB3BD]">
                   {item.detail}
                 </p>
               </div>

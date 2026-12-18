@@ -71,6 +71,16 @@ test("viewer lenses, projects, and research artwork files exist on disk", () => 
       `Obsolete asset must be removed: ${obsolete}`
     );
   }
+  for (const foodImg of [
+    "public/images/projects/khudalagse-burger.jpg",
+    "public/images/projects/khudalagse-margherita.jpg",
+    "public/images/projects/khudalagse-garlic-bread.jpg",
+  ]) {
+    assert.ok(
+      fs.existsSync(path.join(process.cwd(), foodImg)),
+      `Missing KhudaLagse? food photo on disk: ${foodImg}`
+    );
+  }
   for (const epImg of [
     "public/images/art/ep-pilot.jpg",
     "public/images/art/ep-research.jpg",

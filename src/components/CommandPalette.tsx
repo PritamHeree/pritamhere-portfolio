@@ -35,25 +35,25 @@ interface CommandItem {
 function ItemIcon({ icon }: { icon: CommandItem["icon"] }) {
   switch (icon) {
     case "home":
-      return <Home className="h-4 w-4 text-[#899DA9]" aria-hidden="true" />;
+      return <Home className="h-4 w-4 text-[#999096]" aria-hidden="true" />;
     case "user":
-      return <User className="h-4 w-4 text-[#899DA9]" aria-hidden="true" />;
+      return <User className="h-4 w-4 text-[#999096]" aria-hidden="true" />;
     case "code":
-      return <Code2 className="h-4 w-4 text-[#D6B68C]" aria-hidden="true" />;
+      return <Code2 className="h-4 w-4 text-[#B9233D]" aria-hidden="true" />;
     case "briefcase":
-      return <Briefcase className="h-4 w-4 text-[#758B77]" aria-hidden="true" />;
+      return <Briefcase className="h-4 w-4 text-[#6F1528]" aria-hidden="true" />;
     case "trophy":
-      return <Trophy className="h-4 w-4 text-[#D6B68C]" aria-hidden="true" />;
+      return <Trophy className="h-4 w-4 text-[#B9233D]" aria-hidden="true" />;
     case "book":
-      return <BookOpen className="h-4 w-4 text-[#899DA9]" aria-hidden="true" />;
+      return <BookOpen className="h-4 w-4 text-[#999096]" aria-hidden="true" />;
     case "mail":
-      return <Mail className="h-4 w-4 text-[#D6B68C]" aria-hidden="true" />;
+      return <Mail className="h-4 w-4 text-[#B9233D]" aria-hidden="true" />;
     case "download":
-      return <Download className="h-4 w-4 text-[#758B77]" aria-hidden="true" />;
+      return <Download className="h-4 w-4 text-[#6F1528]" aria-hidden="true" />;
     case "copy":
-      return <Copy className="h-4 w-4 text-[#D6B68C]" aria-hidden="true" />;
+      return <Copy className="h-4 w-4 text-[#B9233D]" aria-hidden="true" />;
     default:
-      return <ExternalLink className="h-4 w-4 text-[#899DA9]" aria-hidden="true" />;
+      return <ExternalLink className="h-4 w-4 text-[#999096]" aria-hidden="true" />;
   }
 }
 
@@ -192,9 +192,9 @@ export function CommandPalette() {
           setOpen(true);
         }}
         aria-label="Open command palette"
-        className="hidden items-center gap-1.5 rounded-md border border-[rgba(197,201,196,0.2)] bg-[#1B242C] px-2.5 py-1 font-mono text-[11px] text-[#C5C9C4] transition-colors hover:border-[#D6B68C]/70 hover:text-[#E9E8E0] sm:inline-flex"
+        className="hidden items-center gap-1.5 rounded-md border border-[rgba(173,179,189,0.2)] bg-[#151116] px-2.5 py-1 font-mono text-[11px] text-[#ADB3BD] transition-colors hover:border-[#B9233D]/70 hover:text-[#F0ECEB] sm:inline-flex"
       >
-        <Command className="h-3 w-3 text-[#899DA9]" aria-hidden="true" />
+        <Command className="h-3 w-3 text-[#999096]" aria-hidden="true" />
         <span>K</span>
       </button>
 
@@ -216,10 +216,10 @@ export function CommandPalette() {
               exit={{ opacity: 0, scale: 0.96, y: -8 }}
               transition={{ duration: 0.18 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg overflow-hidden rounded-[2px] border border-[rgba(137,157,169,0.35)] bg-[#151B20] shadow-2xl"
+              className="w-full max-w-lg overflow-hidden rounded-[2px] border border-[rgba(153,144,150,0.35)] bg-[#151116] shadow-2xl"
             >
-              <div className="flex items-center gap-3 border-b border-[rgba(197,201,196,0.14)] px-4 py-3.5">
-                <Search className="h-4 w-4 shrink-0 text-[#899DA9]" aria-hidden="true" />
+              <div className="flex items-center gap-3 border-b border-[rgba(173,179,189,0.14)] px-4 py-3.5">
+                <Search className="h-4 w-4 shrink-0 text-[#999096]" aria-hidden="true" />
                 <input
                   ref={inputRef}
                   type="text"
@@ -241,13 +241,13 @@ export function CommandPalette() {
                     }
                   }}
                   placeholder="Jump to route, project, or action..."
-                  className="w-full bg-transparent font-mono text-sm text-[#E9E8E0] placeholder-[#899DA9] focus:outline-none"
+                  className="w-full bg-transparent font-mono text-sm text-[#F0ECEB] placeholder-[#999096] focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close command palette"
-                  className="rounded p-1 text-[#C5C9C4] hover:bg-[#263540] hover:text-[#E9E8E0]"
+                  className="rounded p-1 text-[#ADB3BD] hover:bg-[#28131B] hover:text-[#F0ECEB]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -263,32 +263,32 @@ export function CommandPalette() {
                       onMouseEnter={() => setActiveIndex(idx)}
                       className={`flex w-full items-center justify-between rounded-[2px] px-3 py-2.5 text-left transition-colors ${
                         idx === safeActiveIndex
-                          ? "bg-[#263540]"
-                          : "hover:bg-[#263540]/70"
+                          ? "bg-[#28131B]"
+                          : "hover:bg-[#28131B]/70"
                       }`}
                     >
                       <span className="flex items-center gap-3">
                         {item.id === "act-copy-email" && copied ? (
-                          <Check className="h-4 w-4 text-[#758B77]" aria-hidden="true" />
+                          <Check className="h-4 w-4 text-[#6F1528]" aria-hidden="true" />
                         ) : (
                           <ItemIcon icon={item.icon} />
                         )}
-                        <span className="text-sm text-[#E9E8E0]">{item.label}</span>
+                        <span className="text-sm text-[#F0ECEB]">{item.label}</span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#899DA9]">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#999096]">
                         <span>{item.category}</span>
                         <ArrowRight className="h-3 w-3" aria-hidden="true" />
                       </span>
                     </button>
                   ))
                 ) : (
-                  <p className="py-8 text-center font-mono text-xs text-[#899DA9]">
+                  <p className="py-8 text-center font-mono text-xs text-[#999096]">
                     No matching commands found.
                   </p>
                 )}
               </div>
 
-              <div className="flex items-center justify-between border-t border-[rgba(197,201,196,0.12)] bg-[#151B20]/70 px-4 py-2 font-mono text-[11px] text-[#899DA9]">
+              <div className="flex items-center justify-between border-t border-[rgba(173,179,189,0.12)] bg-[#151116]/70 px-4 py-2 font-mono text-[11px] text-[#999096]">
                 <span>pritam@portfolio:~$ jump</span>
                 <span>↑↓ select · ↵ go · ESC close</span>
               </div>

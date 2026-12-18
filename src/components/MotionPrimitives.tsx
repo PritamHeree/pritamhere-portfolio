@@ -73,7 +73,7 @@ export function SpotlightCard({
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: coords.active ? 1 : 0,
-          background: `radial-gradient(340px circle at ${coords.x}px ${coords.y}px, rgba(214, 182, 140, 0.075), rgba(137, 157, 169, 0.04) 48%, transparent 75%)`,
+          background: `radial-gradient(340px circle at ${coords.x}px ${coords.y}px, rgba(185, 35, 61, 0.075), rgba(153, 144, 150, 0.04) 48%, transparent 75%)`,
         }}
       />
       <div className="relative z-10 h-full min-w-0">{children}</div>
@@ -114,21 +114,21 @@ export function CommandHeader({
   subtitle,
 }: SectionHeadingProps) {
   return (
-    <header className="mb-12 border-b border-[rgba(197,201,196,0.16)] pb-8">
-      <div className="mb-4 flex items-center gap-3 font-mono text-xs text-[#9FB3BF]">
+    <header className="mb-12 border-b border-[rgba(173,179,189,0.16)] pb-8">
+      <div className="mb-4 flex items-center gap-3 font-mono text-xs text-[#999096]">
         {index ? (
-          <span className="text-[#D6B68C]">{index}</span>
+          <span className="text-[#B9233D]">{index}</span>
         ) : null}
-        {index ? <span className="text-[#899DA9]/45">/</span> : null}
+        {index ? <span className="text-[#999096]/45">/</span> : null}
         <span>
-          <span className="text-[#9CB39E]">&gt;_</span> {command}
+          <span className="text-[#D04A57]">&gt;_</span> {command}
         </span>
       </div>
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#E9E8E0] sm:text-5xl">
+      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#F0ECEB] sm:text-5xl">
         {title}
       </h1>
       {subtitle ? (
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#C5C9C4]">
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#ADB3BD]">
           {subtitle}
         </p>
       ) : null}

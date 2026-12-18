@@ -1,32 +1,39 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import dynamic from "next/dynamic";
+import { motion } from "framer-motion";
 import { profile } from "@/data/profile";
 import { useReducedMotionPref } from "@/hooks/useMedia";
 import { useScrollLock } from "@/hooks/smoothScroll";
+import { EyeEmblemFallback } from "@/components/EyeEmblem3D";
 import { MagneticButton } from "@/components/MagneticButton";
+
+const EyeEmblem3D = dynamic(
+  () => import("@/components/EyeEmblem3D").then((m) => m.EyeEmblem3D),
+  { ssr: false, loading: () => <EyeEmblemFallback className="h-44 w-44 sm:h-52 sm:w-52" /> }
+);
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const TIMELINE = [
-  { at: 120, beat: 1 }, // Studio card ("CALM IN CHAOS")
-  { at: 480, beat: 2 }, // Name ("DEBABRATA PRITAM")
-  { at: 780, beat: 3 }, // "THE SERIES"
-  { at: 1080, beat: 4 }, // Portrait rim-light reveal
-  { at: 1360, beat: 5 }, // Role tagline
-  { at: 1600, beat: 6 }, // Enter button
+  { at: 120, beat: 1 }, // Crimson eclipse emergence
+  { at: 420, beat: 2 }, // Abstract 3D emblem reveal
+  { at: 760, beat: 3 }, // Name + academic affiliation
+  { at: 1080, beat: 4 }, // Role + CALM IN CHAOS
+  { at: 1380, beat: 5 }, // Enter Portfolio CTA
 ];
 
 /**
- * Theatrical premiere opening sequence ("DEBABRATA PRITAM · THE SERIES").
- * Fast, skippable via Esc / Enter / SKIP INTRO, and reduced-motion friendly.
+ * Session-once cinematic opening sequence before the 4-persona selector.
+ * Features obsidian + deep burgundy eclipse atmosphere, original 3D geometric
+ * eye-inspired emblem, academic details, role, and exact tagline CALM IN CHAOS.
+ * Fast, replayable, reduced-motion safe, and never blocks entry on WebGL failure.
  */
 export function OpeningSequence({ onDone }: { onDone: () => void }) {
   useScrollLock(true);
   const reduced = useReducedMotionPref();
-  const [beat, setBeat] = useState(reduced ? 6 : 0);
+  const [beat, setBeat] = useState(reduced ? 5 : 0);
 
   useEffect(() => {
     if (reduced) return;
@@ -46,155 +53,128 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[120] overflow-hidden bg-[#0D1115]"
-      exit={{ opacity: 0, scale: 1.03, filter: "blur(10px)" }}
-      transition={{ duration: 0.65, ease: EASE }}
+      className="fixed inset-0 z-[120] flex flex-col items-center justify-center overflow-hidden bg-[#08080B] px-5 py-8 text-center"
+      exit={{ opacity: 0, scale: 1.02 }}
+      transition={{ duration: 0.55, ease: EASE }}
       role="dialog"
       aria-modal="true"
       aria-label="Portfolio opening sequence"
     >
-      {/* Top & bottom cinema letterbox bars */}
+      {/* Top & bottom letterbox bars */}
       <motion.div
-        className="absolute inset-x-0 top-0 z-30 h-[6vh] bg-[#07090C]"
+        className="absolute inset-x-0 top-0 z-30 h-[5vh] bg-[#040406]"
         initial={{ y: 0 }}
-        animate={{ y: beat >= 6 ? "-100%" : 0 }}
-        transition={{ duration: 0.9, ease: EASE }}
+        animate={{ y: beat >= 5 ? "-100%" : 0 }}
+        transition={{ duration: 0.8, ease: EASE }}
       />
       <motion.div
-        className="absolute inset-x-0 bottom-0 z-30 h-[6vh] bg-[#07090C]"
+        className="absolute inset-x-0 bottom-0 z-30 h-[5vh] bg-[#040406]"
         initial={{ y: 0 }}
-        animate={{ y: beat >= 6 ? "100%" : 0 }}
-        transition={{ duration: 0.9, ease: EASE }}
+        animate={{ y: beat >= 5 ? "100%" : 0 }}
+        transition={{ duration: 0.8, ease: EASE }}
       />
 
-      {/* Warm sunlight radial glow */}
+      {/* Deep burgundy + crimson eclipse atmospheric lighting */}
       <motion.div
         aria-hidden="true"
-        className="absolute inset-0"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(60% 50% at 50% 55%, rgba(213, 182, 142, 0.2), rgba(130, 154, 168, 0.08) 45%, transparent 72%)",
+            "radial-gradient(52% 48% at 50% 42%, rgba(185,35,61,0.22), rgba(40,19,27,0.5) 38%, rgba(8,8,11,0.98) 76%)",
         }}
         initial={{ opacity: 0 }}
-        animate={{ opacity: beat >= 2 ? 1 : 0 }}
+        animate={{ opacity: beat >= 1 ? 1 : 0 }}
         transition={{ duration: 0.9 }}
       />
 
-      {/* Beat 1: Studio Original Card */}
-      <AnimatePresence>
-        {beat === 1 ? (
-          <motion.div
-            key="studio"
-            className="absolute inset-0 flex items-center justify-center px-4 text-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-          >
-            <motion.p
-              className="font-mono text-xs font-medium text-[#9FB3BF] uppercase sm:text-sm"
-              initial={{ letterSpacing: "0.2em", opacity: 0 }}
-              animate={{ letterSpacing: "0.45em", opacity: 1 }}
-              transition={{ duration: 0.6, ease: EASE }}
-            >
-              CALM IN CHAOS · A DEBABRATA PRITAM ORIGINAL
-            </motion.p>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-
-      {/* Portrait Reveal */}
-      <motion.div
-        className="absolute inset-x-0 bottom-0 z-0 mx-auto flex h-[62vh] max-w-[780px] items-end justify-center"
-        initial={{ opacity: 0, scale: 1.08 }}
-        animate={beat >= 4 ? { opacity: 0.92, scale: 1 } : {}}
-        transition={{ duration: 1.0, ease: EASE }}
-      >
-        <Image
-          src={profile.photo.src}
-          alt={profile.photo.alt}
-          width={profile.photo.width}
-          height={profile.photo.height}
-          priority
-          className="h-full w-auto max-w-none object-contain object-bottom [mask-image:radial-gradient(closest-side,black_58%,transparent_98%)]"
-        />
-      </motion.div>
+      {/* Subtle fine grain */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-[1] bg-[radial-gradient(70%_60%_at_50%_40%,transparent_28%,rgba(13,17,21,0.92)_100%)]"
+        className="bg-fine-grain pointer-events-none absolute inset-0 opacity-60"
       />
 
-      {/* Primary Lockup — NO trailing period after DEBABRATA PRITAM */}
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
+      <div className="relative z-10 flex max-w-2xl flex-col items-center">
+        {/* Original Abstract 3D Eye-Inspired Emblem */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.86 }}
+          animate={beat >= 2 ? { opacity: 1, scale: 1 } : {}}
+          transition={{ duration: 0.75, ease: EASE }}
+          className="mb-4 flex items-center justify-center sm:mb-6"
+        >
+          <EyeEmblem3D className="h-40 w-40 sm:h-52 sm:w-52" />
+        </motion.div>
+
+        {/* Name — NO trailing full stop */}
         <motion.h2
-          className="font-cinema leading-[0.86] text-[#E9E8E0] drop-shadow-[0_8px_40px_rgba(0,0,0,0.85)]"
-          style={{ fontSize: "clamp(3.6rem, 12vw, 9.5rem)" }}
-          initial={{ opacity: 0, scale: 1.18, letterSpacing: "0.28em" }}
+          initial={{ opacity: 0, y: 14, letterSpacing: "0.18em" }}
           animate={
-            beat >= 2
-              ? {
-                  opacity: 1,
-                  scale: 1,
-                  letterSpacing: "0.04em",
-                  y: beat >= 4 ? "-26vh" : 0,
-                }
-              : {}
+            beat >= 3 ? { opacity: 1, y: 0, letterSpacing: "0.06em" } : {}
           }
-          transition={{ duration: 0.85, ease: EASE }}
+          transition={{ duration: 0.65, ease: EASE }}
+          className="font-cinema text-[clamp(2.8rem,9vw,5.4rem)] leading-[0.9] text-[#F0ECEB] drop-shadow-[0_6px_32px_rgba(185,35,61,0.28)]"
         >
           DEBABRATA PRITAM
         </motion.h2>
-        <motion.p
-          className="mt-1 font-mono text-xs font-bold tracking-[0.55em] text-[#D5B68E] uppercase sm:text-sm"
-          initial={{ opacity: 0 }}
-          animate={
-            beat >= 3
-              ? { opacity: 1, y: beat >= 4 ? "-26vh" : 0 }
-              : {}
-          }
-          transition={{ duration: 0.65, ease: EASE }}
-        >
-          THE SERIES
-        </motion.p>
-      </div>
 
-      {/* Role + Enter Button */}
-      <div className="absolute inset-x-0 bottom-[9vh] z-20 flex flex-col items-center gap-5 px-4 text-center">
-        <motion.p
-          className="font-mono text-[10px] font-semibold tracking-[0.24em] text-[#E9E8E0]/90 uppercase sm:text-xs sm:tracking-[0.34em]"
-          initial={{ opacity: 0, y: 12 }}
-          animate={beat >= 5 ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55, ease: EASE }}
-        >
-          {profile.displayTitle}
-        </motion.p>
-
+        {/* Academic Info */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={beat >= 6 ? { opacity: 1, scale: 1 } : {}}
+          initial={{ opacity: 0, y: 10 }}
+          animate={beat >= 3 ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
+          className="mt-3 space-y-0.5 font-mono text-[11px] text-[#ADB3BD] sm:text-xs"
+        >
+          <p>Department of Computer Science and Engineering</p>
+          <p className="text-[#999096]">{profile.university}</p>
+        </motion.div>
+
+        {/* Role & Exact Tagline */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={beat >= 4 ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.55, ease: EASE }}
+          className="mt-5 space-y-2.5"
+        >
+          <p className="font-mono text-[10.5px] font-semibold tracking-[0.2em] text-[#ADB3BD] uppercase sm:text-xs sm:tracking-[0.26em]">
+            {profile.displayTitle}
+          </p>
+          <div className="flex items-center justify-center gap-3">
+            <span className="h-px w-8 bg-[#6F1528]" aria-hidden="true" />
+            <span className="font-mono text-xs font-bold tracking-[0.34em] text-[#D04A57] uppercase sm:text-sm">
+              {profile.brandStatement}
+            </span>
+            <span className="h-px w-8 bg-[#6F1528]" aria-hidden="true" />
+          </div>
+        </motion.div>
+
+        {/* Enter Portfolio CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={beat >= 5 ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.45, ease: EASE }}
+          className="mt-8"
         >
           <MagneticButton>
             <button
               type="button"
               data-cursor="play"
               onClick={onDone}
-              tabIndex={beat >= 6 ? 0 : -1}
-              className="group flex items-center gap-3 rounded-full bg-[#D5B68E] px-8 py-3.5 font-mono text-xs font-bold tracking-[0.16em] text-[#151B20] uppercase shadow-[0_0_50px_rgba(213,182,142,0.38)] transition hover:bg-[#E9E8E0]"
+              tabIndex={beat >= 5 ? 0 : -1}
+              className="group inline-flex items-center gap-3 rounded-[2px] border border-[#D04A57]/60 bg-[#B9233D] px-8 py-3.5 font-mono text-xs font-bold tracking-[0.2em] text-[#F0ECEB] uppercase shadow-[0_0_40px_rgba(185,35,61,0.35)] transition hover:bg-[#F0ECEB] hover:text-[#08080B]"
             >
-              <span className="text-sm transition-transform group-hover:scale-125">
-                ▶
+              <span>Enter Portfolio</span>
+              <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                →
               </span>
-              <span>Enter Series</span>
             </button>
           </MagneticButton>
         </motion.div>
       </div>
 
+      {/* Skip control always accessible */}
       <button
         type="button"
         onClick={onDone}
-        className="absolute top-[calc(6vh+14px)] right-4 z-40 rounded-full border border-white/20 bg-[#151B20]/75 px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.2em] text-[#C5CBC9] transition hover:border-[#D5B68E] hover:text-[#E9E8E0]"
+        className="absolute top-[calc(5vh+14px)] right-4 z-40 rounded-[2px] border border-[rgba(173,179,189,0.25)] bg-[#151116]/85 px-4 py-2 font-mono text-[10.5px] font-semibold tracking-[0.2em] text-[#ADB3BD] transition hover:border-[#B9233D] hover:text-[#F0ECEB]"
       >
         SKIP INTRO
       </button>

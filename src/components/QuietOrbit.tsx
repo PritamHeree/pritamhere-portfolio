@@ -5,94 +5,78 @@ import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 
 /**
- * Refined Kakashi & Itachi-inspired static SVG fallback for initial hydration,
- * compact mobile viewports, prefers-reduced-motion, or WebGL fallback.
+ * Refined static crimson-eclipse SVG fallback used during initial hydration,
+ * on compact mobile viewports, when prefers-reduced-motion is enabled,
+ * or if WebGL context initialization fails.
  */
 export function QuietOrbitFallback() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute -inset-x-4 -inset-y-8 -z-10 flex items-center justify-center opacity-85 sm:-inset-x-10 sm:-inset-y-12"
+      className="pointer-events-none absolute -inset-x-4 -inset-y-8 z-0 flex items-center justify-center opacity-90 sm:-inset-x-10 sm:-inset-y-12"
     >
       <svg
         viewBox="0 0 420 420"
-        className="h-full w-full max-w-[520px]"
+        className="h-full w-full max-w-[540px]"
         fill="none"
       >
         <defs>
-          <radialGradient id="shinobi-halo-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#829AA8" stopOpacity="0.16" />
-            <stop offset="48%" stopColor="#A83B40" stopOpacity="0.09" />
-            <stop offset="72%" stopColor="#D5B68E" stopOpacity="0.05" />
-            <stop offset="100%" stopColor="#151B20" stopOpacity="0" />
+          <radialGradient id="crimson-eclipse-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="36%" stopColor="#08080B" stopOpacity="1" />
+            <stop offset="56%" stopColor="#6F1528" stopOpacity="0.46" />
+            <stop offset="72%" stopColor="#B9233D" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#08080B" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <circle cx="210" cy="210" r="196" fill="url(#shinobi-halo-glow)" />
-        {/* Twin silver-slate seal rings */}
+        <circle cx="210" cy="210" r="196" fill="url(#crimson-eclipse-glow)" />
         <circle
           cx="210"
           cy="210"
-          r="176"
-          stroke="#C5CBC9"
+          r="178"
+          stroke="#ADB3BD"
           strokeOpacity="0.28"
           strokeWidth="1"
-          strokeDasharray="18 8 4 8"
+          strokeDasharray="20 8 4 8"
         />
         <ellipse
           cx="210"
           cy="210"
           rx="186"
-          ry="74"
-          transform="rotate(-22 210 210)"
-          stroke="#829AA8"
-          strokeOpacity="0.34"
+          ry="72"
+          transform="rotate(-20 210 210)"
+          stroke="#ADB3BD"
+          strokeOpacity="0.32"
           strokeWidth="1"
         />
-        {/* Subtle muted-crimson triad iris arc */}
         <circle
           cx="210"
           cy="210"
           r="138"
-          stroke="#A83B40"
-          strokeOpacity="0.32"
-          strokeWidth="1.2"
-          strokeDasharray="36 18"
+          stroke="#B9233D"
+          strokeOpacity="0.52"
+          strokeWidth="1.4"
         />
-        {/* Quiet Raikiri silver-mist filament */}
-        <path
-          d="M58 170 L84 156 L79 168 L108 148 L100 164 L126 150"
-          stroke="#B6D4E3"
-          strokeOpacity="0.45"
+        <circle
+          cx="210"
+          cy="210"
+          r="124"
+          stroke="#6F1528"
+          strokeOpacity="0.44"
           strokeWidth="1"
-          strokeLinecap="round"
+          strokeDasharray="40 20"
         />
         <path
-          d="M362 246 L336 260 L341 248 L314 268 L322 252 L296 266"
-          stroke="#B6D4E3"
-          strokeOpacity="0.4"
-          strokeWidth="1"
-          strokeLinecap="round"
-        />
-        {/* Three calm crow feather silhouettes */}
-        <path
-          d="M334 86 C356 80 374 96 364 114 C350 104 340 102 326 106 C332 98 332 92 334 86 Z"
-          fill="#1B2127"
-          stroke="#C5CBC9"
+          d="M336 86 C356 80 374 96 364 114 C350 104 340 102 326 106 C332 98 332 92 336 86 Z"
+          fill="#151116"
+          stroke="#ADB3BD"
           strokeOpacity="0.3"
           strokeWidth="0.8"
         />
         <path
           d="M78 308 C58 318 46 304 54 286 C66 294 76 296 90 290 C84 298 82 303 78 308 Z"
-          fill="#1B2127"
-          stroke="#A83B40"
-          strokeOpacity="0.38"
-          strokeWidth="0.8"
-        />
-        <path
-          d="M322 332 C340 342 358 334 352 318 C339 322 330 322 318 316 C320 322 321 327 322 332 Z"
-          fill="#1B2127"
-          stroke="#788F7B"
-          strokeOpacity="0.35"
+          fill="#151116"
+          stroke="#B9233D"
+          strokeOpacity="0.48"
           strokeWidth="0.8"
         />
       </svg>
@@ -100,82 +84,49 @@ export function QuietOrbitFallback() {
   );
 }
 
-function createSoftParticleTexture(): THREE.CanvasTexture | null {
+function createSoftGlowTexture(): THREE.CanvasTexture | null {
   const canvas = document.createElement("canvas");
-  canvas.width = 32;
-  canvas.height = 32;
+  canvas.width = 64;
+  canvas.height = 64;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
 
-  const grad = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-  grad.addColorStop(0, "rgba(233, 232, 224, 1)");
-  grad.addColorStop(0.35, "rgba(197, 203, 201, 0.56)");
-  grad.addColorStop(1, "rgba(21, 27, 32, 0)");
+  const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 30);
+  grad.addColorStop(0, "rgba(208, 74, 87, 0.44)");
+  grad.addColorStop(0.35, "rgba(185, 35, 61, 0.18)");
+  grad.addColorStop(0.68, "rgba(111, 21, 40, 0.06)");
+  grad.addColorStop(0.95, "rgba(8, 8, 11, 0)");
+  grad.addColorStop(1, "rgba(8, 8, 11, 0)");
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 32, 32);
+  ctx.fillRect(0, 0, 64, 64);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.needsUpdate = true;
   return texture;
 }
 
-/**
- * Procedural curved obsidian feather blade representing Itachi's quiet crows
- * carried gently through Leaf-village wind behind the portrait.
- */
 function createFeatherGeometry(): THREE.BufferGeometry {
   const shape = new THREE.Shape();
   shape.moveTo(0, -0.22);
-  shape.bezierCurveTo(0.065, -0.1, 0.085, 0.06, 0.025, 0.21);
-  shape.quadraticCurveTo(0, 0.26, -0.02, 0.21);
-  shape.bezierCurveTo(-0.075, 0.05, -0.055, -0.09, 0, -0.22);
+  shape.bezierCurveTo(0.062, -0.1, 0.082, 0.06, 0.022, 0.21);
+  shape.quadraticCurveTo(0, 0.25, -0.018, 0.21);
+  shape.bezierCurveTo(-0.072, 0.05, -0.052, -0.09, 0, -0.22);
 
   const geo = new THREE.ShapeGeometry(shape, 10);
   const pos = geo.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const y = pos.getY(i);
-    // Slight natural arch along spine and barb curve
-    const z = Math.sin(y * 6.5) * 0.028 + x * x * 1.6;
-    pos.setZ(i, z);
+    pos.setZ(i, Math.sin(y * 6.5) * 0.026 + x * x * 1.5);
   }
   geo.computeVertexNormals();
   return geo;
 }
 
 /**
- * Generates a delicate jagged Raikiri / Chidori arc filament along a partial ring.
- */
-function buildLightningArcPoints(
-  radius: number,
-  startAngle: number,
-  span: number,
-  segments: number,
-  jitterSeed: number
-): Float32Array {
-  const arr = new Float32Array((segments + 1) * 3);
-  for (let i = 0; i <= segments; i++) {
-    const u = i / segments;
-    const envelope = Math.sin(u * Math.PI);
-    const angle = startAngle + u * span;
-    const wave =
-      (Math.sin(i * 4.7 + jitterSeed * 2.1) * 0.085 +
-        Math.cos(i * 9.3 + jitterSeed * 1.3) * 0.045) *
-      envelope;
-    const r = radius + wave;
-    arr[i * 3] = Math.cos(angle) * r;
-    arr[i * 3 + 1] = Math.sin(angle) * r;
-    arr[i * 3 + 2] = Math.sin(i * 3.1 + jitterSeed) * 0.11 * envelope;
-  }
-  return arr;
-}
-
-/**
- * "QUIET SHINOBI HALO": Tasteful Kakashi Hatake & Itachi Uchiha-inspired Three.js aura
- * behind the hero portrait:
- * - Etched silver-slate seal rings + calm Raikiri/Chidori whisper lightning filaments (Kakashi)
- * - Stylized orbiting obsidian crow feathers + restrained muted-crimson triad ring (Itachi)
- * - Drifting muted Leaf sage motes + warm champagne dust (Calm in Chaos)
+ * Crimson-and-Obsidian 3D Eclipse Orbital Sculpture behind the hero portrait.
+ * Combines moonlight-silver precision rings, a muted-crimson corona halo,
+ * abstract triad crescents, and 16 slowly drifting obsidian crow feathers.
  */
 export function QuietOrbitCanvas() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -184,12 +135,10 @@ export function QuietOrbitCanvas() {
 
   useEffect(() => {
     if (prefersReducedMotion) return;
-
     const container = containerRef.current;
     if (!container) return;
 
-    const isDesktopViewport = window.matchMedia("(min-width: 768px)").matches;
-    if (!isDesktopViewport) {
+    if (!window.matchMedia("(min-width: 768px)").matches) {
       const id = window.requestAnimationFrame(() => setFallbackActive(true));
       return () => window.cancelAnimationFrame(id);
     }
@@ -213,7 +162,7 @@ export function QuietOrbitCanvas() {
       0.1,
       40
     );
-    camera.position.set(0, 0, 5.65);
+    camera.position.set(0, 0, 5.75);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.setSize(container.clientWidth, container.clientHeight);
@@ -223,163 +172,151 @@ export function QuietOrbitCanvas() {
     renderer.domElement.style.display = "block";
     container.appendChild(renderer.domElement);
 
-    const ambient = new THREE.AmbientLight(0x829aa8, 1.15);
-    scene.add(ambient);
+    scene.add(new THREE.AmbientLight(0x28131b, 1.1));
 
-    const silverKeyLight = new THREE.DirectionalLight(0xd9e4eb, 1.7);
-    silverKeyLight.position.set(-4, 3.8, 5);
-    scene.add(silverKeyLight);
+    const moonKey = new THREE.DirectionalLight(0xadb3bd, 1.9);
+    moonKey.position.set(3.6, 4.0, 5.0);
+    scene.add(moonKey);
 
-    const crimsonWhisperLight = new THREE.PointLight(0xa83b40, 2.3, 12);
-    crimsonWhisperLight.position.set(-2.5, -1.8, 2.6);
-    scene.add(crimsonWhisperLight);
+    const crimsonRim = new THREE.PointLight(0xb9233d, 4.4, 14);
+    crimsonRim.position.set(-2.4, 0.8, 2.4);
+    scene.add(crimsonRim);
 
-    const warmRimLight = new THREE.PointLight(0xd5b68e, 3.1, 14);
-    warmRimLight.position.set(2.8, 1.9, 3.2);
-    scene.add(warmRimLight);
+    const scarletLight = new THREE.PointLight(0xd04a57, 2.5, 12);
+    scarletLight.position.set(2.6, -1.6, 2.8);
+    scene.add(scarletLight);
 
     const haloGroup = new THREE.Group();
     scene.add(haloGroup);
 
-    // 1. Outer silver seal ring (Kakashi's calm precision)
-    const outerRingGeo = new THREE.TorusGeometry(2.32, 0.012, 16, 128);
-    const outerRingMat = new THREE.MeshStandardMaterial({
-      color: 0xc5cbc9,
-      metalness: 0.85,
-      roughness: 0.2,
+    // Soft atmospheric eclipse corona glow
+    const glowTexture = createSoftGlowTexture();
+    const glowMat = new THREE.SpriteMaterial({
+      map: glowTexture,
       transparent: true,
       opacity: 0.72,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
     });
-    const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
+    const coronaSprite = new THREE.Sprite(glowMat);
+    coronaSprite.scale.set(4.5, 4.5, 1);
+    coronaSprite.position.set(0, 0, -0.5);
+    haloGroup.add(coronaSprite);
+
+    // Outer moonlight-silver ring with subtle etched compass ticks
+    const outerRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.3, 0.012, 16, 128),
+      new THREE.MeshStandardMaterial({
+        color: 0xadb3bd,
+        metalness: 0.88,
+        roughness: 0.18,
+        transparent: true,
+        opacity: 0.7,
+      })
+    );
     outerRing.rotation.set(0.22, -0.18, 0);
     haloGroup.add(outerRing);
 
-    // Etched tactical compass ticks along the outer seal ring (24 notches)
-    const tickGeo = new THREE.BoxGeometry(0.018, 0.13, 0.012);
+    const tickGeo = new THREE.BoxGeometry(0.016, 0.12, 0.012);
     const tickMat = new THREE.MeshStandardMaterial({
-      color: 0xd5b68e,
-      metalness: 0.75,
-      roughness: 0.25,
+      color: 0xadb3bd,
+      metalness: 0.8,
+      roughness: 0.24,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.55,
     });
     const tickRing = new THREE.Group();
     for (let i = 0; i < 24; i++) {
       const a = (i / 24) * Math.PI * 2;
       const tick = new THREE.Mesh(tickGeo, tickMat);
-      const long = i % 6 === 0;
-      tick.scale.set(long ? 1.4 : 0.85, long ? 1.45 : 0.75, 1);
-      tick.position.set(Math.cos(a) * 2.32, Math.sin(a) * 2.32, 0);
+      const major = i % 6 === 0;
+      tick.scale.set(major ? 1.35 : 0.8, major ? 1.45 : 0.7, 1);
+      tick.position.set(Math.cos(a) * 2.3, Math.sin(a) * 2.3, 0);
       tick.rotation.z = a - Math.PI * 0.5;
       tickRing.add(tick);
     }
     tickRing.rotation.set(0.22, -0.18, 0);
     haloGroup.add(tickRing);
 
-    // 2. Restrained deep-crimson inner triad ring (subtle Itachi Uchiha motif)
-    const crimsonGroup = new THREE.Group();
-    const crimsonRingGeo = new THREE.TorusGeometry(1.78, 0.015, 16, 112);
-    const crimsonRingMat = new THREE.MeshStandardMaterial({
-      color: 0xa83b40,
-      emissive: 0x611b1e,
-      emissiveIntensity: 0.55,
-      metalness: 0.7,
-      roughness: 0.28,
+    // Primary crimson eclipse ring
+    const eclipseRingMat = new THREE.MeshStandardMaterial({
+      color: 0xb9233d,
+      emissive: 0x6f1528,
+      emissiveIntensity: 0.85,
+      metalness: 0.74,
+      roughness: 0.24,
       transparent: true,
-      opacity: 0.62,
+      opacity: 0.88,
     });
-    const crimsonRing = new THREE.Mesh(crimsonRingGeo, crimsonRingMat);
-    crimsonGroup.add(crimsonRing);
+    const eclipseRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.82, 0.016, 18, 128),
+      eclipseRingMat
+    );
+    eclipseRing.rotation.set(0.28, 0.38, -0.25);
+    haloGroup.add(eclipseRing);
 
-    // Three refined swept crescent blades orbiting the crimson ring (abstract Mangekyo silhouette, zero loud eyeball)
+    // Sculpted inner triad crescents (abstract geometric symmetry)
+    const triadGroup = new THREE.Group();
     const bladeShape = new THREE.Shape();
     bladeShape.moveTo(0, 0);
-    bladeShape.quadraticCurveTo(0.24, 0.14, 0.18, 0.44);
-    bladeShape.quadraticCurveTo(0.06, 0.22, 0, 0);
+    bladeShape.quadraticCurveTo(0.24, 0.13, 0.17, 0.42);
+    bladeShape.quadraticCurveTo(0.05, 0.21, 0, 0);
     const bladeGeo = new THREE.ShapeGeometry(bladeShape, 12);
     const bladeMat = new THREE.MeshStandardMaterial({
-      color: 0x161b21,
-      emissive: 0x7b282c,
-      emissiveIntensity: 0.35,
+      color: 0x151116,
+      emissive: 0xb9233d,
+      emissiveIntensity: 0.42,
       metalness: 0.8,
       roughness: 0.22,
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.84,
     });
     for (let i = 0; i < 3; i++) {
       const a = (i / 3) * Math.PI * 2;
       const blade = new THREE.Mesh(bladeGeo, bladeMat);
-      blade.position.set(Math.cos(a) * 1.62, Math.sin(a) * 1.62, 0.02);
-      blade.rotation.z = a + 0.52;
-      crimsonGroup.add(blade);
+      blade.position.set(Math.cos(a) * 1.62, Math.sin(a) * 1.62, -0.04);
+      blade.rotation.z = a + 0.54;
+      triadGroup.add(blade);
     }
-    crimsonGroup.rotation.set(0.32, 0.45, -0.3);
-    haloGroup.add(crimsonGroup);
+    triadGroup.rotation.set(0.28, 0.38, -0.25);
+    haloGroup.add(triadGroup);
 
-    // 3. Inclined rain-blue steel orbital ring (Kakashi silver-rain palette)
-    const rainRingGeo = new THREE.TorusGeometry(2.04, 0.011, 14, 112);
-    const rainRingMat = new THREE.MeshStandardMaterial({
-      color: 0x829aa8,
-      metalness: 0.78,
-      roughness: 0.22,
-      transparent: true,
-      opacity: 0.6,
-    });
-    const rainRing = new THREE.Mesh(rainRingGeo, rainRingMat);
-    rainRing.rotation.set(-0.92, 0.58, 0.34);
-    haloGroup.add(rainRing);
+    // Inclined moonlight-silver steel ring
+    const inclinedRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.08, 0.01, 14, 112),
+      new THREE.MeshStandardMaterial({
+        color: 0x999096,
+        metalness: 0.84,
+        roughness: 0.22,
+        transparent: true,
+        opacity: 0.55,
+      })
+    );
+    inclinedRing.rotation.set(-0.92, 0.56, 0.32);
+    haloGroup.add(inclinedRing);
 
-    // 4. Three quiet Raikiri / Chidori whisper-lightning filament arcs
-    const arcSpecs = [
-      { radius: 2.16, start: 0.3, span: 1.3, segs: 20, seed: 1.2 },
-      { radius: 2.24, start: 2.55, span: 1.15, segs: 18, seed: 3.8 },
-      { radius: 1.92, start: 4.55, span: 1.1, segs: 18, seed: 6.4 },
-    ];
-    const lightningArcs: THREE.Line[] = [];
-    const lightningMat = new THREE.LineBasicMaterial({
-      color: 0xb6d4e3,
-      transparent: true,
-      opacity: 0.44,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    for (const spec of arcSpecs) {
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute(
-        "position",
-        new THREE.BufferAttribute(
-          buildLightningArcPoints(spec.radius, spec.start, spec.span, spec.segs, spec.seed),
-          3
-        )
-      );
-      const arc = new THREE.Line(geo, lightningMat);
-      arc.rotation.set(0.28, -0.22, spec.seed * 0.4);
-      lightningArcs.push(arc);
-      haloGroup.add(arc);
-    }
-
-    // 5. 20 Stylized Obsidian Crow Feathers (Itachi motif drifting quietly around the portrait)
+    // 16 drifting obsidian crow feathers
     const featherGeo = createFeatherGeometry();
-    const featherMat = new THREE.MeshStandardMaterial({
-      color: 0x181d24,
-      emissive: 0x262127,
-      emissiveIntensity: 0.35,
+    const featherDarkMat = new THREE.MeshStandardMaterial({
+      color: 0x151116,
+      emissive: 0x28131b,
+      emissiveIntensity: 0.3,
       metalness: 0.72,
-      roughness: 0.32,
+      roughness: 0.34,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.9,
+    });
+    const featherRimMat = new THREE.MeshStandardMaterial({
+      color: 0x28131b,
+      emissive: 0x6f1528,
+      emissiveIntensity: 0.42,
+      metalness: 0.78,
+      roughness: 0.26,
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.88,
-    });
-    const featherRimMat = new THREE.MeshStandardMaterial({
-      color: 0x2b2328,
-      emissive: 0x8a3035,
-      emissiveIntensity: 0.28,
-      metalness: 0.76,
-      roughness: 0.28,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.86,
     });
 
     interface FeatherState {
@@ -389,106 +326,55 @@ export function QuietOrbitCanvas() {
       radius: number;
       yAmp: number;
       phase: number;
-      spinSpeed: number;
+      spin: number;
     }
     const feathers: FeatherState[] = [];
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 16; i++) {
       const mesh = new THREE.Mesh(
         featherGeo,
-        i % 4 === 0 ? featherRimMat : featherMat
+        i % 4 === 0 ? featherRimMat : featherDarkMat
       );
-      const scale = 0.62 + (i % 5) * 0.14;
+      const scale = 0.62 + (i % 4) * 0.14;
       mesh.scale.set(scale, scale, scale);
       haloGroup.add(mesh);
       feathers.push({
         mesh,
-        angle: (i / 20) * Math.PI * 2,
-        speed: 0.14 + (i % 4) * 0.045,
-        radius: 1.75 + (i % 6) * 0.15,
-        yAmp: 0.45 + (i % 5) * 0.18,
-        phase: i * 0.9,
-        spinSpeed: (i % 2 === 0 ? 1 : -1) * (0.45 + (i % 3) * 0.2),
+        angle: (i / 16) * Math.PI * 2,
+        speed: 0.11 + (i % 4) * 0.032,
+        radius: 1.84 + (i % 5) * 0.16,
+        yAmp: 0.42 + (i % 4) * 0.18,
+        phase: i * 1.05,
+        spin: (i % 2 === 0 ? 1 : -1) * (0.35 + (i % 3) * 0.16),
       });
     }
 
-    // 6. Calm dust, ember & Leaf-sage motes (96 points)
-    const particleCount = 96;
-    const positions = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
-    const colSilver = new THREE.Color(0xc5cbc9);
-    const colSage = new THREE.Color(0x788f7b);
-    const colGold = new THREE.Color(0xd5b68e);
-    const colCrimson = new THREE.Color(0xb84a4f);
-    for (let i = 0; i < particleCount; i++) {
-      const radius = 1.45 + (i % 8) * 0.17;
-      const theta = (i / particleCount) * Math.PI * 2;
-      const phi = ((i * 1.618) % 1) * Math.PI - Math.PI * 0.5;
-      positions[i * 3] = radius * Math.cos(theta) * Math.cos(phi);
-      positions[i * 3 + 1] = radius * Math.sin(phi) * 0.85;
-      positions[i * 3 + 2] = radius * Math.sin(theta) * Math.cos(phi);
-
-      const pick =
-        i % 9 === 0
-          ? colCrimson
-          : i % 5 === 0
-            ? colSage
-            : i % 3 === 0
-              ? colGold
-              : colSilver;
-      colors[i * 3] = pick.r;
-      colors[i * 3 + 1] = pick.g;
-      colors[i * 3 + 2] = pick.b;
-    }
-
-    const particlesGeo = new THREE.BufferGeometry();
-    particlesGeo.setAttribute(
-      "position",
-      new THREE.BufferAttribute(positions, 3)
-    );
-    particlesGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    const particleTexture = createSoftParticleTexture();
-    const particlesMat = new THREE.PointsMaterial({
-      size: 0.056,
-      vertexColors: true,
-      map: particleTexture,
-      transparent: true,
-      opacity: 0.62,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    const particles = new THREE.Points(particlesGeo, particlesMat);
-    haloGroup.add(particles);
-
-    const targetPointer = { x: 0, y: 0 };
-    const currentPointer = { x: 0, y: 0 };
-    let boostVelocity = 0;
-    let accumImpulse = 0;
-    let pulseScale = 0;
-    let lightningFlare = 0;
+    const targetPtr = { x: 0, y: 0 };
+    const currPtr = { x: 0, y: 0 };
+    let pulseVel = 0;
+    let accumSpin = 0;
+    let flare = 0;
     let isVisible = true;
     let rafId = 0;
-    let lastJitter = 0;
     const startTime = performance.now();
 
     const onPointerMove = (e: PointerEvent) => {
-      targetPointer.x = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
-      targetPointer.y = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+      targetPtr.x = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+      targetPtr.y = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
     };
 
     const onPulse = () => {
-      boostVelocity = Math.min(boostVelocity + 0.11, 0.22);
-      pulseScale = 0.075;
-      lightningFlare = 1.0;
+      pulseVel = Math.min(pulseVel + 0.1, 0.2);
+      flare = 1.0;
     };
 
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (!entry || !renderer) return;
-      const width = Math.max(entry.contentRect.width, 1);
-      const height = Math.max(entry.contentRect.height, 1);
-      camera.aspect = width / height;
+      const w = Math.max(entry.contentRect.width, 1);
+      const h = Math.max(entry.contentRect.height, 1);
+      camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(width, height);
+      renderer.setSize(w, h);
     });
     resizeObserver.observe(container);
 
@@ -508,74 +394,44 @@ export function QuietOrbitCanvas() {
       if (!isVisible || document.visibilityState === "hidden" || !renderer) return;
 
       const t = (performance.now() - startTime) * 0.001;
+      currPtr.x += (targetPtr.x - currPtr.x) * 0.05;
+      currPtr.y += (targetPtr.y - currPtr.y) * 0.05;
+      accumSpin += pulseVel;
+      pulseVel *= 0.94;
+      flare *= 0.93;
 
-      currentPointer.x += (targetPointer.x - currentPointer.x) * 0.055;
-      currentPointer.y += (targetPointer.y - currentPointer.y) * 0.055;
-      accumImpulse += boostVelocity;
-      boostVelocity *= 0.94;
-      pulseScale *= 0.92;
-      lightningFlare *= 0.93;
+      haloGroup.rotation.y = t * 0.06 + currPtr.x * 0.3 + accumSpin * 0.55;
+      haloGroup.rotation.x = Math.sin(t * 0.15) * 0.07 + currPtr.y * 0.2;
 
-      const scaleFactor = 1 + pulseScale;
-      haloGroup.scale.set(scaleFactor, scaleFactor, scaleFactor);
-      haloGroup.rotation.y = t * 0.08 + currentPointer.x * 0.34 + accumImpulse * 0.65;
-      haloGroup.rotation.x = Math.sin(t * 0.18) * 0.08 + currentPointer.y * 0.22;
+      outerRing.rotation.z = t * 0.05;
+      tickRing.rotation.z = -t * 0.04;
+      inclinedRing.rotation.z = 0.32 + t * 0.07;
+      triadGroup.rotation.z = -0.25 - t * 0.12 - accumSpin * 0.95;
 
-      outerRing.rotation.z = t * 0.06;
-      tickRing.rotation.z = -t * 0.045;
-      crimsonGroup.rotation.z = -0.3 - t * 0.14 - accumImpulse * 0.9;
-      crimsonRingMat.emissiveIntensity = 0.55 + lightningFlare * 0.9;
-      rainRing.rotation.z = 0.34 + t * 0.085;
+      eclipseRingMat.emissiveIntensity = 0.8 + Math.sin(t * 0.9) * 0.15 + flare * 0.95;
+      glowMat.opacity = 0.62 + Math.sin(t * 0.9) * 0.08 + flare * 0.28;
+      crimsonRim.intensity = 4.0 + flare * 3.0;
+      crimsonRim.position.x = -2.2 + currPtr.x * 1.2;
+      crimsonRim.position.y = 0.8 - currPtr.y * 0.9;
 
-      // Calm periodic Chidori shimmer (~every 0.14s only, ultra-lightweight CPU)
-      if (t - lastJitter > 0.14) {
-        lastJitter = t;
-        for (let idx = 0; idx < lightningArcs.length; idx++) {
-          const spec = arcSpecs[idx];
-          const posAttr = lightningArcs[idx].geometry.getAttribute(
-            "position"
-          ) as THREE.BufferAttribute;
-          const updated = buildLightningArcPoints(
-            spec.radius,
-            spec.start + t * (idx % 2 === 0 ? 0.12 : -0.1),
-            spec.span,
-            spec.segs,
-            spec.seed + t * 3.8
-          );
-          posAttr.array.set(updated);
-          posAttr.needsUpdate = true;
-        }
-      }
-      lightningMat.opacity =
-        0.28 + Math.abs(Math.sin(t * 1.4)) * 0.22 + lightningFlare * 0.45;
-
-      // Drift obsidian crow feathers smoothly around the halo
       for (let i = 0; i < feathers.length; i++) {
         const f = feathers[i];
-        const a = f.angle + t * f.speed + accumImpulse * 0.45;
-        const r = f.radius + Math.sin(t * 0.7 + f.phase) * 0.14;
+        const a = f.angle + t * f.speed + accumSpin * 0.35;
+        const r = f.radius + Math.sin(t * 0.65 + f.phase) * 0.12;
         f.mesh.position.set(
           Math.cos(a) * r,
-          Math.sin(a * 0.85 + f.phase) * f.yAmp + Math.cos(t * 0.45 + f.phase) * 0.18,
-          Math.sin(a) * r * 0.58
+          Math.sin(a * 0.8 + f.phase) * f.yAmp,
+          Math.sin(a) * r * 0.55
         );
         f.mesh.rotation.set(
-          Math.sin(t * f.spinSpeed + f.phase) * 0.8,
+          Math.sin(t * f.spin + f.phase) * 0.65,
           a + Math.PI * 0.5,
-          Math.cos(t * f.spinSpeed * 0.7 + f.phase) * 0.9
+          Math.cos(t * f.spin * 0.7 + f.phase) * 0.75
         );
       }
-
-      particles.rotation.y = t * 0.045;
-      particles.rotation.x = Math.sin(t * 0.14) * 0.05;
-
-      warmRimLight.position.x = 2.6 + currentPointer.x * 1.1;
-      warmRimLight.position.y = 1.7 - currentPointer.y * 0.9;
-      crimsonWhisperLight.intensity = 2.1 + lightningFlare * 2.2;
 
       renderer.render(scene, camera);
     };
-
     animate();
 
     return () => {
@@ -591,36 +447,25 @@ export function QuietOrbitCanvas() {
         }
         renderer.dispose();
       }
-
       scene.traverse((obj) => {
-        if (
-          obj instanceof THREE.Mesh ||
-          obj instanceof THREE.Points ||
-          obj instanceof THREE.Line ||
-          obj instanceof THREE.LineSegments
-        ) {
+        if (obj instanceof THREE.Mesh) {
           obj.geometry.dispose();
-          const mat = obj.material;
-          if (Array.isArray(mat)) {
-            mat.forEach((m) => m.dispose());
-          } else {
-            mat.dispose();
-          }
+          const m = obj.material;
+          if (Array.isArray(m)) m.forEach((x) => x.dispose());
+          else m.dispose();
         }
       });
-      particleTexture?.dispose();
+      glowTexture?.dispose();
     };
   }, [prefersReducedMotion]);
 
-  if (fallbackActive || prefersReducedMotion) {
-    return <QuietOrbitFallback />;
-  }
+  if (fallbackActive || prefersReducedMotion) return <QuietOrbitFallback />;
 
   return (
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute -inset-x-6 -inset-y-10 -z-10 opacity-95 lg:-inset-x-10 lg:-inset-y-12"
+      className="pointer-events-none absolute -inset-x-6 -inset-y-10 z-0 opacity-95 lg:-inset-x-12 lg:-inset-y-14"
     />
   );
 }

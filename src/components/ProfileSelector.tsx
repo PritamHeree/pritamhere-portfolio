@@ -42,7 +42,7 @@ export function ProfileSelector({
 
   return (
     <motion.div
-      className="fixed inset-0 z-[115] flex flex-col items-center justify-center overflow-y-auto bg-[#11171B]/98 px-4 py-16 backdrop-blur-md"
+      className="fixed inset-0 z-[115] flex flex-col items-center justify-center overflow-y-auto bg-[#08080B]/98 px-4 py-16 backdrop-blur-md"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.04 }}
@@ -53,14 +53,14 @@ export function ProfileSelector({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(213,182,142,0.12),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(185,35,61,0.12),transparent_70%)]"
       />
 
-      <p className="relative font-mono text-xs tracking-[0.26em] text-[#9FB3BF] uppercase">
+      <p className="relative font-mono text-xs tracking-[0.26em] text-[#999096] uppercase">
         PRITAM · SERIES // VIEWER LENS
       </p>
       <motion.h2
-        className="relative mt-3 mb-10 text-center font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#E9E8E0] sm:text-5xl"
+        className="relative mt-3 mb-10 text-center font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#F0ECEB] sm:text-5xl"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: EASE }}
@@ -83,19 +83,19 @@ export function ProfileSelector({
               className="group flex flex-col items-center gap-3 text-center"
             >
               <Tilt3D maxTilt={7}>
-                <span className="relative block rounded-lg ring-2 ring-transparent transition duration-200 group-hover:ring-[#D5B68E] group-focus-visible:ring-[#D5B68E]">
+                <span className="relative block rounded-lg ring-2 ring-transparent transition duration-200 group-hover:ring-[#B9233D] group-focus-visible:ring-[#B9233D]">
                   <ProfileAvatar id={p.id} />
                   {p.badge ? (
-                    <span className="absolute -top-2 -right-2 z-20 rounded-[2px] bg-[#D5B68E] px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.16em] text-[#151B20] shadow-md">
+                    <span className="absolute -top-2 -right-2 z-20 rounded-[2px] bg-[#B9233D] px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.16em] text-[#F0ECEB] shadow-md">
                       {p.badge}
                     </span>
                   ) : null}
                 </span>
               </Tilt3D>
-              <span className="font-[family-name:var(--font-display)] text-sm font-medium text-[#C5CBC9] transition group-hover:text-[#E9E8E0] sm:text-base">
+              <span className="font-[family-name:var(--font-display)] text-sm font-medium text-[#ADB3BD] transition group-hover:text-[#F0ECEB] sm:text-base">
                 {p.name}
               </span>
-              <span className="max-w-[10.5rem] text-[11px] leading-snug text-[#9FB3BF]">
+              <span className="max-w-[10.5rem] text-[11px] leading-snug text-[#999096]">
                 {p.blurb}
               </span>
             </button>
@@ -103,7 +103,7 @@ export function ProfileSelector({
         ))}
       </motion.ul>
 
-      <p className="relative mt-10 max-w-md text-center font-mono text-xs leading-relaxed text-[#9FB3BF]">
+      <p className="relative mt-10 max-w-md text-center font-mono text-xs leading-relaxed text-[#999096]">
         Every persona explores the same verified portfolio of {profile.fullName} —
         it simply arranges which episodes lead first.
       </p>
@@ -111,7 +111,7 @@ export function ProfileSelector({
       <button
         type="button"
         onClick={onClose}
-        className="relative mt-6 font-mono text-xs text-[#D5B68E] underline underline-offset-4 hover:text-[#E9E8E0]"
+        className="relative mt-6 font-mono text-xs text-[#B9233D] underline underline-offset-4 hover:text-[#F0ECEB]"
       >
         Continue viewing
       </button>

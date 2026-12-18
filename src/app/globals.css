@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #151b20;
-  --bg-charcoal: #11171b;
-  --bg-secondary: #202b31;
-  --bg-elevated: #26333a;
-  --text-primary: #e9e8e0;
-  --text-secondary: #c5cbc9;
-  --text-muted: #9fb3bf;
-  --accent-rain: #829aa8;
-  --accent-silver: #c5cbc9;
-  --accent-leaf: #788f7b;
-  --accent-sunset: #d5b68e;
-  --border-hairline: rgba(197, 203, 201, 0.14);
-  --border-active: rgba(213, 182, 142, 0.45);
+  --bg-primary: #08080b;
+  --bg-charcoal: #151116;
+  --bg-secondary: #28131b;
+  --bg-elevated: #28131b;
+  --text-primary: #f0eceb;
+  --text-secondary: #adb3bd;
+  --text-muted: #999096;
+  --accent-rain: #999096;
+  --accent-silver: #adb3bd;
+  --accent-leaf: #6f1528;
+  --accent-sunset: #b9233d;
+  --accent-scarlet: #d04a57;
+  --border-hairline: rgba(173, 179, 189, 0.14);
+  --border-active: rgba(185, 35, 61, 0.55);
 }
 
 @theme inline {
@@ -60,21 +61,21 @@ body {
 }
 
 ::selection {
-  background-color: rgba(214, 182, 140, 0.25);
-  color: #e9e8e0;
+  background-color: rgba(185, 35, 61, 0.25);
+  color: #F0ECEB;
 }
 
 /* Restrained 56px technical grid */
 .bg-calm-grid {
   background-image:
-    linear-gradient(to right, rgba(130, 154, 168, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(130, 154, 168, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(153, 144, 150, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(153, 144, 150, 0.04) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 /* Lightweight fine matte grain pattern using tiled CSS radial micro-dots */
 .bg-fine-grain {
-  background-image: radial-gradient(rgba(233, 232, 224, 0.045) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(240, 236, 235, 0.045) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
 }
 
@@ -82,15 +83,15 @@ body {
 .editorial-surface {
   background: linear-gradient(
     180deg,
-    rgba(32, 43, 49, 0.72) 0%,
-    rgba(17, 23, 27, 0.9) 100%
+    rgba(40, 19, 27, 0.72) 0%,
+    rgba(8, 8, 11, 0.9) 100%
   );
   border: 1px solid var(--border-hairline);
 }
 
 /* Tactile dashed architectural hairline border (inspired by print/editorial layouts) */
 .border-dashed-subtle {
-  border-color: rgba(197, 203, 201, 0.2);
+  border-color: rgba(173, 179, 189, 0.2);
   border-style: dashed;
 }
 
@@ -101,7 +102,7 @@ body {
 
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 2px rgba(233, 232, 224, 0.24);
+  -webkit-text-stroke: 2px rgba(240, 236, 235, 0.24);
 }
 
 .rail {
@@ -123,11 +124,11 @@ body {
 .shimmer-cinema {
   background: linear-gradient(
     90deg,
-    #e9e8e0 0%,
-    #e9e8e0 42%,
-    #d5b68e 50%,
-    #e9e8e0 58%,
-    #e9e8e0 100%
+    #F0ECEB 0%,
+    #F0ECEB 42%,
+    #D04A57 50%,
+    #F0ECEB 58%,
+    #F0ECEB 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -140,7 +141,7 @@ body {
   .shimmer-cinema {
     animation: none !important;
     background: none;
-    color: #e9e8e0;
+    color: #F0ECEB;
   }
 }
 
@@ -175,14 +176,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #151b20;
+  background: #08080b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #263540;
+  background: #28131b;
   border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334756;
+  background: #6f1528;
 }

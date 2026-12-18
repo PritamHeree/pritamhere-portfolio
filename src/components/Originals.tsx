@@ -35,21 +35,21 @@ export function Originals({ onOpen }: { onOpen: (project: Project) => void }) {
 function IntroBlock() {
   return (
     <div className="flex w-full shrink-0 flex-col justify-center lg:w-[32vw]">
-      <p className="mb-3 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#D5B68E] uppercase">
-        <span className="h-px w-8 bg-[#D5B68E]" aria-hidden="true" />
+      <p className="mb-3 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#B9233D] uppercase">
+        <span className="h-px w-8 bg-[#B9233D]" aria-hidden="true" />
         <span>
           {projects.length} Originals · {projects[0]?.year ?? "2026"}
         </span>
       </p>
-      <h2 className="font-cinema text-[clamp(3.2rem,8vw,6.8rem)] leading-[0.86] text-[#E9E8E0]">
+      <h2 className="font-cinema text-[clamp(3.2rem,8vw,6.8rem)] leading-[0.86] text-[#F0ECEB]">
         ORIGINALS
       </h2>
-      <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#C5CBC9] sm:text-base">
+      <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#ADB3BD] sm:text-base">
         Flagship domain work alongside verified full-stack, machine learning,
         and graphics builds from GitHub. Select any title to inspect its full
         architecture.
       </p>
-      <p className="mt-6 hidden font-mono text-xs tracking-[0.22em] text-[#9FB3BF] lg:block">
+      <p className="mt-6 hidden font-mono text-xs tracking-[0.22em] text-[#999096] lg:block">
         SCROLL TO BROWSE →
       </p>
     </div>
@@ -63,15 +63,15 @@ function OutroCard() {
       target="_blank"
       rel="noopener noreferrer"
       data-cursor="link"
-      className="group flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col items-center justify-center gap-4 border border-dashed border-[rgba(197,203,201,0.24)] bg-[#11171B]/70 text-center transition hover:border-[#D5B68E] sm:w-[44vw] lg:aspect-auto lg:h-[min(62vh,540px)] lg:w-[270px] xl:w-[22vw]"
+      className="group flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col items-center justify-center gap-4 border border-dashed border-[rgba(173,179,189,0.24)] bg-[#08080B]/70 text-center transition hover:border-[#B9233D] sm:w-[44vw] lg:aspect-auto lg:h-[min(62vh,540px)] lg:w-[270px] xl:w-[22vw]"
     >
-      <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(197,203,201,0.3)] font-mono text-xl text-[#E9E8E0] transition group-hover:scale-110 group-hover:border-[#D5B68E] group-hover:text-[#D5B68E]">
+      <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(173,179,189,0.3)] font-mono text-xl text-[#F0ECEB] transition group-hover:scale-110 group-hover:border-[#B9233D] group-hover:text-[#B9233D]">
         ↗
       </span>
-      <span className="font-cinema text-3xl tracking-wide text-[#E9E8E0]">
+      <span className="font-cinema text-3xl tracking-wide text-[#F0ECEB]">
         More on GitHub
       </span>
-      <span className="font-mono text-xs text-[#9FB3BF]">
+      <span className="font-mono text-xs text-[#999096]">
         github.com/PritamHeree
       </span>
     </a>
@@ -98,13 +98,13 @@ function OriginalCard({
           type="button"
           onClick={onOpen}
           data-cursor="view"
-          className="group relative flex aspect-[3/4] h-full w-full flex-col overflow-hidden border border-[rgba(197,203,201,0.2)] bg-[#151B20] text-left transition-colors duration-300 hover:border-[#D5B68E] lg:aspect-auto"
+          className="group relative flex aspect-[3/4] h-full w-full flex-col overflow-hidden border border-[rgba(173,179,189,0.2)] bg-[#151116] text-left transition-colors duration-300 hover:border-[#B9233D] lg:aspect-auto"
           whileTap={{ scale: 0.99 }}
         >
           {/* Upper Interface / Live Screenshot Viewport */}
           <motion.div
             layoutId={`orig-art-${project.slug}`}
-            className="relative h-[50%] w-full shrink-0 overflow-hidden border-b border-[rgba(197,203,201,0.16)] bg-[#11171B]"
+            className="relative h-[50%] w-full shrink-0 overflow-hidden border-b border-[rgba(173,179,189,0.16)] bg-[#08080B]"
           >
             {project.screenshot ? (
               <Image
@@ -121,10 +121,10 @@ function OriginalCard({
             )}
 
             <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-2 p-2.5 font-mono text-[9.5px]">
-              <span className="border border-[rgba(213,182,142,0.45)] bg-[#11171B]/90 px-2 py-0.5 text-[#D5B68E] backdrop-blur-sm">
+              <span className="border border-[rgba(185,35,61,0.45)] bg-[#08080B]/90 px-2 py-0.5 text-[#B9233D] backdrop-blur-sm">
                 {project.screenshot ? "LIVE · " + project.year : posterMeta.genre}
               </span>
-              <span className="border border-white/15 bg-[#11171B]/85 px-1.5 py-0.5 text-[#E9E8E0] backdrop-blur-sm">
+              <span className="border border-white/15 bg-[#08080B]/85 px-1.5 py-0.5 text-[#F0ECEB] backdrop-blur-sm">
                 {String(index + 1).padStart(2, "0")}
               </span>
             </div>
@@ -133,16 +133,16 @@ function OriginalCard({
           {/* Lower Editorial Details */}
           <div className="relative z-10 flex flex-1 flex-col justify-between p-4 sm:p-5">
             <div>
-              <p className="font-mono text-[10px] tracking-wider text-[#9FB3BF] uppercase">
+              <p className="font-mono text-[10px] tracking-wider text-[#999096] uppercase">
                 {project.category} · {project.year}
               </p>
               <motion.h3
                 layoutId={`orig-title-${project.slug}`}
-                className="mt-1 font-cinema text-2xl leading-[0.94] tracking-wide text-[#E9E8E0] transition-colors group-hover:text-[#D5B68E] sm:text-3xl"
+                className="mt-1 font-cinema text-2xl leading-[0.94] tracking-wide text-[#F0ECEB] transition-colors group-hover:text-[#B9233D] sm:text-3xl"
               >
                 {project.title}
               </motion.h3>
-              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#C5CBC9]">
+              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#ADB3BD]">
                 {project.summary}
               </p>
             </div>
@@ -152,13 +152,13 @@ function OriginalCard({
                 {project.technologies.slice(0, 3).map((t) => (
                   <span
                     key={t}
-                    className="border border-white/15 bg-[#11171B]/90 px-1.5 py-0.5 font-mono text-[9.5px] text-[#E9E8E0]"
+                    className="border border-white/15 bg-[#08080B]/90 px-1.5 py-0.5 font-mono text-[9.5px] text-[#F0ECEB]"
                   >
                     {t}
                   </span>
                 ))}
               </div>
-              <span className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#D5B68E]">
+              <span className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#B9233D]">
                 <span>Inspect Original</span>
                 <ArrowRight
                   className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
@@ -216,7 +216,7 @@ function PinnedOriginals({ onOpen }: { onOpen: (p: Project) => void }) {
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_70%_50%,rgba(213,182,142,0.08),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_70%_50%,rgba(185,35,61,0.08),transparent_70%)]"
         />
         <motion.div
           ref={track}
@@ -237,12 +237,12 @@ function PinnedOriginals({ onOpen }: { onOpen: (p: Project) => void }) {
         </motion.div>
 
         <div className="absolute inset-x-0 bottom-7 mx-auto flex max-w-6xl items-center gap-4 px-5 sm:px-8">
-          <span className="font-mono text-[10px] font-bold tracking-[0.28em] text-[#9FB3BF]">
+          <span className="font-mono text-[10px] font-bold tracking-[0.28em] text-[#999096]">
             ORIGINALS
           </span>
           <div className="h-[2px] flex-1 overflow-hidden bg-white/15">
             <motion.div
-              className="h-full origin-left bg-[#D5B68E]"
+              className="h-full origin-left bg-[#B9233D]"
               style={{ scaleX: bar }}
             />
           </div>

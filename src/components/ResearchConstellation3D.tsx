@@ -24,9 +24,9 @@ export function ResearchConstellationFallback({
   activeId: string;
 }) {
   return (
-    <div className="relative flex h-64 w-full items-center justify-center overflow-hidden border border-[rgba(197,203,201,0.14)] bg-[#0E1317]">
+    <div className="relative flex h-64 w-full items-center justify-center overflow-hidden border border-[rgba(173,179,189,0.14)] bg-[#0E1317]">
       <svg viewBox="0 0 360 220" className="h-full w-full" aria-hidden="true">
-        <g stroke="#829AA8" strokeOpacity="0.32" strokeWidth="1" strokeDasharray="3 4">
+        <g stroke="#999096" strokeOpacity="0.32" strokeWidth="1" strokeDasharray="3 4">
           <line x1="80" y1="68" x2="180" y2="42" />
           <line x1="180" y1="42" x2="280" y2="68" />
           <line x1="80" y1="68" x2="88" y2="152" />
@@ -52,15 +52,15 @@ export function ResearchConstellationFallback({
                 cx={n.x}
                 cy={n.y}
                 r={isActive ? 16 : 11}
-                fill={isActive ? "rgba(213,182,142,0.16)" : "rgba(130,154,168,0.12)"}
-                stroke={isActive ? "#D5B68E" : "#829AA8"}
+                fill={isActive ? "rgba(185, 35, 61,0.16)" : "rgba(153, 144, 150,0.12)"}
+                stroke={isActive ? "#B9233D" : "#999096"}
                 strokeWidth="1.2"
               />
               <text
                 x={n.x}
                 y={n.y + 3}
                 textAnchor="middle"
-                fill={isActive ? "#D5B68E" : "#C5CBC9"}
+                fill={isActive ? "#B9233D" : "#ADB3BD"}
                 fontSize="8"
                 fontFamily="ui-monospace, monospace"
               >
@@ -128,8 +128,8 @@ export function ResearchConstellation3D({ activeId }: { activeId: string }) {
     renderer.domElement.style.display = "block";
     container.appendChild(renderer.domElement);
 
-    const ambient = new THREE.AmbientLight(0x829aa8, 1.3);
-    const point = new THREE.PointLight(0xd5b68e, 3.2, 12);
+    const ambient = new THREE.AmbientLight(0x999096, 1.3);
+    const point = new THREE.PointLight(0xb9233d, 3.2, 12);
     point.position.set(2.2, 2.2, 3.5);
     scene.add(ambient, point);
 
@@ -139,7 +139,7 @@ export function ResearchConstellation3D({ activeId }: { activeId: string }) {
     // Outer subtle orbital ring
     const ringGeo = new THREE.TorusGeometry(1.78, 0.01, 12, 96);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x829aa8,
+      color: 0x999096,
       transparent: true,
       opacity: 0.28,
     });
@@ -159,8 +159,8 @@ export function ResearchConstellation3D({ activeId }: { activeId: string }) {
     for (let i = 0; i < NODE_COORDS.length; i++) {
       const n = NODE_COORDS[i];
       const mat = new THREE.MeshStandardMaterial({
-        color: 0x829aa8,
-        emissive: 0x151b20,
+        color: 0x999096,
+        emissive: 0x08080b,
         metalness: 0.65,
         roughness: 0.25,
       });
@@ -168,7 +168,7 @@ export function ResearchConstellation3D({ activeId }: { activeId: string }) {
       core.position.set(...n.pos);
 
       const haloMat = new THREE.MeshBasicMaterial({
-        color: 0xd5b68e,
+        color: 0xb9233d,
         transparent: true,
         opacity: 0.25,
       });
@@ -186,7 +186,7 @@ export function ResearchConstellation3D({ activeId }: { activeId: string }) {
 
     const coreCenterGeo = new THREE.OctahedronGeometry(0.22, 0);
     const coreCenterMat = new THREE.MeshBasicMaterial({
-      color: 0xd5b68e,
+      color: 0xb9233d,
       wireframe: true,
       transparent: true,
       opacity: 0.55,
@@ -196,7 +196,7 @@ export function ResearchConstellation3D({ activeId }: { activeId: string }) {
 
     const edgesGeo = new THREE.BufferGeometry().setFromPoints(linePts);
     const edgesMat = new THREE.LineBasicMaterial({
-      color: 0x829aa8,
+      color: 0x999096,
       transparent: true,
       opacity: 0.28,
     });
@@ -256,8 +256,8 @@ export function ResearchConstellation3D({ activeId }: { activeId: string }) {
         entry.halo.scale.setScalar(isCurrent ? 1.45 : 0.9);
         entry.halo.rotation.x = t * (isCurrent ? 1.2 : 0.3);
         entry.halo.rotation.y = t * 0.5;
-        entry.mat.color.setHex(isCurrent ? 0xd5b68e : 0x829aa8);
-        entry.mat.emissive.setHex(isCurrent ? 0x614c2b : 0x151b20);
+        entry.mat.color.setHex(isCurrent ? 0xb9233d : 0x999096);
+        entry.mat.emissive.setHex(isCurrent ? 0x614c2b : 0x08080b);
         (entry.halo.material as THREE.MeshBasicMaterial).opacity = isCurrent
           ? 0.85
           : 0.2;
@@ -300,9 +300,9 @@ export function ResearchConstellation3D({ activeId }: { activeId: string }) {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="relative h-64 w-full overflow-hidden border border-[rgba(197,203,201,0.16)] bg-[#0E1317]"
+      className="relative h-64 w-full overflow-hidden border border-[rgba(173,179,189,0.16)] bg-[#0E1317]"
     >
-      <div className="pointer-events-none absolute top-3 left-3 font-mono text-[10px] tracking-[0.2em] text-[#9FB3BF] uppercase">
+      <div className="pointer-events-none absolute top-3 left-3 font-mono text-[10px] tracking-[0.2em] text-[#999096] uppercase">
         3D RESEARCH LATTICE // {activeId.toUpperCase()}
       </div>
     </div>

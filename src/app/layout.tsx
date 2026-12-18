@@ -119,7 +119,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${caveat.variable} ${bebasNeue.variable}`}
     >
-      <body className="min-h-screen bg-[#151B20] text-[#E9E8E0] antialiased">
+      <body className="min-h-screen bg-[#08080B] text-[#F0ECEB] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -128,7 +128,7 @@ export default function RootLayout({
           <SmoothScrollProvider>
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:rounded-[2px] focus:bg-[#D5B68E] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#151B20]"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:rounded-[2px] focus:bg-[#B9233D] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#F0ECEB]"
             >
               Skip to main content
             </a>
@@ -139,7 +139,7 @@ export default function RootLayout({
             <BackgroundEffects />
             <div className="relative flex min-h-screen flex-col overflow-x-clip">
               <Navbar />
-              <div id="main-content" className="relative z-10 flex-1">
+              <div id="main-content" className="relative flex-1">
                 {children}
               </div>
               <Footer />

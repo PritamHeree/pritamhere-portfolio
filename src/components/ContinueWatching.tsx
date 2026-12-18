@@ -40,11 +40,11 @@ export function ContinueWatching({ order }: { order: SectionId[] }) {
         <div className="mb-3 flex items-end justify-between gap-4">
           <h2
             id="continue-heading"
-            className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight text-[#E9E8E0] sm:text-2xl"
+            className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight text-[#F0ECEB] sm:text-2xl"
           >
             Continue Watching · Episodes
           </h2>
-          <span className="hidden font-mono text-[11px] text-[#9FB3BF] sm:block">
+          <span className="hidden font-mono text-[11px] text-[#999096] sm:block">
             Progress tracks sections explored so far
           </span>
         </div>
@@ -84,7 +84,7 @@ export function ContinueWatching({ order }: { order: SectionId[] }) {
                 }}
                 transition={{ duration: 0.38, ease: EASE }}
               >
-                <div className="relative h-full w-full overflow-hidden border border-[rgba(197,203,201,0.18)] transition duration-300 group-hover:border-[#D5B68E]">
+                <div className="relative h-full w-full overflow-hidden border border-[rgba(173,179,189,0.18)] transition duration-300 group-hover:border-[#B9233D]">
                   <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
                     <PosterBackdrop
                       palette={meta.palette}
@@ -97,18 +97,18 @@ export function ContinueWatching({ order }: { order: SectionId[] }) {
                   </div>
 
                   <div className="relative z-10 flex h-full flex-col justify-end p-3.5">
-                    <span className="font-mono text-[9.5px] font-bold tracking-[0.22em] text-[#D5B68E] uppercase">
+                    <span className="font-mono text-[9.5px] font-bold tracking-[0.22em] text-[#B9233D] uppercase">
                       Episode {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="mt-0.5 font-cinema text-2xl leading-none tracking-wide text-[#E9E8E0] transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <span className="mt-0.5 font-cinema text-2xl leading-none tracking-wide text-[#F0ECEB] transition-transform duration-300 group-hover:-translate-y-0.5">
                       {meta.card}
                     </span>
-                    <span className="mt-1 font-mono text-[10.5px] text-[#C5CBC9]">
+                    <span className="mt-1 font-mono text-[10.5px] text-[#ADB3BD]">
                       {meta.meta}
                     </span>
                   </div>
 
-                  <span className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/35 bg-[#11171B]/75 text-[10px] text-[#E9E8E0] transition group-hover:border-[#D5B68E] group-hover:bg-[#D5B68E] group-hover:text-[#151B20]">
+                  <span className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/35 bg-[#08080B]/75 text-[10px] text-[#F0ECEB] transition group-hover:border-[#B9233D] group-hover:bg-[#B9233D] group-hover:text-[#F0ECEB]">
                     ▶
                   </span>
                 </div>
@@ -116,7 +116,7 @@ export function ContinueWatching({ order }: { order: SectionId[] }) {
                 {/* Live Watch Progress Track */}
                 <div className="mt-2 h-[3px] w-full overflow-hidden bg-white/15">
                   <motion.div
-                    className="h-full origin-left bg-[#D5B68E]"
+                    className="h-full origin-left bg-[#B9233D]"
                     animate={{ scaleX: Math.max(0.06, ratio) }}
                     transition={{ duration: 0.45 }}
                   />

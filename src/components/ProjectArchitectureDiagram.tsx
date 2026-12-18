@@ -172,10 +172,10 @@ export function ProjectArchitectureDiagram({ project }: { project: Project }) {
   const activeNode = nodes[activeIndex] ?? nodes[0];
 
   return (
-    <div className="border border-[rgba(197,203,201,0.16)] bg-[#11171B] p-6 sm:p-8">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#9FB3BF]">
+    <div className="border border-[rgba(173,179,189,0.16)] bg-[#08080B] p-6 sm:p-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#999096]">
         <span>SYSTEM ARCHITECTURE // {project.slug.toUpperCase()}</span>
-        <span className="text-[#9CB39E]">
+        <span className="text-[#D04A57]">
           interactive flow · select stage to inspect
         </span>
       </div>
@@ -195,17 +195,17 @@ export function ProjectArchitectureDiagram({ project }: { project: Project }) {
                 transition={{ duration: 0.3, delay: idx * 0.08 }}
                 className={`border p-4 text-left transition-colors ${
                   isActive
-                    ? "border-[#D5B68E] bg-[#202B31]"
-                    : "border-[rgba(197,203,201,0.18)] bg-[#151B20] hover:border-[#829AA8]"
+                    ? "border-[#B9233D] bg-[#28131B]"
+                    : "border-[rgba(173,179,189,0.18)] bg-[#151116] hover:border-[#999096]"
                 }`}
               >
-                <span className="font-mono text-[10px] text-[#D5B68E]">
+                <span className="font-mono text-[10px] text-[#B9233D]">
                   0{idx + 1}
                 </span>
-                <p className="mt-1 font-mono text-sm font-medium text-[#E9E8E0]">
+                <p className="mt-1 font-mono text-sm font-medium text-[#F0ECEB]">
                   {node.label}
                 </p>
-                <p className="mt-1 font-mono text-[11px] text-[#9FB3BF]">
+                <p className="mt-1 font-mono text-[11px] text-[#999096]">
                   {node.sublabel}
                 </p>
               </motion.button>
@@ -221,7 +221,7 @@ export function ProjectArchitectureDiagram({ project }: { project: Project }) {
                       y1="8"
                       x2="42"
                       y2="8"
-                      stroke="#829AA8"
+                      stroke="#999096"
                       strokeOpacity="0.45"
                       strokeWidth="1.25"
                       strokeDasharray="3 3"
@@ -231,7 +231,7 @@ export function ProjectArchitectureDiagram({ project }: { project: Project }) {
                         cx="4"
                         cy="8"
                         r="2"
-                        fill="#D5B68E"
+                        fill="#B9233D"
                         animate={{ cx: [4, 40], opacity: [0.3, 1, 0.3] }}
                         transition={{
                           duration: 1.8,
@@ -243,7 +243,7 @@ export function ProjectArchitectureDiagram({ project }: { project: Project }) {
                     ) : null}
                     <path
                       d="M38 4L44 8L38 12"
-                      stroke="#D5B68E"
+                      stroke="#B9233D"
                       strokeWidth="1.25"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -256,11 +256,11 @@ export function ProjectArchitectureDiagram({ project }: { project: Project }) {
         })}
       </div>
 
-      <div className="mt-5 border-t border-[rgba(197,203,201,0.12)] pt-4">
-        <p className="font-mono text-[11px] text-[#D5B68E]">
+      <div className="mt-5 border-t border-[rgba(173,179,189,0.12)] pt-4">
+        <p className="font-mono text-[11px] text-[#B9233D]">
           STAGE 0{activeIndex + 1} {"//"} {activeNode.label}
         </p>
-        <p className="mt-1.5 text-xs leading-relaxed text-[#C5CBC9] sm:text-sm">
+        <p className="mt-1.5 text-xs leading-relaxed text-[#ADB3BD] sm:text-sm">
           {activeNode.detail}
         </p>
       </div>

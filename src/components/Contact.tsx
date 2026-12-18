@@ -127,24 +127,24 @@ export function Contact() {
     <div className="grid gap-12 lg:grid-cols-12">
       {/* Left Direct Channels Table */}
       <div className="lg:col-span-5">
-        <p className="font-mono text-xs text-[#9FB3BF]">
-          <span className="text-[#9CB39E]">$</span> cat ~/contact/direct.txt
+        <p className="font-mono text-xs text-[#999096]">
+          <span className="text-[#D04A57]">$</span> cat ~/contact/direct.txt
         </p>
-        <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-[#E9E8E0]">
+        <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-[#F0ECEB]">
           Direct Channels
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[#C5C9C4]">
+        <p className="mt-3 text-sm leading-relaxed text-[#ADB3BD]">
           Whether you want to discuss AI & ML research, full-stack engineering, or
           collaborative builds, reach out directly through any channel below.
         </p>
 
-        <dl className="mt-8 divide-y divide-[rgba(197,201,196,0.14)] border-y border-[rgba(197,201,196,0.14)] font-mono text-xs">
+        <dl className="mt-8 divide-y divide-[rgba(173,179,189,0.14)] border-y border-[rgba(173,179,189,0.14)] font-mono text-xs">
           <div className="flex items-center justify-between gap-4 py-4">
-            <dt className="text-[#9FB3BF]">EMAIL</dt>
+            <dt className="text-[#999096]">EMAIL</dt>
             <dd>
               <a
                 href="mailto:pritamdebabrata@gmail.com"
-                className="inline-flex items-center gap-1.5 text-[#D6B68C] transition-colors hover:text-[#E9E8E0] hover:underline"
+                className="inline-flex items-center gap-1.5 text-[#B9233D] transition-colors hover:text-[#F0ECEB] hover:underline"
               >
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>pritamdebabrata@gmail.com</span>
@@ -153,15 +153,15 @@ export function Contact() {
           </div>
 
           <div className="flex items-center justify-between gap-4 py-4">
-            <dt className="text-[#9FB3BF]">GITHUB</dt>
+            <dt className="text-[#999096]">GITHUB</dt>
             <dd>
               <a
                 href="https://github.com/PritamHeree"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#E9E8E0] transition-colors hover:text-[#D6B68C]"
+                className="inline-flex items-center gap-1.5 text-[#F0ECEB] transition-colors hover:text-[#B9233D]"
               >
-                <GitHubIcon className="h-3.5 w-3.5 text-[#899DA9]" />
+                <GitHubIcon className="h-3.5 w-3.5 text-[#999096]" />
                 <span>github.com/PritamHeree</span>
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
@@ -169,15 +169,15 @@ export function Contact() {
           </div>
 
           <div className="flex items-center justify-between gap-4 py-4">
-            <dt className="text-[#9FB3BF]">LINKEDIN</dt>
+            <dt className="text-[#999096]">LINKEDIN</dt>
             <dd>
               <a
                 href="https://www.linkedin.com/in/debabrata-pritam/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#E9E8E0] transition-colors hover:text-[#D6B68C]"
+                className="inline-flex items-center gap-1.5 text-[#F0ECEB] transition-colors hover:text-[#B9233D]"
               >
-                <LinkedInIcon className="h-3.5 w-3.5 text-[#899DA9]" />
+                <LinkedInIcon className="h-3.5 w-3.5 text-[#999096]" />
                 <span>debabrata-pritam</span>
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
@@ -189,15 +189,15 @@ export function Contact() {
             if (!ig) return null;
             return (
               <div className="flex items-center justify-between gap-4 py-4">
-                <dt className="text-[#9FB3BF]">INSTAGRAM</dt>
+                <dt className="text-[#999096]">INSTAGRAM</dt>
                 <dd>
                   <a
                     href={ig.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[#E9E8E0] transition-colors hover:text-[#D6B68C]"
+                    className="inline-flex items-center gap-1.5 text-[#F0ECEB] transition-colors hover:text-[#B9233D]"
                   >
-                    <InstagramIcon className="h-3.5 w-3.5 text-[#899DA9]" />
+                    <InstagramIcon className="h-3.5 w-3.5 text-[#999096]" />
                     <span>{ig.handle}</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </a>
@@ -207,9 +207,9 @@ export function Contact() {
           })()}
 
           <div className="flex items-center justify-between gap-4 py-4">
-            <dt className="text-[#9FB3BF]">LOCATION</dt>
-            <dd className="inline-flex items-center gap-1.5 text-[#C5C9C4]">
-              <MapPin className="h-3.5 w-3.5 text-[#758B77]" aria-hidden="true" />
+            <dt className="text-[#999096]">LOCATION</dt>
+            <dd className="inline-flex items-center gap-1.5 text-[#ADB3BD]">
+              <MapPin className="h-3.5 w-3.5 text-[#6F1528]" aria-hidden="true" />
               <span>{profile.location}</span>
             </dd>
           </div>
@@ -223,11 +223,11 @@ export function Contact() {
           noValidate
           className="editorial-surface p-6 sm:p-8"
         >
-          <div className="mb-6 border-b border-[rgba(197,201,196,0.14)] pb-4">
-            <p className="font-mono text-xs text-[#D6B68C]">
-              <span className="text-[#9CB39E]">&gt;_</span> Say hello
+          <div className="mb-6 border-b border-[rgba(173,179,189,0.14)] pb-4">
+            <p className="font-mono text-xs text-[#B9233D]">
+              <span className="text-[#D04A57]">&gt;_</span> Say hello
             </p>
-            <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#E9E8E0]">
+            <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#F0ECEB]">
               Send a Message
             </h2>
           </div>
@@ -237,7 +237,7 @@ export function Contact() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block font-mono text-[11px] tracking-widest text-[#9FB3BF] uppercase"
+                  className="block font-mono text-[11px] tracking-widest text-[#999096] uppercase"
                 >
                   01 // Name
                 </label>
@@ -250,10 +250,10 @@ export function Contact() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
                   aria-invalid={Boolean(errors.name)}
-                  className="mt-2 w-full rounded-[2px] border border-[rgba(197,201,196,0.2)] bg-[#151B20] px-3.5 py-2.5 text-sm text-[#E9E8E0] placeholder-[#899DA9]/60 transition-colors focus:border-[#D6B68C] focus:outline-none"
+                  className="mt-2 w-full rounded-[2px] border border-[rgba(173,179,189,0.2)] bg-[#151116] px-3.5 py-2.5 text-sm text-[#F0ECEB] placeholder-[#999096]/60 transition-colors focus:border-[#B9233D] focus:outline-none"
                 />
                 {errors.name ? (
-                  <p className="mt-1.5 font-mono text-xs text-[#D6B68C]">
+                  <p className="mt-1.5 font-mono text-xs text-[#B9233D]">
                     {errors.name}
                   </p>
                 ) : null}
@@ -262,7 +262,7 @@ export function Contact() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block font-mono text-[11px] tracking-widest text-[#9FB3BF] uppercase"
+                  className="block font-mono text-[11px] tracking-widest text-[#999096] uppercase"
                 >
                   02 // Email
                 </label>
@@ -275,10 +275,10 @@ export function Contact() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   aria-invalid={Boolean(errors.email)}
-                  className="mt-2 w-full rounded-[2px] border border-[rgba(197,201,196,0.2)] bg-[#151B20] px-3.5 py-2.5 text-sm text-[#E9E8E0] placeholder-[#899DA9]/60 transition-colors focus:border-[#D6B68C] focus:outline-none"
+                  className="mt-2 w-full rounded-[2px] border border-[rgba(173,179,189,0.2)] bg-[#151116] px-3.5 py-2.5 text-sm text-[#F0ECEB] placeholder-[#999096]/60 transition-colors focus:border-[#B9233D] focus:outline-none"
                 />
                 {errors.email ? (
-                  <p className="mt-1.5 font-mono text-xs text-[#D6B68C]">
+                  <p className="mt-1.5 font-mono text-xs text-[#B9233D]">
                     {errors.email}
                   </p>
                 ) : null}
@@ -288,7 +288,7 @@ export function Contact() {
             <div>
               <label
                 htmlFor="contact-subject"
-                className="block font-mono text-[11px] tracking-widest text-[#9FB3BF] uppercase"
+                className="block font-mono text-[11px] tracking-widest text-[#999096] uppercase"
               >
                 03 // Subject
               </label>
@@ -301,10 +301,10 @@ export function Contact() {
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="Project collaboration, research, or hello"
                 aria-invalid={Boolean(errors.subject)}
-                className="mt-2 w-full rounded-[2px] border border-[rgba(197,201,196,0.2)] bg-[#151B20] px-3.5 py-2.5 text-sm text-[#E9E8E0] placeholder-[#899DA9]/60 transition-colors focus:border-[#D6B68C] focus:outline-none"
+                className="mt-2 w-full rounded-[2px] border border-[rgba(173,179,189,0.2)] bg-[#151116] px-3.5 py-2.5 text-sm text-[#F0ECEB] placeholder-[#999096]/60 transition-colors focus:border-[#B9233D] focus:outline-none"
               />
               {errors.subject ? (
-                <p className="mt-1.5 font-mono text-xs text-[#D6B68C]">
+                <p className="mt-1.5 font-mono text-xs text-[#B9233D]">
                   {errors.subject}
                 </p>
               ) : null}
@@ -313,7 +313,7 @@ export function Contact() {
             <div>
               <label
                 htmlFor="contact-message"
-                className="block font-mono text-[11px] tracking-widest text-[#9FB3BF] uppercase"
+                className="block font-mono text-[11px] tracking-widest text-[#999096] uppercase"
               >
                 04 // Message
               </label>
@@ -326,23 +326,23 @@ export function Contact() {
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Share what you'd like to build or discuss..."
                 aria-invalid={Boolean(errors.message)}
-                className="mt-2 w-full rounded-[2px] border border-[rgba(197,201,196,0.2)] bg-[#151B20] p-3.5 text-sm text-[#E9E8E0] placeholder-[#899DA9]/60 transition-colors focus:border-[#D6B68C] focus:outline-none"
+                className="mt-2 w-full rounded-[2px] border border-[rgba(173,179,189,0.2)] bg-[#151116] p-3.5 text-sm text-[#F0ECEB] placeholder-[#999096]/60 transition-colors focus:border-[#B9233D] focus:outline-none"
               />
               {errors.message ? (
-                <p className="mt-1.5 font-mono text-xs text-[#D6B68C]">
+                <p className="mt-1.5 font-mono text-xs text-[#B9233D]">
                   {errors.message}
                 </p>
               ) : null}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <span className="font-mono text-[11px] text-[#9FB3BF]">
+              <span className="font-mono text-[11px] text-[#999096]">
                 pritam@portfolio:~$ send
               </span>
               <button
                 type="submit"
                 disabled={submitState.kind === "submitting"}
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#D6B68C] px-7 py-3 font-mono text-xs font-semibold tracking-widest text-[#151B20] uppercase transition-colors hover:bg-[#E9E8E0] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#B9233D] px-7 py-3 font-mono text-xs font-semibold tracking-widest text-[#F0ECEB] uppercase transition-colors hover:bg-[#F0ECEB] hover:text-[#08080B] disabled:opacity-60"
               >
                 <Send className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
@@ -359,10 +359,10 @@ export function Contact() {
         {submitState.kind === "delivered" ? (
           <div
             role="status"
-            className="mt-5 flex items-start gap-3 border border-[rgba(117,139,119,0.5)] bg-[rgba(117,139,119,0.12)] p-4 text-sm text-[#E9E8E0]"
+            className="mt-5 flex items-start gap-3 border border-[rgba(117,139,119,0.5)] bg-[rgba(117,139,119,0.12)] p-4 text-sm text-[#F0ECEB]"
           >
             <CheckCircle2
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#758B77]"
+              className="mt-0.5 h-5 w-5 shrink-0 text-[#6F1528]"
               aria-hidden="true"
             />
             <p>{submitState.message}</p>
@@ -372,21 +372,21 @@ export function Contact() {
         {submitState.kind === "mailto-fallback" ? (
           <div
             role="status"
-            className="mt-5 space-y-3 border border-dashed border-[rgba(214,182,140,0.5)] bg-[rgba(214,182,140,0.08)] p-4 text-sm text-[#E9E8E0]"
+            className="mt-5 space-y-3 border border-dashed border-[rgba(185,35,61,0.5)] bg-[rgba(185,35,61,0.08)] p-4 text-sm text-[#F0ECEB]"
           >
             <div className="flex items-start gap-3">
               <AlertCircle
-                className="mt-0.5 h-5 w-5 shrink-0 text-[#D6B68C]"
+                className="mt-0.5 h-5 w-5 shrink-0 text-[#B9233D]"
                 aria-hidden="true"
               />
-              <p className="leading-relaxed text-[#C5C9C4]">
+              <p className="leading-relaxed text-[#ADB3BD]">
                 {submitState.message}
               </p>
             </div>
             <div>
               <a
                 href={submitState.mailtoUrl}
-                className="inline-flex items-center gap-2 rounded-[2px] border border-[#D6B68C] bg-[#222E38] px-4 py-2 font-mono text-xs font-medium text-[#D6B68C] transition-colors hover:bg-[#D6B68C] hover:text-[#151B20]"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-[#B9233D] bg-[#28131B] px-4 py-2 font-mono text-xs font-medium text-[#B9233D] transition-colors hover:bg-[#B9233D] hover:text-[#F0ECEB]"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Open Pre-filled Email to pritamdebabrata@gmail.com</span>
@@ -398,7 +398,7 @@ export function Contact() {
         {submitState.kind === "error" ? (
           <div
             role="alert"
-            className="mt-5 flex items-start gap-3 border border-[rgba(214,182,140,0.5)] bg-[#222E38] p-4 text-sm text-[#D6B68C]"
+            className="mt-5 flex items-start gap-3 border border-[rgba(185,35,61,0.5)] bg-[#28131B] p-4 text-sm text-[#B9233D]"
           >
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <p>{submitState.message}</p>

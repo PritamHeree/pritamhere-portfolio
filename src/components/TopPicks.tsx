@@ -19,11 +19,11 @@ export function TopPicks() {
     <div className="py-10">
       <div className="mx-auto mb-6 flex max-w-6xl flex-wrap items-end justify-between gap-4 px-5 sm:px-8 lg:px-10">
         <div>
-          <p className="mb-2 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#D5B68E] uppercase">
-            <span className="h-px w-8 bg-[#D5B68E]" aria-hidden="true" />
+          <p className="mb-2 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#B9233D] uppercase">
+            <span className="h-px w-8 bg-[#B9233D]" aria-hidden="true" />
             <span>Curated · From Verified Repositories &amp; Research</span>
           </p>
-          <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#E9E8E0] sm:text-4xl">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#F0ECEB] sm:text-4xl">
             Debabrata&apos;s Top Picks
           </h2>
         </div>
@@ -46,7 +46,7 @@ export function TopPicks() {
             >
               <span
                 aria-hidden="true"
-                className="text-outline font-cinema -mr-5 select-none leading-[0.76] transition duration-300 group-hover:[-webkit-text-stroke-color:rgba(213,182,142,0.85)] sm:-mr-6"
+                className="text-outline font-cinema -mr-5 select-none leading-[0.76] transition duration-300 group-hover:[-webkit-text-stroke-color:rgba(185,35,61,0.85)] sm:-mr-6"
                 style={{ fontSize: "clamp(9.5rem, 20vw, 15rem)" }}
               >
                 {i + 1}
@@ -55,7 +55,7 @@ export function TopPicks() {
               <Link
                 href={pick.href}
                 data-cursor="view"
-                className="relative z-10 h-[86%] w-[155px] overflow-hidden border border-[rgba(197,203,201,0.18)] shadow-[-12px_0_30px_rgba(0,0,0,0.65)] transition duration-300 group-hover:-translate-y-2 group-hover:border-[#D5B68E] sm:w-[180px]"
+                className="relative z-10 h-[86%] w-[155px] overflow-hidden border border-[rgba(173,179,189,0.18)] shadow-[-12px_0_30px_rgba(0,0,0,0.65)] transition duration-300 group-hover:-translate-y-2 group-hover:border-[#B9233D] sm:w-[180px]"
               >
                 <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
                   <PosterBackdrop palette={pick.palette} imageSrc={pick.imageSrc}>
@@ -63,14 +63,14 @@ export function TopPicks() {
                   </PosterBackdrop>
                 </div>
                 <div className="relative z-10 flex h-full flex-col justify-between p-3.5">
-                  <span className="font-mono text-[9px] font-bold tracking-[0.22em] text-[#D5B68E] uppercase">
+                  <span className="font-mono text-[9px] font-bold tracking-[0.22em] text-[#B9233D] uppercase">
                     {pick.label}
                   </span>
                   <div>
-                    <p className="font-cinema text-[1.8rem] leading-[0.92] tracking-wide text-[#E9E8E0]">
+                    <p className="font-cinema text-[1.8rem] leading-[0.92] tracking-wide text-[#F0ECEB]">
                       {pick.title}
                     </p>
-                    <p className="mt-1.5 text-[11px] leading-snug text-[#C5CBC9]">
+                    <p className="mt-1.5 text-[11px] leading-snug text-[#ADB3BD]">
                       {pick.detail}
                     </p>
                   </div>
