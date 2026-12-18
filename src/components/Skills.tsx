@@ -1,9 +1,10 @@
 import { skillCategories } from "@/data/skills";
 import { Reveal } from "@/components/MotionPrimitives";
+import { SkillLogo } from "@/components/SkillLogo";
 
 /**
- * Editorial typographic specification table for technical domains (no identical card grids
- * and no fabricated proficiency bars).
+ * Editorial typographic specification table for technical domains with authentic technology logos
+ * and zero fabricated proficiency percentages.
  */
 export function Skills() {
   return (
@@ -21,8 +22,8 @@ export function Skills() {
           </h2>
         </div>
         <p className="max-w-md text-xs leading-relaxed text-[#9FB3BF] sm:text-sm">
-          Organized by core engineering domain—displaying only verified tools
-          without arbitrary proficiency percentages.
+          Organized by core engineering domain—displaying verified languages,
+          frameworks, and tools without arbitrary proficiency percentages.
         </p>
       </div>
 
@@ -43,22 +44,23 @@ export function Skills() {
                 </h3>
               </div>
 
-              <p className="text-sm leading-relaxed text-[#C5C9C4] lg:col-span-4">
+              <p className="text-sm leading-relaxed text-[#C5C9C4] lg:col-span-3">
                 {category.description}
               </p>
 
-              <div className="lg:col-span-4">
+              <div className="lg:col-span-5">
                 <ul className="flex flex-wrap gap-2">
                   {category.items.map((item) => (
                     <li
                       key={item}
-                      className={`border px-2.5 py-1 font-mono text-xs ${
+                      className={`inline-flex items-center gap-2 border px-2.5 py-1.5 font-mono text-xs transition-colors hover:border-[#D5B68E]/60 ${
                         category.isEditableSlot
                           ? "border-dashed border-[rgba(214,182,140,0.4)] text-[#D6B68C]"
-                          : "border-[rgba(197,201,196,0.18)] bg-[#1B242C]/80 text-[#E9E8E0]"
+                          : "border-[rgba(197,201,196,0.18)] bg-[#1B242C]/85 text-[#E9E8E0]"
                       }`}
                     >
-                      {item}
+                      <SkillLogo name={item} className="h-4 w-4 shrink-0" />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>

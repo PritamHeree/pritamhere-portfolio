@@ -118,6 +118,9 @@ export function BackgroundEffects() {
     let frame = 0;
 
     const tick = () => {
+      animationId = window.requestAnimationFrame(tick);
+      if (document.visibilityState === "hidden") return;
+
       frame += 1;
       ctx.clearRect(0, 0, width, height);
 
@@ -189,8 +192,6 @@ export function BackgroundEffects() {
         ctx.fill();
         ctx.restore();
       }
-
-      animationId = window.requestAnimationFrame(tick);
     };
 
     animationId = window.requestAnimationFrame(tick);

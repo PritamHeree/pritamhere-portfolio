@@ -62,7 +62,7 @@ function OutroCard() {
       target="_blank"
       rel="noopener noreferrer"
       data-cursor="link"
-      className="group flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col items-center justify-center gap-4 border border-dashed border-[rgba(197,203,201,0.24)] bg-[#11171B]/70 text-center transition hover:border-[#D5B68E] sm:w-[44vw] lg:aspect-auto lg:h-[62vh] lg:w-[22vw]"
+      className="group flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col items-center justify-center gap-4 border border-dashed border-[rgba(197,203,201,0.24)] bg-[#11171B]/70 text-center transition hover:border-[#D5B68E] sm:w-[44vw] lg:aspect-auto lg:h-[min(62vh,540px)] lg:w-[270px] xl:w-[22vw]"
     >
       <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(197,203,201,0.3)] font-mono text-xl text-[#E9E8E0] transition group-hover:scale-110 group-hover:border-[#D5B68E] group-hover:text-[#D5B68E]">
         ↗
@@ -91,7 +91,7 @@ function OriginalCard({
     projectPosterPalettes["urochithi-me"];
 
   return (
-    <div className="w-[74vw] shrink-0 snap-start sm:w-[46vw] lg:h-[62vh] lg:w-[26vw]">
+    <div className="w-[74vw] shrink-0 snap-start sm:w-[46vw] lg:h-[min(62vh,540px)] lg:w-[300px] xl:w-[26vw]">
       <Tilt3D maxTilt={5} className="h-full">
         <motion.button
           type="button"

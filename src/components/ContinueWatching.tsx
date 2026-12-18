@@ -86,8 +86,11 @@ export function ContinueWatching({ order }: { order: SectionId[] }) {
               >
                 <div className="relative h-full w-full overflow-hidden border border-[rgba(197,203,201,0.18)] transition duration-300 group-hover:border-[#D5B68E]">
                   <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
-                    <PosterBackdrop palette={meta.palette}>
-                      <span className="font-cinema absolute -top-4 right-2 text-[6.5rem] leading-none text-white/[0.08]">
+                    <PosterBackdrop
+                      palette={meta.palette}
+                      imageSrc={meta.imageSrc}
+                    >
+                      <span className="font-cinema absolute -top-4 right-2 text-[6.5rem] leading-none text-white/[0.12]">
                         {GLYPHS[id]}
                       </span>
                     </PosterBackdrop>

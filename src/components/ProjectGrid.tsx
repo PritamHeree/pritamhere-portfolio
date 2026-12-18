@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ExternalLink, Eye, FolderGit2, X } from "lucide-react";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { SpotlightCard } from "@/components/MotionPrimitives";
+import { ProjectArt } from "@/components/Poster";
 import { Tilt3D } from "@/components/Tilt3D";
 import { projects, type Project, type ProjectCategory } from "@/data/projects";
 
@@ -123,47 +124,43 @@ export function ProjectGrid() {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col justify-between p-6 transition-transform duration-700 ease-out group-hover:scale-[1.015]">
-                      <div className="flex items-center justify-between font-mono text-[11px] text-[#9FB3BF]">
-                        <span className="inline-flex items-center gap-2">
-                          <span className="font-semibold text-[#D6B68C]">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <FolderGit2
-                            className="h-3.5 w-3.5 text-[#9CB39E]"
-                            aria-hidden="true"
-                          />
-                          <span>{project.slug}</span>
-                        </span>
-                        {project.featured ? (
-                          <span className="border border-[rgba(213,182,142,0.4)] px-2 py-0.5 text-[10px] text-[#D5B68E]">
-                            FEATURED · {project.year}
-                          </span>
-                        ) : (
-                          <span className="text-[10px] text-[#9FB3BF]">
-                            {project.year}
-                          </span>
-                        )}
+                    <>
+                      <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+                        <ProjectArt slug={project.slug} />
                       </div>
+                      <div className="relative z-10 flex h-full w-full flex-col justify-between p-5">
+                        <div className="flex items-center justify-between font-mono text-[11px] text-[#E9E8E0]">
+                          <span className="inline-flex items-center gap-2 border border-white/15 bg-[#11171B]/80 px-2.5 py-1 backdrop-blur-sm">
+                            <span className="font-semibold text-[#D6B68C]">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <FolderGit2
+                              className="h-3.5 w-3.5 text-[#9CB39E]"
+                              aria-hidden="true"
+                            />
+                            <span>{project.slug}</span>
+                          </span>
+                          {project.featured ? (
+                            <span className="border border-[rgba(213,182,142,0.5)] bg-[#11171B]/85 px-2.5 py-1 text-[10px] text-[#D5B68E] backdrop-blur-sm">
+                              FEATURED · {project.year}
+                            </span>
+                          ) : (
+                            <span className="border border-white/15 bg-[#11171B]/80 px-2 py-0.5 text-[10px] text-[#C5CBC9] backdrop-blur-sm">
+                              {project.year}
+                            </span>
+                          )}
+                        </div>
 
-                      <div className="my-6 border-l border-[rgba(214,182,140,0.35)] pl-4">
-                        <p className="font-mono text-[10px] text-[#9FB3BF]">
-                          ARCHITECTURE
-                        </p>
-                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#E9E8E0]">
-                          {project.architecture}
-                        </p>
+                        <div className="min-w-0 space-y-1 border-l-2 border-[#D6B68C]/60 bg-[#11171B]/75 px-3 py-2 font-mono text-[11px] backdrop-blur-sm">
+                          <p className="truncate text-[#C5C9C4]">
+                            role: <span className="text-[#E9E8E0]">{project.role}</span>
+                          </p>
+                          <p className="truncate text-[#9FB3BF]">
+                            status: <span className="text-[#D6B68C]">{project.status}</span>
+                          </p>
+                        </div>
                       </div>
-
-                      <div className="min-w-0 space-y-1 font-mono text-[11px]">
-                        <p className="truncate text-[#C5C9C4]">
-                          role: <span className="text-[#E9E8E0]">{project.role}</span>
-                        </p>
-                        <p className="truncate text-[#9FB3BF]">
-                          status: <span className="text-[#D6B68C]">{project.status}</span>
-                        </p>
-                      </div>
-                    </div>
+                    </>
                   )}
                 </div>
 

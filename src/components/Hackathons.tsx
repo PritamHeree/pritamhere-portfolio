@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Award, Calendar, ExternalLink, Trophy, Users } from "lucide-react";
 import {
   achievementCategories,
@@ -24,46 +25,65 @@ export function Hackathons() {
     return (
       <div className="space-y-8">
         <Tilt3D maxTilt={4}>
-          <div className="editorial-surface p-8 sm:p-10">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 font-mono text-xs text-[#D5B68E]">
-                  <Trophy className="h-4 w-4" aria-hidden="true" />
-                  <span>PUBLIC PROFILES // VERIFIED RECORDS</span>
-                </div>
-                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#E9E8E0]">
-                  Competitions, Notebooks &amp; Verified Profiles
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#C5CBC9]">
-                  I keep this log strictly factual—no competition rankings or
-                  certificates are fabricated. Active coding notebooks, ML
-                  experiment logs, and competition profiles can be inspected
-                  directly on Kaggle, Weights &amp; Biases, and GitHub.
-                </p>
+          <div className="editorial-surface overflow-hidden">
+            <div className="grid lg:grid-cols-12">
+              <div className="relative aspect-[16/10] border-b border-[rgba(197,203,201,0.16)] bg-[#11171B] lg:col-span-4 lg:aspect-auto lg:border-r lg:border-b-0">
+                <Image
+                  src="/images/art/lens-recruiter.jpg"
+                  alt="Sculptural slate and champagne-gold monolith representing verified competition milestones"
+                  fill
+                  sizes="(max-width: 1024px) 92vw, 380px"
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11171B]/90 via-transparent to-transparent"
+                />
+                <span className="absolute bottom-3 left-4 font-mono text-[10px] tracking-[0.2em] text-[#D5B68E] uppercase">
+                  COMPETITION ARCHIVE
+                </span>
               </div>
 
-              <div className="grid gap-3 lg:col-span-5">
-                {[...profile.researchProfiles, profile.socials[0]].map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between border border-[rgba(197,203,201,0.18)] bg-[#151B20] px-4 py-3 font-mono text-xs text-[#E9E8E0] transition-colors hover:border-[#D5B68E] hover:text-[#D5B68E]"
-                  >
-                    <span className="inline-flex items-center gap-2.5">
-                      <Award
-                        className="h-3.5 w-3.5 shrink-0 text-[#788F7B]"
-                        aria-hidden="true"
-                      />
-                      <span>{item.label}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-[#9FB3BF] group-hover:text-[#D5B68E]">
-                      <span>{item.handle}</span>
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </span>
-                  </a>
-                ))}
+              <div className="grid gap-8 p-7 sm:p-10 lg:col-span-8 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-7">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs text-[#D5B68E]">
+                    <Trophy className="h-4 w-4" aria-hidden="true" />
+                    <span>PUBLIC PROFILES // VERIFIED RECORDS</span>
+                  </div>
+                  <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#E9E8E0]">
+                    Competitions, Notebooks &amp; Verified Profiles
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-[#C5CBC9]">
+                    Competition participations, datathon submissions, and
+                    verified certificates are cataloged chronologically as their
+                    public evidence links are finalized. Active ML notebooks and
+                    codebases can be inspected directly below.
+                  </p>
+                </div>
+
+                <div className="grid gap-3 lg:col-span-5">
+                  {[...profile.researchProfiles, profile.socials[0]].map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between border border-[rgba(197,203,201,0.18)] bg-[#151B20] px-4 py-3 font-mono text-xs text-[#E9E8E0] transition-colors hover:border-[#D5B68E] hover:text-[#D5B68E]"
+                    >
+                      <span className="inline-flex items-center gap-2.5">
+                        <Award
+                          className="h-3.5 w-3.5 shrink-0 text-[#788F7B]"
+                          aria-hidden="true"
+                        />
+                        <span>{item.label}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-[#9FB3BF] group-hover:text-[#D5B68E]">
+                        <span className="truncate max-w-[140px]">{item.handle}</span>
+                        <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -98,7 +118,7 @@ export function Hackathons() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`border px-3 py-1.5 font-mono text-xs transition-colors ${
                   active
-                    ? "border-[#D5B68C] bg-[#202B31] text-[#D5B68E]"
+                    ? "border-[#D5B68E] bg-[#202B31] text-[#D5B68E]"
                     : "border-[rgba(197,203,201,0.16)] bg-[#151B20] text-[#C5CBC9] hover:border-[#829AA8] hover:text-[#E9E8E0]"
                 }`}
               >

@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
+import { projects } from "@/data/projects";
 import { projectPosterPalettes, type PosterPalette } from "@/data/series";
 import { KakashiMotif } from "@/components/KakashiMotif";
 
@@ -14,13 +16,100 @@ export function SeriesMark({ className = "" }: { className?: string }) {
 }
 
 /**
- * Atmospheric key-art canvas behind Originals, Episodes, and Top Picks cards.
+ * Rich vector sunset & twilight ocean key art specifically composed for "The Golden Hour"
+ * Computer Graphics + ambient soundscape project.
+ */
+export function GoldenHourArtwork() {
+  return (
+    <svg
+      viewBox="0 0 640 420"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="gh-sun-glow" cx="50%" cy="46%" r="48%">
+          <stop offset="0%" stopColor="#E9E8E0" stopOpacity="0.95" />
+          <stop offset="18%" stopColor="#D5B68E" stopOpacity="0.82" />
+          <stop offset="48%" stopColor="#829AA8" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#12161B" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="gh-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#12161B" />
+          <stop offset="56%" stopColor="#24313C" />
+          <stop offset="100%" stopColor="#10151A" />
+        </linearGradient>
+      </defs>
+
+      <rect width="640" height="420" fill="url(#gh-sky)" />
+      <circle cx="320" cy="190" r="190" fill="url(#gh-sun-glow)" />
+      <circle cx="320" cy="192" r="44" fill="#D5B68E" fillOpacity="0.88" />
+      <circle
+        cx="320"
+        cy="192"
+        r="68"
+        stroke="#D5B68E"
+        strokeOpacity="0.32"
+        strokeWidth="1"
+        strokeDasharray="4 6"
+      />
+
+      {/* Distant calm ridge */}
+      <path
+        d="M0 242 C95 215, 195 236, 305 224 C420 212, 535 235, 640 220 L640 250 L0 250 Z"
+        fill="#161E26"
+        fillOpacity="0.9"
+      />
+
+      {/* Horizon shimmer reflection & ocean wave contours */}
+      <rect x="0" y="246" width="640" height="174" fill="#0F1419" />
+      <ellipse cx="320" cy="258" rx="140" ry="7" fill="#D5B68E" fillOpacity="0.36" />
+      <ellipse cx="320" cy="276" rx="95" ry="5" fill="#D5B68E" fillOpacity="0.24" />
+      <ellipse cx="320" cy="296" rx="58" ry="4" fill="#D5B68E" fillOpacity="0.16" />
+
+      <path
+        d="M40 264 Q180 254 320 266 T600 262"
+        stroke="#829AA8"
+        strokeOpacity="0.45"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M20 294 Q170 282 320 298 T620 290"
+        stroke="#D5B68E"
+        strokeOpacity="0.32"
+        strokeWidth="1.1"
+      />
+      <path
+        d="M70 330 Q210 318 330 334 T590 326"
+        stroke="#829AA8"
+        strokeOpacity="0.28"
+        strokeWidth="1"
+      />
+      <path
+        d="M110 364 Q250 356 340 368 T550 360"
+        stroke="#C5CBC9"
+        strokeOpacity="0.18"
+        strokeWidth="1"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Atmospheric key-art canvas behind Originals, Episodes, Project cards, and Top Picks.
+ * Displays bespoke studio artwork images seamlessly beneath lighting + readability vignette.
  */
 export function PosterBackdrop({
   palette,
+  imageSrc,
+  imageAlt = "",
   children,
 }: {
   palette: PosterPalette;
+  imageSrc?: string;
+  imageAlt?: string;
   children?: ReactNode;
 }) {
   return (
@@ -30,6 +119,16 @@ export function PosterBackdrop({
         background: `radial-gradient(120% 90% at 75% 15%, ${palette.bg2} 0%, ${palette.bg1} 58%, ${palette.bg3} 100%)`,
       }}
     >
+      {imageSrc ? (
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          fill
+          sizes="(max-width: 768px) 85vw, 520px"
+          className="object-cover opacity-80"
+        />
+      ) : null}
+
       {/* Angled cinematic light beam */}
       <div
         aria-hidden="true"
@@ -41,134 +140,47 @@ export function PosterBackdrop({
       {/* Subtle 4px cinema scanlines */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
             "repeating-linear-gradient(0deg, rgba(233,232,224,0.4) 0px, rgba(233,232,224,0.4) 1px, transparent 1px, transparent 4px)",
         }}
       />
       {children}
-      {/* Deep vignette for readable foreground text */}
+      {/* Deep vignette for crisp foreground text legibility */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1216] via-[#0D1216]/35 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1216] via-[#0D1216]/45 to-[#0D1216]/15"
       />
     </div>
   );
 }
 
 /**
- * Original geometric vector poster motif tuned per verified project.
+ * Resolves each project's bespoke studio visual plate (or Golden Hour horizon artwork).
  */
 export function ProjectArt({ slug }: { slug: string }) {
-  const meta = projectPosterPalettes[slug] ?? projectPosterPalettes["urochithi-me"];
-  const a = meta.palette.accent;
+  const meta =
+    projectPosterPalettes[slug] ?? projectPosterPalettes["urochithi-me"];
+  const project = projects.find((p) => p.slug === slug);
 
-  return (
-    <PosterBackdrop palette={meta.palette}>
-      <svg
-        viewBox="0 0 420 300"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        {slug === "urochithi-me" && (
-          <g stroke={a} strokeLinecap="round" strokeLinejoin="round">
-            <rect
-              x="210"
-              y="56"
-              width="148"
-              height="98"
-              rx="2"
-              strokeOpacity="0.45"
-              strokeWidth="1.5"
-            />
-            <path d="M210 56L284 114L358 56" strokeOpacity="0.7" strokeWidth="1.5" />
-            <circle cx="284" cy="114" r="32" strokeOpacity="0.2" strokeDasharray="4 5" />
-            <circle cx="284" cy="114" r="56" strokeOpacity="0.14" />
-            <path d="M70 150 Q140 96 210 105" strokeOpacity="0.4" strokeDasharray="3 4" />
-          </g>
-        )}
+  if (project?.coverImage?.src) {
+    return (
+      <PosterBackdrop
+        palette={meta.palette}
+        imageSrc={project.coverImage.src}
+        imageAlt={project.coverImage.alt}
+      />
+    );
+  }
 
-        {slug === "khudalagse-food-ordering" && (
-          <g stroke={a}>
-            <circle cx="140" cy="108" r="24" strokeWidth="1.6" strokeOpacity="0.55" />
-            <path d="M164 108 H222" strokeWidth="1.6" strokeOpacity="0.7" />
-            <rect x="222" y="84" width="52" height="48" strokeWidth="1.6" strokeOpacity="0.6" />
-            <path d="M274 96 L328 70 M274 120 L328 146" strokeOpacity="0.45" />
-            <circle cx="338" cy="66" r="11" fill={a} fillOpacity="0.35" strokeOpacity="0.8" />
-            <circle cx="338" cy="150" r="11" strokeOpacity="0.5" />
-          </g>
-        )}
+  if (slug === "the-golden-hour") {
+    return (
+      <PosterBackdrop palette={meta.palette}>
+        <GoldenHourArtwork />
+      </PosterBackdrop>
+    );
+  }
 
-        {slug === "schoolpro" && (
-          <g stroke={a}>
-            {[0, 1, 2].map((r) =>
-              [0, 1, 2, 3].map((c) => (
-                <rect
-                  key={`${r}-${c}`}
-                  x={198 + c * 42}
-                  y={48 + r * 42}
-                  width="30"
-                  height="30"
-                  strokeWidth="1.4"
-                  strokeOpacity={0.25 + ((r + c) % 3) * 0.22}
-                  fill={(r + c) % 3 === 0 ? a : "none"}
-                  fillOpacity="0.18"
-                />
-              ))
-            )}
-          </g>
-        )}
-
-        {slug === "insurance-predictor" && (
-          <g stroke={a}>
-            <path d="M120 190 L360 190 M120 190 L120 55" strokeOpacity="0.35" strokeWidth="1.4" />
-            <path d="M135 170 Q215 140 265 106 T355 62" strokeWidth="2" strokeOpacity="0.8" />
-            {[
-              [155, 162],
-              [190, 148],
-              [225, 128],
-              [265, 112],
-              [302, 82],
-              [340, 70],
-            ].map(([cx, cy], idx) => (
-              <circle key={idx} cx={cx} cy={cy} r="4.5" fill={a} fillOpacity="0.7" />
-            ))}
-          </g>
-        )}
-
-        {slug === "rent-rooftop" && (
-          <g stroke={a}>
-            <polygon points="180,145 275,92 365,145 270,198" strokeOpacity="0.45" strokeWidth="1.5" />
-            <polygon points="180,122 275,69 365,122 270,175" strokeOpacity="0.75" strokeWidth="1.5" />
-            <line x1="180" y1="122" x2="180" y2="145" strokeOpacity="0.4" />
-            <line x1="365" y1="122" x2="365" y2="145" strokeOpacity="0.4" />
-          </g>
-        )}
-
-        {slug === "the-golden-hour" && (
-          <g stroke={a}>
-            <circle cx="286" cy="96" r="40" fill={a} fillOpacity="0.22" strokeOpacity="0.75" strokeWidth="1.5" />
-            <path d="M130 144 Q210 132 285 146 T395 140" strokeOpacity="0.55" strokeWidth="1.4" />
-            <path d="M150 164 Q230 156 300 168 T390 162" strokeOpacity="0.35" strokeWidth="1.2" />
-          </g>
-        )}
-
-        {slug === "dsa-assistant" && (
-          <g stroke={a}>
-            <circle cx="275" cy="64" r="14" strokeOpacity="0.8" strokeWidth="1.6" />
-            <line x1="264" y1="74" x2="220" y2="118" strokeOpacity="0.5" />
-            <line x1="286" y1="74" x2="330" y2="118" strokeOpacity="0.5" />
-            <circle cx="212" cy="128" r="12" strokeOpacity="0.6" />
-            <circle cx="338" cy="128" r="12" strokeOpacity="0.6" />
-            <line x1="204" y1="138" x2="182" y2="174" strokeOpacity="0.35" />
-            <line x1="220" y1="138" x2="242" y2="174" strokeOpacity="0.35" />
-          </g>
-        )}
-      </svg>
-    </PosterBackdrop>
-  );
+  return <PosterBackdrop palette={meta.palette} />;
 }

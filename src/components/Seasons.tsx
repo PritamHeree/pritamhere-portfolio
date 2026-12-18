@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { seriesSeasons } from "@/data/series";
-import { PosterBackdrop } from "@/components/Poster";
+import { GoldenHourArtwork, PosterBackdrop } from "@/components/Poster";
 import { Tilt3D } from "@/components/Tilt3D";
 import { RailButtons } from "@/components/Rail";
 
@@ -115,8 +115,12 @@ export function Seasons() {
                       <article className="group flex h-full flex-col overflow-hidden border border-[rgba(197,203,201,0.18)] bg-[#151B20] transition-colors hover:border-[#D5B68E]">
                         <div className="relative aspect-video overflow-hidden">
                           <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
-                            <PosterBackdrop palette={ep.palette}>
-                              <span className="font-cinema absolute right-3 -bottom-5 text-[6.5rem] leading-none text-white/[0.08]">
+                            <PosterBackdrop
+                              palette={ep.palette}
+                              imageSrc={ep.imageSrc}
+                            >
+                              {!ep.imageSrc ? <GoldenHourArtwork /> : null}
+                              <span className="font-cinema absolute right-3 -bottom-5 text-[6.5rem] leading-none text-white/[0.12]">
                                 {eCode}
                               </span>
                             </PosterBackdrop>

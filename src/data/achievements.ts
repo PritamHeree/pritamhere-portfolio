@@ -3,7 +3,7 @@ export type AchievementCategory =
   | "Kaggle Competitions"
   | "Programming Contests"
   | "Datathons"
-  | "AI/ML Competitions"
+  | "AI & ML Competitions"
   | "Certifications"
   | "Other Achievements";
 
@@ -26,7 +26,7 @@ export const achievementCategories: AchievementCategory[] = [
   "Kaggle Competitions",
   "Programming Contests",
   "Datathons",
-  "AI/ML Competitions",
+  "AI & ML Competitions",
   "Certifications",
   "Other Achievements",
 ];

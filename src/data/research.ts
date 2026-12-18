@@ -17,6 +17,11 @@ export interface ResearchStudy {
   currentStatus: string;
   link?: string;
   linkLabel?: string;
+  coverImage?: {
+    src: string;
+    alt: string;
+    caption: string;
+  };
 }
 
 export const researchInterests: ResearchInterest[] = [
@@ -78,13 +83,19 @@ export const researchStudies: ResearchStudy[] = [
     motivation:
       "Practicing disciplined baseline inspection, data hygiene, and feature-level transparency prior to scaling model complexity.",
     methodology:
-      "Structured exploratory data analysis, distribution profiling, correlation checks, and baseline regression validation inside a reproducible notebook pipeline (`Insurance.ipynb` + `insurance.csv`).",
+      "Structured exploratory data analysis, distribution profiling, correlation checks, and baseline regression validation inside a reproducible notebook pipeline (Insurance.ipynb with insurance.csv).",
     modelsOrTools: ["Python", "Jupyter Notebook", "Scikit-Learn", "Tabular CSV Pipeline"],
     contribution:
       "Sole developer — assembled the reproducible repository structure, preprocessing checks, and exploratory analysis workflow.",
     currentStatus: "Open Exploratory Repository · Not a Peer-Reviewed Publication",
     link: "https://github.com/PritamHeree/Insurance-Predictor",
     linkLabel: "Inspect Repository",
+    coverImage: {
+      src: "/images/art/research-xai.jpg",
+      alt: "Smoked optical glass prism dispersing a single white ray into blue-grey, sage, and warm gold spectral ribbons",
+      caption:
+        "Editorial plate — Decomposing tabular signals into interpretable feature attributions.",
+    },
   },
   {
     id: "llm-rag-trustworthy-exploration",
@@ -102,5 +113,11 @@ export const researchStudies: ResearchStudy[] = [
     currentStatus: "Ongoing Independent Exploration · Unpublished",
     link: "https://github.com/PritamHeree",
     linkLabel: "View GitHub Profile",
+    coverImage: {
+      src: "/images/art/research-rag.jpg",
+      alt: "Illuminated translucent polyhedral crystal memory nodes orbiting a calm central core in charcoal mist",
+      caption:
+        "Editorial plate — Grounded retrieval nodes and constrained agentic state paths.",
+    },
   },
 ];

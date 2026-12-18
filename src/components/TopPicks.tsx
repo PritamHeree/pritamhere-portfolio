@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { topPicks } from "@/data/series";
-import { PosterBackdrop } from "@/components/Poster";
+import { GoldenHourArtwork, PosterBackdrop } from "@/components/Poster";
 import { RailButtons } from "@/components/Rail";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -58,7 +58,9 @@ export function TopPicks() {
                 className="relative z-10 h-[86%] w-[155px] overflow-hidden border border-[rgba(197,203,201,0.18)] shadow-[-12px_0_30px_rgba(0,0,0,0.65)] transition duration-300 group-hover:-translate-y-2 group-hover:border-[#D5B68E] sm:w-[180px]"
               >
                 <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
-                  <PosterBackdrop palette={pick.palette} />
+                  <PosterBackdrop palette={pick.palette} imageSrc={pick.imageSrc}>
+                    {!pick.imageSrc ? <GoldenHourArtwork /> : null}
+                  </PosterBackdrop>
                 </div>
                 <div className="relative z-10 flex h-full flex-col justify-between p-3.5">
                   <span className="font-mono text-[9px] font-bold tracking-[0.22em] text-[#D5B68E] uppercase">

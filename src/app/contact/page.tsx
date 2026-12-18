@@ -15,7 +15,7 @@ export default function ContactPage() {
         index="07"
         command="ping pritam"
         title="Let's Build Something Meaningful"
-        subtitle="Open to thoughtful engineering conversations, AI/ML research discussions, collaborative builds, and learning opportunities."
+        subtitle="Open to thoughtful engineering conversations, AI & ML research discussions, collaborative builds, and learning opportunities."
       />
       <Contact />
     </PageShell>

@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink, Info } from "lucide-react";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { projects, type Project } from "@/data/projects";
 import { Reveal } from "@/components/MotionPrimitives";
+import { ProjectArt } from "@/components/Poster";
 import { ProjectArchitectureDiagram } from "@/components/ProjectArchitectureDiagram";
 
 export function ProjectDetail({ project }: { project: Project }) {
@@ -124,25 +125,34 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
       ) : null}
 
-      {/* Visual Preview or Verified Architecture Flow */}
-      <Reveal className="mt-8">
-        {project.screenshot ? (
-          <figure className="overflow-hidden border border-[rgba(197,201,196,0.18)] bg-[#1B242C]">
-            <div className="relative aspect-[16/9] w-full">
+      {/* Visual Plate + Verified Interactive Architecture Diagram */}
+      <Reveal className="mt-8 space-y-8">
+        <figure className="overflow-hidden border border-[rgba(197,201,196,0.18)] bg-[#1B242C]">
+          <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden">
+            {project.screenshot ? (
               <Image
                 src={project.screenshot.src}
                 alt={project.screenshot.alt}
                 fill
                 className="object-cover"
               />
-            </div>
-            <figcaption className="border-t border-[rgba(197,201,196,0.12)] px-4 py-2.5 font-mono text-xs text-[#9FB3BF]">
-              {project.screenshot.caption}
-            </figcaption>
-          </figure>
-        ) : (
-          <ProjectArchitectureDiagram project={project} />
-        )}
+            ) : (
+              <ProjectArt slug={project.slug} />
+            )}
+          </div>
+          <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(197,201,196,0.12)] px-4 py-2.5 font-mono text-xs text-[#9FB3BF]">
+            <span>
+              {project.screenshot?.caption ??
+                project.coverImage?.caption ??
+                `Editorial visual scene — ${project.title} interactive graphics composition.`}
+            </span>
+            <span className="text-[10px] tracking-wider text-[#D5B68E] uppercase">
+              {project.screenshot ? "VERIFIED SCREENSHOT" : "CONCEPT VISUAL PLATE"}
+            </span>
+          </figcaption>
+        </figure>
+
+        <ProjectArchitectureDiagram project={project} />
       </Reveal>
 
       {/* Case Study Narrative */}

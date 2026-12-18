@@ -9,8 +9,8 @@ export const profile = {
   fullName: "Debabrata Pritam",
   shortName: "Pritam",
   terminalPrompt: "pritam@portfolio:~$",
-  title: "Aspiring AI/ML Engineer · Full-Stack Developer",
-  displayTitle: "ASPIRING AI/ML ENGINEER · FULL-STACK DEVELOPER",
+  title: "Aspiring AI & ML Engineer · Full-Stack Developer",
+  displayTitle: "ASPIRING AI & ML ENGINEER · FULL-STACK DEVELOPER",
   location: "Dhaka, Bangladesh",
   university: "American International University-Bangladesh (AIUB)",
   degree: "Computer Science and Engineering",
@@ -20,7 +20,7 @@ export const profile = {
     "COMPUTER SCIENCE & ENGINEERING",
     "DHAKA, BANGLADESH",
   ],
-  brandStatement: "CALM IN CHAOS.",
+  brandStatement: "CALM IN CHAOS",
   supportingStatement:
     "A quiet mind. A steady smile. An unstoppable spirit.",
   heroDescription:
@@ -31,14 +31,14 @@ export const profile = {
 
   availability: {
     status: "Learning & Building",
-    note: "Open to AI/ML exploration, engineering discussions, and collaborative builds",
+    note: "Open to AI & ML exploration, engineering discussions, and collaborative builds",
     active: true,
   },
 
   photo: {
     src: "/images/debabrata-pritam-studio.jpg",
     neutralSrc: "/images/debabrata-pritam-neutral.jpg",
-    alt: "Debabrata Pritam — Aspiring AI/ML Engineer and Full-Stack Developer",
+    alt: "Debabrata Pritam — Aspiring AI & ML Engineer and Full-Stack Developer",
     width: 1024,
     height: 948,
     caption: "pritam.studio (1024x948)",

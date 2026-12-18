@@ -22,7 +22,9 @@ import {
 } from "lucide-react";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
+import type { ProfileId } from "@/data/series";
 import { ProfileImage } from "@/components/ProfileImage";
+import { ProfileAvatar } from "@/components/ProfileSelector";
 import { MagneticButton } from "@/components/MagneticButton";
 import { QuietOrbitFallback } from "@/components/QuietOrbit";
 import { SlotText } from "@/components/SlotText";
@@ -42,6 +44,7 @@ interface HeroProps {
   onOpenResume?: () => void;
   onSwitchProfile?: () => void;
   viewerName?: string;
+  viewerProfileId?: ProfileId;
 }
 
 const FLOATING_CHIPS = [
@@ -70,6 +73,7 @@ export function Hero({
   onOpenResume,
   onSwitchProfile,
   viewerName,
+  viewerProfileId = "debabrata",
 }: HeroProps) {
   const [noteOpen, setNoteOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
@@ -103,7 +107,7 @@ export function Hero({
         mx.set((e.clientX / window.innerWidth) * 2 - 1);
         my.set((e.clientY / window.innerHeight) * 2 - 1);
       }}
-      className="relative mx-auto max-w-6xl px-5 pt-10 pb-12 sm:px-8 sm:pt-14 sm:pb-16 lg:px-10"
+      className="relative mx-auto max-w-6xl overflow-x-clip px-5 pt-10 pb-12 sm:px-8 sm:pt-14 sm:pb-16 lg:px-10"
     >
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
         {/* LEFT COLUMN: Editorial Billboard Hierarchy */}
@@ -114,9 +118,10 @@ export function Hero({
               <button
                 type="button"
                 onClick={onSwitchProfile}
-                className="inline-flex items-center gap-1.5 border border-[rgba(197,203,201,0.22)] bg-[#202B31]/75 px-2.5 py-1 font-mono text-[10.5px] text-[#C5CBC9] transition hover:border-[#D5B68E] hover:text-[#D5B68E]"
+                className="group inline-flex items-center gap-2 border border-[rgba(197,203,201,0.22)] bg-[#202B31]/80 py-1 pr-2.5 pl-1.5 font-mono text-[10.5px] text-[#C5CBC9] transition hover:border-[#D5B68E] hover:text-[#D5B68E]"
               >
-                <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
+                <ProfileAvatar id={viewerProfileId} size="sm" />
+                <SlidersHorizontal className="h-3 w-3 opacity-80" aria-hidden="true" />
                 <span>Lens: {viewerName}</span>
               </button>
             ) : null}
@@ -281,13 +286,13 @@ export function Hero({
               />
             ))}
 
-            {/* Tactile Desktop Artifacts */}
-            <div className="mt-3 hidden flex-wrap items-center justify-between gap-2.5 md:flex">
+            {/* Tactile Interactive Desk Artifacts */}
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5 md:justify-between">
               <button
                 type="button"
                 onClick={() => setNoteOpen(true)}
                 aria-label="Open personal engineering reflection note"
-                className="group inline-flex items-center gap-2 border border-[rgba(213,182,142,0.45)] bg-[#11171B]/95 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#E9E8E0] shadow-lg backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#D5B68E] hover:text-[#D5B68E]"
+                className="group inline-flex min-h-10 items-center gap-2 border border-[rgba(213,182,142,0.45)] bg-[#11171B]/95 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#E9E8E0] shadow-lg backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#D5B68E] hover:text-[#D5B68E]"
               >
                 <FileText className="h-3.5 w-3.5 shrink-0 text-[#D5B68E]" aria-hidden="true" />
                 <span>NOTE // 01</span>
@@ -300,7 +305,7 @@ export function Hero({
                 type="button"
                 onClick={pulseOrbit}
                 aria-label="Send rotational pulse to The Quiet Orbit 3D rings"
-                className="group inline-flex items-center gap-2 border border-[rgba(130,154,168,0.35)] bg-[#11171B]/90 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#9FB3BF] transition-all hover:-translate-y-0.5 hover:border-[#D5B68E] hover:text-[#D5B68E]"
+                className="group hidden min-h-10 items-center gap-2 border border-[rgba(130,154,168,0.35)] bg-[#11171B]/90 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#9FB3BF] transition-all hover:-translate-y-0.5 hover:border-[#D5B68E] hover:text-[#D5B68E] md:inline-flex"
               >
                 <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#829AA8] group-hover:text-[#D5B68E]" aria-hidden="true" />
                 <span>ORBIT // 3D PULSE</span>

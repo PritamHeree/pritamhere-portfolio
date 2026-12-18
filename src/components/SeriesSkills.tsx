@@ -4,21 +4,15 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { skillCategories } from "@/data/skills";
 import { skillEvidence } from "@/data/series";
+import { SkillLogo } from "@/components/SkillLogo";
+import { Tilt3D } from "@/components/Tilt3D";
 
 const HUES = ["#D5B68E", "#829AA8", "#788F7B", "#C5CBC9", "#D5B68E"];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-function monogram(name: string): string {
-  const clean = name.replace(/[^a-zA-Z0-9#+/]/g, " ").trim();
-  const words = clean.split(/\s+/);
-  if (words.length >= 2) {
-    return `${words[0][0]}${words[1][0]}`.toUpperCase();
-  }
-  return clean.slice(0, 2).toUpperCase();
-}
-
 /**
- * Interactive Skill Universe with Genre Tabs and click/hover "Where it's used" evidence.
+ * Interactive Skill Universe with Genre Tabs, official brand/domain SVG logos,
+ * 3D perspective depth, and click/hover "Where it's used" evidence.
  */
 export function SeriesSkills() {
   const [catIndex, setCatIndex] = useState(0);
@@ -39,7 +33,7 @@ export function SeriesSkills() {
         </div>
 
         <p className="max-w-xs text-xs leading-relaxed text-[#9FB3BF] sm:text-sm">
-          Hover or tap any skill card to inspect where it appears across real
+          Hover or tap any skill card to inspect its verified trace across real
           projects and coursework.
         </p>
       </div>
@@ -84,7 +78,7 @@ export function SeriesSkills() {
                   {c.title}
                 </span>
                 <span className="relative mt-1 hidden font-mono text-[11px] text-[#9FB3BF] lg:block">
-                  {c.items.length} verified items
+                  {c.items.length} verified tools &amp; concepts
                 </span>
               </button>
             );
@@ -108,7 +102,7 @@ export function SeriesSkills() {
                 — {category.description}
               </p>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
                 {category.items.map((item) => (
                   <SkillTile key={item} name={item} hue={hue} />
                 ))}
@@ -128,42 +122,43 @@ function SkillTile({ name, hue }: { name: string; hue: string }) {
     "Verified part of my engineering environment and academic coursework.";
 
   return (
-    <button
-      type="button"
-      onClick={() => setOpen((o) => !o)}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      aria-expanded={open}
-      className={`group flex min-h-[126px] flex-col justify-between border p-4 text-left transition-all duration-200 hover:-translate-y-1 ${
-        open
-          ? "border-[#D5B68E] bg-[#202B31]"
-          : "border-[rgba(197,203,201,0.16)] bg-[#151B20] hover:border-[#829AA8]"
-      }`}
-    >
-      <div className="flex items-start justify-between gap-3">
-        <span
-          className="font-cinema flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 text-lg"
-          style={{
-            backgroundColor: `${hue}18`,
-            color: hue,
-          }}
-          aria-hidden="true"
-        >
-          {monogram(name)}
-        </span>
-        <span className="font-mono text-[10px] text-[#9FB3BF]">
-          {open ? "EVIDENCE" : "+ TRACE"}
-        </span>
-      </div>
+    <Tilt3D maxTilt={6} className="h-full">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        aria-expanded={open}
+        className={`group flex h-full min-h-[132px] w-full flex-col justify-between border p-4 text-left transition-colors duration-200 ${
+          open
+            ? "border-[#D5B68E] bg-[#202B31]"
+            : "border-[rgba(197,203,201,0.16)] bg-[#151B20] hover:border-[#829AA8]"
+        }`}
+      >
+        <div className="flex w-full items-start justify-between gap-3">
+          <span
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-white/15 bg-[#11171B] p-1.5 shadow-inner transition-transform duration-300 group-hover:scale-105"
+            style={{
+              boxShadow: open ? `0 0 18px -6px ${hue}88` : undefined,
+            }}
+            aria-hidden="true"
+          >
+            <SkillLogo name={name} className="h-7 w-7" />
+          </span>
+          <span className="font-mono text-[10px] tracking-wider text-[#9FB3BF]">
+            {open ? "EVIDENCE" : "+ TRACE"}
+          </span>
+        </div>
 
-      <div className="mt-3">
-        <p className="font-[family-name:var(--font-display)] text-base font-medium text-[#E9E8E0]">
-          {name}
-        </p>
-        <p className="mt-1 text-xs leading-relaxed text-[#C5CBC9]">
-          {evidence}
-        </p>
-      </div>
-    </button>
+        <div className="mt-3.5">
+          <p className="font-[family-name:var(--font-display)] text-base font-medium text-[#E9E8E0] group-hover:text-[#D5B68E] transition-colors">
+            {name}
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-[#C5CBC9]">
+            {evidence}
+          </p>
+        </div>
+      </button>
+    </Tilt3D>
   );
 }

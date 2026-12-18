@@ -134,7 +134,7 @@ export function Contact() {
           Direct Channels
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-[#C5C9C4]">
-          Whether you want to discuss AI/ML research, full-stack engineering, or
+          Whether you want to discuss AI & ML research, full-stack engineering, or
           collaborative builds, reach out directly through any channel below.
         </p>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Download } from "lucide-react";
 import { CommandHeader, PageShell, Reveal } from "@/components/MotionPrimitives";
 import { ProfileImage } from "@/components/ProfileImage";
@@ -94,9 +95,28 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* Engineering Philosophy 3-Column Hairline Strip */}
+      {/* Engineering Philosophy 3-Column Hairline Strip + Sanctuary Visual */}
       <Reveal>
         <section className="mt-16 border-t border-[rgba(197,201,196,0.16)] pt-12">
+          <div className="mb-8 overflow-hidden border border-[rgba(197,201,196,0.16)] bg-[#11171B]">
+            <div className="relative h-44 w-full sm:h-56">
+              <Image
+                src="/images/art/calm-sanctuary.jpg"
+                alt="Misty twilight pine pavilion illustrating Calm in Chaos engineering philosophy"
+                fill
+                sizes="(max-width: 1024px) 94vw, 1100px"
+                className="object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11171B] via-[#11171B]/35 to-transparent"
+              />
+              <div className="absolute bottom-3 left-5 font-mono text-[11px] tracking-[0.18em] text-[#D5B68E] uppercase">
+                CALM IN CHAOS // ENGINEERING TEMPERAMENT
+              </div>
+            </div>
+          </div>
+
           <p className="font-mono text-xs text-[#9FB3BF]">
             <span className="text-[#9CB39E]">$</span> cat ~/about/engineering-approach.md
           </p>

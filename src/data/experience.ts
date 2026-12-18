@@ -46,12 +46,12 @@ export const experienceItems: ExperienceItem[] = [
       "Building core foundations across algorithms, object-oriented design, databases, computer graphics, and web engineering.",
       "Directing independent study toward AI, Machine Learning, NLP, Large Language Models, and Explainable AI.",
     ],
-    tags: ["Computer Science", "Software Engineering", "AI/ML Foundations"],
+    tags: ["Computer Science", "Software Engineering", "AI & ML Foundations"],
   },
   {
     id: "ai-ml-exploration",
     category: "Research & Exploration",
-    title: "Independent AI/ML, NLP & Explainable AI Exploration",
+    title: "Independent AI & ML, NLP & Explainable AI Exploration",
     organization: "Self-Directed Study & Experiments",
     location: "Dhaka, Bangladesh",
     period: "Ongoing",
@@ -73,8 +73,8 @@ export const experienceItems: ExperienceItem[] = [
     summary:
       "Designed and implemented academic and independent engineering projects spanning native PHP MVC web systems, Java OOP GUI software, tabular ML notebooks, and computer graphics.",
     highlights: [
-      "Built KhudaLagse? (`WebTech_Project`) using OOP MVC in PHP, MySQL via PDO, and AJAX status polling.",
-      "Implemented tabular ML exploration in `Insurance-Predictor` (`Insurance.ipynb`) and OOP desktop software in `Rent-Rooftop`.",
+      "Built KhudaLagse? (WebTech_Project) using OOP MVC in PHP, MySQL via PDO, and AJAX status polling.",
+      "Implemented tabular ML exploration in Insurance Predictor (Insurance.ipynb) and OOP desktop software in Rent Rooftop.",
     ],
     tags: ["PHP", "MySQL", "Java", "Python", "JavaScript", "Git"],
   },
@@ -85,5 +85,5 @@ export const experienceItems: ExperienceItem[] = [
 export const professionalExperienceEmptyNote = {
   title: "Industry Experience & Internships",
   description:
-    "Currently focused on undergraduate Computer Science studies, independent AI/ML exploration, and building verifiable full-stack software projects. Verified internships and industry roles will be listed here.",
+    "Currently focused on undergraduate Computer Science studies, independent AI & ML exploration, and building verifiable full-stack software projects. Verified internships and industry roles will be listed here.",
 };

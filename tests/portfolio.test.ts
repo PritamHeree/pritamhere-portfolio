@@ -21,7 +21,10 @@ import { validateContactPayload } from "../src/lib/contactValidation.ts";
 test("profile data matches verified identity and assets exist on disk", () => {
   assert.equal(profile.fullName, "Debabrata Pritam");
   assert.equal(profile.fullName.endsWith("."), false);
-  assert.equal(profile.brandStatement, "CALM IN CHAOS.");
+  assert.equal(profile.brandStatement, "CALM IN CHAOS");
+  assert.equal(profile.brandStatement.endsWith("."), false);
+  assert.match(profile.title, /AI & ML Engineer/);
+  assert.doesNotMatch(profile.title, /AI\/ML|AL\/ML/);
   assert.equal(
     profile.supportingStatement,
     "A quiet mind. A steady smile. An unstoppable spirit."
@@ -31,9 +34,11 @@ test("profile data matches verified identity and assets exist on disk", () => {
   assert.ok(
     fs.existsSync(path.join(process.cwd(), "public", profile.photo.neutralSrc))
   );
+
   const pdfPath = path.join(process.cwd(), "public", profile.resume.href);
   assert.ok(fs.existsSync(pdfPath));
   const pdfText = fs.readFileSync(pdfPath, "latin1");
+  assert.match(pdfText, /Aspiring AI & ML Engineer/);
   assert.equal(
     /\[Editable|Replace public\/resume/i.test(pdfText),
     false,
@@ -41,7 +46,32 @@ test("profile data matches verified identity and assets exist on disk", () => {
   );
 });
 
-test("featured project is Urochithi.me and no raw developer bracket placeholders leak", () => {
+test("viewer lenses, projects, and research artwork files exist on disk", () => {
+  for (const viewer of viewerProfiles) {
+    assert.ok(
+      fs.existsSync(path.join(process.cwd(), "public", viewer.imageSrc)),
+      `Missing viewer lens image on disk: ${viewer.imageSrc}`
+    );
+  }
+  for (const proj of projects) {
+    if (proj.coverImage?.src) {
+      assert.ok(
+        fs.existsSync(path.join(process.cwd(), "public", proj.coverImage.src)),
+        `Missing project cover image on disk: ${proj.coverImage.src}`
+      );
+    }
+  }
+  for (const study of researchStudies) {
+    if (study.coverImage?.src) {
+      assert.ok(
+        fs.existsSync(path.join(process.cwd(), "public", study.coverImage.src)),
+        `Missing research cover image on disk: ${study.coverImage.src}`
+      );
+    }
+  }
+});
+
+test("featured project is Urochithi.me and copy contains no raw bracket placeholders or backticks", () => {
   assert.equal(featuredProject.slug, "urochithi-me");
   assert.equal(featuredProject.title, "Urochithi.me");
   assert.ok(projects.length >= 1);
@@ -62,6 +92,11 @@ test("featured project is Urochithi.me and no raw developer bracket placeholders
     /\[Editable|\[ADD VERIFIED|\[Add Verified/i.test(publicJson),
     false,
     "Public data should not expose raw [Editable] or [ADD VERIFIED] bracket markers"
+  );
+  assert.equal(
+    /`/.test(publicJson),
+    false,
+    "Public copy should not contain raw Markdown backticks"
   );
 });
 
@@ -129,7 +164,7 @@ test("contact payload validation enforces bounds, email format, and header sanit
     name: "  Alex Rivera ",
     email: "alex@example.com",
     subject: "Collaboration\r\nInjected",
-    message: "Would love to discuss an AI/ML engineering collaboration.",
+    message: "Would love to discuss an AI & ML engineering collaboration.",
   });
   assert.equal(valid.ok, true);
   if (valid.ok) {

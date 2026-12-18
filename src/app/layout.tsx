@@ -7,6 +7,7 @@ import { BackgroundEffects } from "@/components/BackgroundEffects";
 import { ScrollRingButton } from "@/components/ScrollRingButton";
 import { CustomCursor } from "@/components/CustomCursor";
 import { AmbientSpotlight } from "@/components/AmbientSpotlight";
+import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { profile } from "@/data/profile";
@@ -52,10 +53,10 @@ export const metadata: Metadata = {
     default: `${profile.fullName} — ${profile.title}`,
     template: `%s | ${profile.fullName}`,
   },
-  description: `${profile.brandStatement} ${profile.heroDescription} Portfolio of ${profile.fullName}, Computer Science and Engineering undergraduate at AIUB focused on AI, ML, NLP, LLMs, Explainable AI, and Full-Stack Development.`,
+  description: `${profile.brandStatement} — ${profile.heroDescription} Portfolio of ${profile.fullName}, Computer Science and Engineering undergraduate at AIUB focused on AI, ML, NLP, LLMs, Explainable AI, and Full-Stack Development.`,
   keywords: [
     "Debabrata Pritam",
-    "AI/ML Engineer",
+    "AI & ML Engineer",
     "Full-Stack Developer",
     "AIUB",
     "Explainable AI",
@@ -131,11 +132,12 @@ export default function RootLayout({
             >
               Skip to main content
             </a>
+            <ScrollProgressBar />
             <ScrollRingButton />
             <AmbientSpotlight />
             <CustomCursor />
             <BackgroundEffects />
-            <div className="relative flex min-h-screen flex-col">
+            <div className="relative flex min-h-screen flex-col overflow-x-clip">
               <Navbar />
               <div id="main-content" className="relative z-10 flex-1">
                 {children}

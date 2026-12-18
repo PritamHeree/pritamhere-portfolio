@@ -16,6 +16,7 @@ export interface ViewerProfile {
   blurb: string;
   color: string;
   glyph: string;
+  imageSrc: string;
   order: SectionId[];
 }
 
@@ -27,6 +28,7 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: "Full story in original episode sequence",
     color: "#829AA8",
     glyph: "DP",
+    imageSrc: "/images/debabrata-pritam-studio.jpg",
     order: [
       "originals",
       "about",
@@ -43,6 +45,7 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: "Builds, resume dossier & skills first",
     color: "#D5B68E",
     glyph: "CV",
+    imageSrc: "/images/art/lens-recruiter.jpg",
     order: [
       "originals",
       "story",
@@ -55,10 +58,11 @@ export const viewerProfiles: ViewerProfile[] = [
   },
   {
     id: "researcher",
-    name: "AI / ML",
+    name: "AI & ML",
     blurb: "Research tracks & experiments first",
     color: "#788F7B",
     glyph: "AI",
+    imageSrc: "/images/art/lens-aiml.jpg",
     order: [
       "research",
       "originals",
@@ -75,6 +79,7 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: "Codebases, architecture & stack first",
     color: "#C5CBC9",
     glyph: "</>",
+    imageSrc: "/images/art/lens-engineer.jpg",
     order: [
       "originals",
       "skills",
@@ -96,11 +101,12 @@ export interface PosterPalette {
 
 export const sectionMeta: Record<
   SectionId,
-  { card: string; meta: string; palette: PosterPalette }
+  { card: string; meta: string; palette: PosterPalette; imageSrc?: string }
 > = {
   originals: {
     card: "Originals",
     meta: "7 GitHub Builds",
+    imageSrc: "/images/art/project-urochithi.jpg",
     palette: {
       bg1: "#11171B",
       bg2: "#263845",
@@ -111,6 +117,7 @@ export const sectionMeta: Record<
   about: {
     card: "The Pilot",
     meta: "AIUB · Calm Ethos",
+    imageSrc: "/images/art/calm-sanctuary.jpg",
     palette: {
       bg1: "#141D1B",
       bg2: "#2B3D37",
@@ -121,6 +128,7 @@ export const sectionMeta: Record<
   research: {
     card: "Research Lab",
     meta: "NLP · XAI · LLMs",
+    imageSrc: "/images/art/research-xai.jpg",
     palette: {
       bg1: "#111820",
       bg2: "#1E3446",
@@ -131,6 +139,7 @@ export const sectionMeta: Record<
   picks: {
     card: "Top Picks",
     meta: "Curated Highlights",
+    imageSrc: "/images/art/lens-recruiter.jpg",
     palette: {
       bg1: "#1C1814",
       bg2: "#3B2D1F",
@@ -141,6 +150,7 @@ export const sectionMeta: Record<
   skills: {
     card: "Skill Universe",
     meta: "5 Core Genres",
+    imageSrc: "/images/art/lens-engineer.jpg",
     palette: {
       bg1: "#141B20",
       bg2: "#20303B",
@@ -151,6 +161,7 @@ export const sectionMeta: Record<
   journey: {
     card: "My Journey",
     meta: "3 Seasons",
+    imageSrc: "/images/art/project-rent-rooftop.jpg",
     palette: {
       bg1: "#151B1E",
       bg2: "#28353D",
@@ -161,6 +172,7 @@ export const sectionMeta: Record<
   story: {
     card: "Resume Dossier",
     meta: "Inspect & PDF",
+    imageSrc: "/images/art/research-rag.jpg",
     palette: {
       bg1: "#181C18",
       bg2: "#2B342C",
@@ -246,6 +258,7 @@ export interface Episode {
   description: string;
   tags: string[];
   palette: PosterPalette;
+  imageSrc?: string;
 }
 
 export interface Season {
@@ -272,6 +285,7 @@ export const seriesSeasons: Season[] = [
           "Pursuing undergraduate studies in Computer Science and Engineering in Dhaka with deliberate attention to first principles.",
         tags: ["Algorithms", "Data Structures", "C++", "Java"],
         palette: sectionMeta.about.palette,
+        imageSrc: "/images/art/calm-sanctuary.jpg",
       },
       {
         code: "S01 E02",
@@ -281,6 +295,7 @@ export const seriesSeasons: Season[] = [
           "Designed a modular Java desktop GUI application organizing rooftop rental logic through event-driven OOP abstractions.",
         tags: ["Java", "OOP", "Desktop GUI"],
         palette: projectPosterPalettes["rent-rooftop"].palette,
+        imageSrc: "/images/art/project-rent-rooftop.jpg",
       },
       {
         code: "S01 E03",
@@ -290,6 +305,7 @@ export const seriesSeasons: Season[] = [
           "Structured branch workflows, clean history hygiene, and collaborative repository practices across public coursework repos.",
         tags: ["Git", "GitHub", "Software Engineering"],
         palette: sectionMeta.journey.palette,
+        imageSrc: "/images/art/lens-engineer.jpg",
       },
     ],
   },
@@ -308,6 +324,7 @@ export const seriesSeasons: Season[] = [
           "Built a full-stack online food ordering platform in pure OOP MVC PHP with PDO prepared queries and 10s AJAX order polling.",
         tags: ["PHP", "MySQL (PDO)", "AJAX", "MVC"],
         palette: projectPosterPalettes["khudalagse-food-ordering"].palette,
+        imageSrc: "/images/art/project-khudalagse.jpg",
       },
       {
         code: "S02 E02",
@@ -317,13 +334,14 @@ export const seriesSeasons: Season[] = [
           "Created a structured study web platform empowering high school students with personalized practice and consistent habits.",
         tags: ["Full-Stack", "Adaptive Practice", "Web"],
         palette: projectPosterPalettes["schoolpro"].palette,
+        imageSrc: "/images/art/project-schoolpro.jpg",
       },
       {
         code: "S02 E03",
         title: "The Golden Hour",
         runtime: "2026 · Graphics & Audio",
         description:
-          "Combined visual scene lighting and ambient ocean audio (`ocean.mp3`) into an atmospheric computer graphics composition.",
+          "Combined visual scene lighting and ambient ocean audio (ocean.mp3) into an atmospheric computer graphics composition.",
         tags: ["Graphics", "Xcode", "Audio"],
         palette: projectPosterPalettes["the-golden-hour"].palette,
       },
@@ -332,7 +350,7 @@ export const seriesSeasons: Season[] = [
   {
     number: 3,
     title: "Intelligence & Research",
-    period: "Ongoing · AI / ML",
+    period: "Ongoing · AI & ML",
     synopsis:
       "Deepening exploration into tabular interpretability, retrieval-augmented generation (RAG), NLP, Trustworthy AI, and Urochithi.me.",
     episodes: [
@@ -341,9 +359,10 @@ export const seriesSeasons: Season[] = [
         title: "Insurance Predictor",
         runtime: "2025 · Tabular ML",
         description:
-          "Exploratory supervised regression study (`Insurance.ipynb` + `insurance.csv`) inspecting demographic feature attribution.",
+          "Exploratory supervised regression study (Insurance.ipynb + insurance.csv) inspecting demographic feature attribution.",
         tags: ["Python", "Jupyter", "Regression"],
         palette: projectPosterPalettes["insurance-predictor"].palette,
+        imageSrc: "/images/art/project-insurance.jpg",
       },
       {
         code: "S03 E02",
@@ -353,15 +372,17 @@ export const seriesSeasons: Season[] = [
           "Independent experiments with LangChain, LangGraph, grounded retrieval, and Human-AI reliability principles.",
         tags: ["NLP", "LLMs", "XAI", "LangGraph"],
         palette: sectionMeta.research.palette,
+        imageSrc: "/images/art/research-rag.jpg",
       },
       {
         code: "S03 E03",
         title: "Urochithi.me",
         runtime: "2026 · Flagship Identity",
         description:
-          "Configured canonical custom domain (`CNAME`) on GitHub Pages ahead of full flagship platform rollout.",
+          "Configured canonical custom domain (CNAME) on GitHub Pages ahead of full flagship platform rollout.",
         tags: ["Custom Domain", "GitHub Pages", "Next.js"],
         palette: projectPosterPalettes["urochithi-me"].palette,
+        imageSrc: "/images/art/project-urochithi.jpg",
       },
     ],
   },
@@ -373,6 +394,7 @@ export const topPicks: Array<{
   detail: string;
   palette: PosterPalette;
   href: string;
+  imageSrc?: string;
 }> = [
   {
     label: "FLAGSHIP DOMAIN",
@@ -380,6 +402,7 @@ export const topPicks: Array<{
     detail: "Custom CNAME domain architecture configured for upcoming release.",
     palette: projectPosterPalettes["urochithi-me"].palette,
     href: "/projects/urochithi-me",
+    imageSrc: "/images/art/project-urochithi.jpg",
   },
   {
     label: "RESEARCH TRACK",
@@ -387,6 +410,7 @@ export const topPicks: Array<{
     detail: "Making predictions legible and inspectable rather than black-box.",
     palette: sectionMeta.research.palette,
     href: "/research",
+    imageSrc: "/images/art/research-xai.jpg",
   },
   {
     label: "FULL-STACK MVC",
@@ -394,6 +418,7 @@ export const topPicks: Array<{
     detail: "Native PHP MVC ordering engine with MySQL PDO & live AJAX poll.",
     palette: projectPosterPalettes["khudalagse-food-ordering"].palette,
     href: "/projects/khudalagse-food-ordering",
+    imageSrc: "/images/art/project-khudalagse.jpg",
   },
   {
     label: "ED-TECH 2026",
@@ -401,13 +426,15 @@ export const topPicks: Array<{
     detail: "Adaptive student practice workflows built for steady study routines.",
     palette: projectPosterPalettes["schoolpro"].palette,
     href: "/projects/schoolpro",
+    imageSrc: "/images/art/project-schoolpro.jpg",
   },
   {
     label: "TABULAR ML",
     title: "Insurance ML",
-    detail: "Reproducible supervised regression notebook on `insurance.csv`.",
+    detail: "Reproducible supervised regression notebook on insurance.csv.",
     palette: projectPosterPalettes["insurance-predictor"].palette,
     href: "/projects/insurance-predictor",
+    imageSrc: "/images/art/project-insurance.jpg",
   },
   {
     label: "APPLIED AI",
@@ -415,6 +442,7 @@ export const topPicks: Array<{
     detail: "Grounded retrieval & multi-step LangGraph agent exploration.",
     palette: sectionMeta.about.palette,
     href: "/research",
+    imageSrc: "/images/art/research-rag.jpg",
   },
   {
     label: "GRAPHICS",
@@ -429,11 +457,12 @@ export const topPicks: Array<{
     detail: "Object-oriented desktop Java GUI rental management workflow.",
     palette: projectPosterPalettes["rent-rooftop"].palette,
     href: "/projects/rent-rooftop",
+    imageSrc: "/images/art/project-rent-rooftop.jpg",
   },
 ];
 
 export const skillEvidence: Record<string, string> = {
-  Python: "Powers tabular regression studies in Insurance Predictor and AI/ML notebooks.",
+  Python: "Powers tabular regression studies in Insurance Predictor and AI & ML notebooks.",
   TypeScript: "Drives strict type safety across this Next.js App Router portfolio.",
   JavaScript: "Used in DSA Assistant, AJAX order polling (KhudaLagse?), and web UI.",
   "C++": "Core university algorithmic coursework and problem-solving foundations at AIUB.",
@@ -453,7 +482,7 @@ export const skillEvidence: Record<string, string> = {
   PostgreSQL: "Relational database skill tracked across full-stack engineering stacks.",
   MySQL: "Relational storage engine backing KhudaLagse? via PHP PDO.",
   MongoDB: "Document persistence stack included across modern JavaScript architectures.",
-  PyTorch: "Deep learning framework verified in my public GitHub AI/ML stack.",
+  PyTorch: "Deep learning framework verified in my public GitHub AI & ML stack.",
   TensorFlow: "Neural prototyping toolkit verified in my public GitHub profile.",
   "Scikit-Learn": "Classical ML modeling & preprocessing library for tabular experiments.",
   LangChain: "Retrieval & orchestration toolkit explored for grounded LLM pipelines.",
@@ -476,7 +505,7 @@ export const introSlides = [
       "American International University-Bangladesh (AIUB)",
       "Computer Science and Engineering · Dhaka, Bangladesh.",
     ],
-    chips: ["Aspiring AI/ML Engineer", "Full-Stack Developer"],
+    chips: ["Aspiring AI & ML Engineer", "Full-Stack Developer"],
   },
   {
     kicker: "Philosophy",

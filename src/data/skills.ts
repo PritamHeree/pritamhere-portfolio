@@ -28,7 +28,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: "ai-ml",
-    title: "AI / ML",
+    title: "AI & ML",
     commandPath: "/etc/skills/ai-ml",
     description:
       "Foundations and active exploration areas in intelligent, agentic, and interpretable systems.",

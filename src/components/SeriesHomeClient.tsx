@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, lazy, Suspense, type ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Hero } from "@/components/Hero";
@@ -103,6 +104,22 @@ export function SeriesHomeClient() {
         <div className="mx-auto max-w-6xl border-y border-dashed border-[rgba(197,203,201,0.2)] px-5 py-12 sm:px-8 lg:px-10">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
+              <div className="relative mb-5 aspect-[16/9] overflow-hidden border border-[rgba(197,203,201,0.18)] bg-[#11171B]">
+                <Image
+                  src="/images/art/calm-sanctuary.jpg"
+                  alt="Misty mountain study pavilion in twilight rain illuminated by a single warm lantern"
+                  fill
+                  sizes="(max-width: 1024px) 92vw, 420px"
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11171B]/85 via-transparent to-transparent"
+                />
+                <span className="absolute bottom-2.5 left-3 font-mono text-[10px] tracking-[0.18em] text-[#D5B68E] uppercase">
+                  CALM IN CHAOS // SANCTUARY MOTIF
+                </span>
+              </div>
               <p className="font-mono text-[11px] tracking-[0.18em] text-[#D5B68E] uppercase">
                 The Pilot · Overview
               </p>
@@ -158,7 +175,45 @@ export function SeriesHomeClient() {
             </Link>
           </div>
 
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-4 md:grid-cols-2">
+            {researchStudies.map((study) => (
+              <Link
+                key={study.id}
+                href="/research"
+                data-cursor="view"
+                className="group overflow-hidden border border-[rgba(197,203,201,0.18)] bg-[#151B20] transition-colors hover:border-[#D5B68E]"
+              >
+                {study.coverImage ? (
+                  <div className="relative h-44 w-full overflow-hidden border-b border-[rgba(197,203,201,0.14)] bg-[#11171B]">
+                    <Image
+                      src={study.coverImage.src}
+                      alt={study.coverImage.alt}
+                      fill
+                      sizes="(max-width: 768px) 92vw, 520px"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151B20] via-transparent to-transparent"
+                    />
+                    <span className="absolute bottom-2.5 left-4 font-mono text-[10px] tracking-[0.2em] text-[#D5B68E] uppercase">
+                      {study.domain}
+                    </span>
+                  </div>
+                ) : null}
+                <div className="p-5">
+                  <h3 className="font-[family-name:var(--font-display)] text-lg font-medium text-[#E9E8E0] transition-colors group-hover:text-[#D5B68E]">
+                    {study.title}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#C5CBC9]">
+                    {study.researchProblem}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {researchInterests.map((interest) => (
               <Link
                 key={interest.id}
@@ -194,6 +249,7 @@ export function SeriesHomeClient() {
         onOpenResume={() => setResumeOpen(true)}
         onSwitchProfile={() => setOverlayStage("profiles")}
         viewerName={activeViewer.name}
+        viewerProfileId={activeViewer.id}
       />
 
       <div id="episodes">

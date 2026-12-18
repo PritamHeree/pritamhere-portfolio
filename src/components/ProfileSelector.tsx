@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { profile } from "@/data/profile";
 import { viewerProfiles, type ProfileId } from "@/data/series";
 import { useScrollLock } from "@/hooks/smoothScroll";
+import { Tilt3D } from "@/components/Tilt3D";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -17,43 +18,48 @@ export function ProfileAvatar({
   size?: "sm" | "lg";
 }) {
   const viewer = viewerProfiles.find((v) => v.id === id) ?? viewerProfiles[0];
-  const box =
-    size === "lg"
-      ? "h-24 w-24 sm:h-32 sm:w-32 md:h-36 md:w-36 rounded-lg"
-      : "h-7 w-7 rounded";
-
-  if (id === "debabrata") {
-    return (
-      <span
-        className={`relative block overflow-hidden border border-[rgba(213,182,142,0.4)] bg-[#151B20] ${box}`}
-      >
-        <Image
-          src={profile.photo.src}
-          alt=""
-          fill
-          sizes="144px"
-          className="object-cover object-top"
-        />
-      </span>
-    );
-  }
+  const isLg = size === "lg";
+  const box = isLg
+    ? "h-28 w-28 sm:h-36 sm:w-36 md:h-40 md:w-40 rounded-lg"
+    : "h-5 w-5 rounded-[3px]";
 
   return (
     <span
-      className={`relative flex items-center justify-center overflow-hidden border border-white/15 font-cinema text-[#E9E8E0] ${box}`}
-      style={{
-        background: `linear-gradient(145deg, ${viewer.color}44 0%, #11171B 90%)`,
-      }}
+      className={`relative block overflow-hidden border bg-[#151B20] ${
+        id === "debabrata"
+          ? "border-[rgba(213,182,142,0.5)]"
+          : "border-[rgba(197,203,201,0.28)]"
+      } ${box}`}
     >
-      <span className={size === "lg" ? "text-4xl sm:text-5xl" : "text-xs"}>
-        {viewer.glyph}
-      </span>
+      <Image
+        src={viewer.imageSrc}
+        alt=""
+        fill
+        sizes={isLg ? "160px" : "24px"}
+        className={`object-cover ${
+          id === "debabrata" ? "object-top" : "object-center"
+        } transition-transform duration-500 group-hover:scale-105`}
+      />
+      {isLg && id !== "debabrata" ? (
+        <>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1216]/80 via-transparent to-transparent"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-2 left-2 rounded-[2px] border border-white/15 bg-[#11171B]/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#E9E8E0]"
+          >
+            {viewer.glyph}
+          </span>
+        </>
+      ) : null}
     </span>
   );
 }
 
 /**
- * "Who's watching?" perspective switcher that dynamically reorders homepage sections.
+ * "Who's exploring?" perspective switcher that dynamically reorders homepage sections.
  */
 export function ProfileSelector({
   onPick,
@@ -89,7 +95,7 @@ export function ProfileSelector({
       />
 
       <p className="relative font-mono text-xs tracking-[0.26em] text-[#9FB3BF] uppercase">
-        PRITAM · SERIES // VIEWER MODE
+        PRITAM · SERIES // VIEWER LENS
       </p>
       <motion.h2
         className="relative mt-3 mb-10 text-center font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#E9E8E0] sm:text-5xl"
@@ -114,14 +120,16 @@ export function ProfileSelector({
               data-cursor="play"
               className="group flex flex-col items-center gap-3 text-center"
             >
-              <span className="relative rounded-lg ring-2 ring-transparent transition duration-200 group-hover:scale-105 group-hover:ring-[#D5B68E]">
-                <ProfileAvatar id={p.id} />
-                {p.badge ? (
-                  <span className="absolute -top-2 -right-2 rounded-[2px] bg-[#D5B68E] px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.16em] text-[#151B20]">
-                    {p.badge}
-                  </span>
-                ) : null}
-              </span>
+              <Tilt3D maxTilt={8}>
+                <span className="relative block rounded-lg ring-2 ring-transparent transition duration-200 group-hover:ring-[#D5B68E]">
+                  <ProfileAvatar id={p.id} />
+                  {p.badge ? (
+                    <span className="absolute -top-2 -right-2 z-20 rounded-[2px] bg-[#D5B68E] px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.16em] text-[#151B20] shadow-md">
+                      {p.badge}
+                    </span>
+                  ) : null}
+                </span>
+              </Tilt3D>
               <span className="font-[family-name:var(--font-display)] text-sm font-medium text-[#C5CBC9] transition group-hover:text-[#E9E8E0] sm:text-base">
                 {p.name}
               </span>
@@ -134,8 +142,8 @@ export function ProfileSelector({
       </motion.ul>
 
       <p className="relative mt-10 max-w-md text-center font-mono text-xs leading-relaxed text-[#9FB3BF]">
-        Every profile explores the same verified story of {profile.fullName} — it
-        simply arranges what plays first.
+        Every lens explores the same verified story of {profile.fullName} — it
+        simply arranges which episodes lead first.
       </p>
 
       <button
@@ -143,7 +151,7 @@ export function ProfileSelector({
         onClick={onClose}
         className="relative mt-6 font-mono text-xs text-[#D5B68E] underline underline-offset-4 hover:text-[#E9E8E0]"
       >
-        Close switcher
+        Continue viewing
       </button>
     </motion.div>
   );

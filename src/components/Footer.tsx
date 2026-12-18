@@ -133,7 +133,7 @@ export function Footer() {
               </h2>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#2C3942]">
                 Appreciate you watching through. Open to thoughtful software
-                engineering, AI/ML research discussions, and collaborative builds.
+                engineering, AI & ML research discussions, and collaborative builds.
               </p>
               <button
                 type="button"
