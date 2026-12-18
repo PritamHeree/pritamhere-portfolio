@@ -20,7 +20,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { profile } from "@/data/profile";
+import { getActiveSocials, profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import type { ProfileId } from "@/data/series";
 import { ProfileImage } from "@/components/ProfileImage";
@@ -248,7 +248,7 @@ export function Hero({
 
           {/* 7. Social & Affiliation Metadata Row */}
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[rgba(197,203,201,0.14)] pt-6 font-mono text-xs">
-            {profile.socials.map((social) => (
+            {getActiveSocials().map((social) => (
               <a
                 key={social.label}
                 href={social.href}

@@ -68,19 +68,24 @@ export function Hackathons() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between border border-[rgba(197,203,201,0.18)] bg-[#151B20] px-4 py-3 font-mono text-xs text-[#E9E8E0] transition-colors hover:border-[#D5B68E] hover:text-[#D5B68E]"
+                      className="group flex items-center justify-between gap-3 border border-[rgba(197,203,201,0.18)] bg-[#151B20] px-4 py-3 font-mono text-xs text-[#E9E8E0] transition-colors hover:border-[#D5B68E] hover:text-[#D5B68E]"
                     >
-                      <span className="inline-flex items-center gap-2.5">
-                        <Award
-                          className="h-3.5 w-3.5 shrink-0 text-[#788F7B]"
-                          aria-hidden="true"
-                        />
-                        <span>{item.label}</span>
+                      <span className="min-w-0">
+                        <span className="flex items-center gap-2 whitespace-nowrap">
+                          <Award
+                            className="h-3.5 w-3.5 shrink-0 text-[#788F7B]"
+                            aria-hidden="true"
+                          />
+                          <span>{item.label}</span>
+                        </span>
+                        <span className="mt-1 block truncate pl-[22px] text-[11px] text-[#9FB3BF] group-hover:text-[#D5B68E]/80">
+                          {item.handle}
+                        </span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-[#9FB3BF] group-hover:text-[#D5B68E]">
-                        <span className="truncate max-w-[140px]">{item.handle}</span>
-                        <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      </span>
+                      <ExternalLink
+                        className="h-3.5 w-3.5 shrink-0 text-[#9FB3BF] group-hover:text-[#D5B68E]"
+                        aria-hidden="true"
+                      />
                     </a>
                   ))}
                 </div>

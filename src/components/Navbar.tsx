@@ -5,10 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Download, Menu, X } from "lucide-react";
-import { profile } from "@/data/profile";
+import { getActiveSocials, profile } from "@/data/profile";
 import { CommandPalette } from "@/components/CommandPalette";
 import { SlotText } from "@/components/SlotText";
-import { GitHubIcon, LinkedInIcon } from "@/components/SocialIcons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/SocialIcons";
 
 const navItems = [
   { href: "/", label: "HOME" },
@@ -110,8 +110,10 @@ export function Navbar() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  const githubLink = profile.socials.find((s) => s.type === "github");
-  const linkedinLink = profile.socials.find((s) => s.type === "linkedin");
+  const activeSocials = getActiveSocials();
+  const githubLink = activeSocials.find((s) => s.type === "github");
+  const linkedinLink = activeSocials.find((s) => s.type === "linkedin");
+  const instagramLink = activeSocials.find((s) => s.type === "instagram");
 
   return (
     <header
@@ -196,6 +198,18 @@ export function Navbar() {
                 <LinkedInIcon className="h-3.5 w-3.5" />
               </a>
             ) : null}
+            {instagramLink ? (
+              <a
+                href={instagramLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram profile"
+                title="Instagram"
+                className="flex h-8 w-8 items-center justify-center rounded-[2px] text-[#C5CBC9] transition-colors hover:bg-[#202B31] hover:text-[#D5B68E]"
+              >
+                <InstagramIcon className="h-3.5 w-3.5" />
+              </a>
+            ) : null}
             <a
               href={profile.resume.href}
               download={profile.resume.filename}
@@ -274,7 +288,7 @@ export function Navbar() {
               })}
 
               <div className="flex flex-wrap items-center gap-4 border-t border-[rgba(197,203,201,0.12)] pt-4 font-mono text-xs">
-                {profile.socials.map((s) => (
+                {activeSocials.map((s) => (
                   <a
                     key={s.label}
                     href={s.href}

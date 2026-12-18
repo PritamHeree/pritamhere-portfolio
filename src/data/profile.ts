@@ -2,7 +2,7 @@ export interface SocialLink {
   label: string;
   handle: string;
   href: string;
-  type: "github" | "linkedin" | "email" | "kaggle" | "wandb";
+  type: "github" | "linkedin" | "email" | "instagram" | "kaggle" | "wandb";
 }
 
 export const profile = {
@@ -89,6 +89,11 @@ export const profile = {
     "Research and Innovation",
   ],
 
+  // Optional Instagram URL: leave empty until explicitly provided.
+  // When set to a valid https:// URL, an Instagram icon renders beside GitHub and LinkedIn
+  // (never added to main navigation or as a standalone feed).
+  instagramUrl: "",
+
   socials: [
     {
       label: "GitHub",
@@ -125,3 +130,21 @@ export const profile = {
     },
   ] satisfies SocialLink[],
 };
+
+export function getActiveSocials(): SocialLink[] {
+  const ig = profile.instagramUrl.trim();
+  if (/^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9._-]+\/?$/i.test(ig)) {
+    const handle = ig.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
+    return [
+      ...profile.socials.slice(0, 2),
+      {
+        label: "Instagram",
+        handle,
+        href: ig,
+        type: "instagram",
+      },
+      ...profile.socials.slice(2),
+    ];
+  }
+  return profile.socials;
+}

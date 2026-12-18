@@ -117,12 +117,25 @@ export function ProjectGrid() {
                   }`}
                 >
                   {project.screenshot ? (
-                    <Image
-                      src={project.screenshot.src}
-                      alt={project.screenshot.alt}
-                      fill
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
+                    <>
+                      <Image
+                        src={project.screenshot.src}
+                        alt={project.screenshot.alt}
+                        fill
+                        sizes="(max-width: 768px) 92vw, 560px"
+                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                      <div className="pointer-events-none relative z-10 flex h-full w-full flex-col justify-between p-4">
+                        <div className="flex items-center justify-between font-mono text-[10.5px]">
+                          <span className="border border-white/15 bg-[#11171B]/82 px-2.5 py-1 text-[#E9E8E0] backdrop-blur-sm">
+                            {String(index + 1).padStart(2, "0")} · {project.slug}
+                          </span>
+                          <span className="border border-[rgba(120,143,123,0.6)] bg-[#11171B]/88 px-2.5 py-1 font-semibold text-[#9CB39E] backdrop-blur-sm">
+                            LIVE · {project.year}
+                          </span>
+                        </div>
+                      </div>
+                    </>
                   ) : (
                     <>
                       <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">

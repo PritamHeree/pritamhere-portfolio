@@ -15,22 +15,22 @@ function getDiagramNodes(project: Project): DiagramStep[] {
     case "urochithi-me":
       return [
         {
-          label: "urochithi.me",
-          sublabel: "Custom Domain",
+          label: "UroChithi Client",
+          sublabel: "Letters, Boxes & Invites",
           detail:
-            "Primary canonical domain configured cleanly ahead of the full public application rollout.",
+            "Tactile stationery UI supporting sealed digital letters with wax-seal unboxing, personal letter boxes (/u/handle), and event invitation RSVP previews.",
         },
         {
-          label: "CNAME Record",
-          sublabel: "DNS Routing",
+          label: "Next.js App Router",
+          sublabel: "Auth & Dynamic Routes",
           detail:
-            "Verified domain-to-host mapping preserved inside PritamHeree.github.io.",
+            "App Router pages (/letters/new, /invitations/new, /auth/login, /auth/signup) with Password and Magic Link sign-in plus QR story card views.",
         },
         {
-          label: "GitHub Pages",
-          sublabel: "PritamHeree.github.io",
+          label: "Vercel Production",
+          sublabel: "urochithi.me · HTTPS/CSP",
           detail:
-            "Static edge hosting target prepared to serve upcoming release documentation and build artifacts.",
+            "Live production hosting serving urochithi.me over HTTPS with HSTS, strict Content-Security-Policy, and media/YouTube soundtrack permissions.",
         },
       ];
     case "khudalagse-food-ordering":

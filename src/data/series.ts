@@ -1,4 +1,4 @@
-export type ProfileId = "debabrata" | "recruiter" | "researcher" | "developer";
+export type ProfileId = "debabrata" | "recruiter" | "developer" | "explorer";
 
 export type SectionId =
   | "about"
@@ -28,7 +28,7 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: "Calm in Chaos · Full story in sequence",
     color: "#829AA8",
     glyph: "DP",
-    imageSrc: "/images/debabrata-pritam-studio.jpg",
+    imageSrc: "/images/personas/persona-pritam.jpg",
     order: [
       "originals",
       "about",
@@ -45,7 +45,7 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: "Builds, resume dossier & skills first",
     color: "#D5B68E",
     glyph: "CV",
-    imageSrc: "/images/art/lens-recruiter.jpg",
+    imageSrc: "/images/personas/persona-recruiter.jpg",
     order: [
       "originals",
       "story",
@@ -54,23 +54,6 @@ export const viewerProfiles: ViewerProfile[] = [
       "picks",
       "journey",
       "about",
-    ],
-  },
-  {
-    id: "researcher",
-    name: "AI & ML",
-    blurb: "Research tracks & experiments first",
-    color: "#788F7B",
-    glyph: "AI",
-    imageSrc: "/images/art/lens-aiml.jpg",
-    order: [
-      "research",
-      "originals",
-      "picks",
-      "skills",
-      "journey",
-      "about",
-      "story",
     ],
   },
   {
@@ -79,7 +62,7 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: "Codebases, architecture & stack first",
     color: "#C5CBC9",
     glyph: "</>",
-    imageSrc: "/images/art/lens-engineer.jpg",
+    imageSrc: "/images/personas/persona-engineer.jpg",
     order: [
       "originals",
       "skills",
@@ -88,6 +71,23 @@ export const viewerProfiles: ViewerProfile[] = [
       "journey",
       "story",
       "about",
+    ],
+  },
+  {
+    id: "explorer",
+    name: "Explorer",
+    blurb: "Discovery, research & journey first",
+    color: "#788F7B",
+    glyph: "EX",
+    imageSrc: "/images/personas/persona-explorer.jpg",
+    order: [
+      "research",
+      "picks",
+      "originals",
+      "journey",
+      "about",
+      "skills",
+      "story",
     ],
   },
 ];
@@ -105,8 +105,8 @@ export const sectionMeta: Record<
 > = {
   originals: {
     card: "Originals",
-    meta: "7 GitHub Builds",
-    imageSrc: "/images/art/project-urochithi.jpg",
+    meta: "7 Builds · 1 Live App",
+    imageSrc: "/images/projects/urochithi-live.jpg",
     palette: {
       bg1: "#11171B",
       bg2: "#263845",
@@ -377,12 +377,12 @@ export const seriesSeasons: Season[] = [
       {
         code: "S03 E03",
         title: "Urochithi.me",
-        runtime: "2026 · Flagship Identity",
+        runtime: "2026 · Live on Vercel",
         description:
-          "Configured canonical custom domain (CNAME) on GitHub Pages ahead of full flagship platform rollout.",
-        tags: ["Custom Domain", "GitHub Pages", "Next.js"],
+          "Shipped UroChithi live at urochithi.me: sealed digital letters, personal letter boxes, and art-directed interactive invitations.",
+        tags: ["Next.js", "Vercel", "Custom Domain"],
         palette: projectPosterPalettes["urochithi-me"].palette,
-        imageSrc: "/images/art/project-urochithi.jpg",
+        imageSrc: "/images/projects/urochithi-live.jpg",
       },
     ],
   },
@@ -397,12 +397,12 @@ export const topPicks: Array<{
   imageSrc?: string;
 }> = [
   {
-    label: "FLAGSHIP DOMAIN",
+    label: "LIVE WEB APP",
     title: "Urochithi.me",
-    detail: "Custom CNAME domain architecture configured for upcoming release.",
+    detail: "Digital keepsakes, sealed letters, letter boxes & invitations.",
     palette: projectPosterPalettes["urochithi-me"].palette,
     href: "/projects/urochithi-me",
-    imageSrc: "/images/art/project-urochithi.jpg",
+    imageSrc: "/images/projects/urochithi-live.jpg",
   },
   {
     label: "RESEARCH TRACK",
@@ -520,7 +520,7 @@ export const introSlides = [
     kicker: "Engineering",
     title: "7 VERIFIED BUILDS",
     lines: [
-      "Flagship Urochithi.me custom domain infrastructure alongside SchoolPro, KhudaLagse? PHP MVC, and Java GUI apps.",
+      "Live flagship web app Urochithi.me alongside SchoolPro, KhudaLagse? PHP MVC, and Java GUI builds.",
       "Clean structure from relational schemas up to interactive WebGL interfaces.",
     ],
     chips: ["Next.js", "TypeScript", "PHP / MySQL", "Java"],

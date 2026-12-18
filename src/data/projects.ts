@@ -48,46 +48,55 @@ export const projects: Project[] = [
     title: "Urochithi.me",
     year: "2026",
     tagline:
-      "Personal web platform and custom domain infrastructure configured on GitHub Pages.",
+      "Digital keepsakes, sealed letters, personal letter boxes, and art-directed interactive invitations.",
     category: "Full-Stack Development",
     featured: true,
-    status: "Custom Domain Configured · Deployment Pending",
-    isPendingRelease: true,
+    status: "Live Production Web App",
+    isPendingRelease: false,
     summary:
-      "Urochithi.me is my flagship custom-domain web initiative. Canonical CNAME resolution (urochithi.me) and GitHub Pages publishing are configured in PritamHeree/PritamHeree.github.io while the public application bundle is in active preparation.",
+      "UroChithi (urochithi.me) is a live Next.js App Router web application deployed on Vercel where people compose sealed digital letters with wax-seal unboxing, claim personal letter box handles, and design interactive event invitations with live RSVP tracking.",
     overview: [
-      "PritamHeree/PritamHeree.github.io houses the active GitHub Pages setup with a verified CNAME record pointing to urochithi.me alongside deployment workflow configuration.",
-      "While the full web application is still in progress ahead of public release, https://urochithi.me establishes my owned long-term digital engineering home.",
+      "Live at https://urochithi.me, UroChithi brings tactile stationery aesthetics to the web: writers craft sealed digital letters with curated themes, background YouTube soundtracks, and framed photos, then share private links (/l/...) or 9:16 story cards with QR codes.",
+      "Beyond sealed letters, the platform includes Personal Letter Boxes (urochithi.me/u/yourname) supporting named or anonymous notes with privacy controls, and a Digital Invitation Studio featuring ceremony itineraries, Google Maps links, and online RSVP attendance tracking.",
+      "Production hosting runs on Vercel with custom domain routing and strict Content-Security-Policy headers; the full application source repository is kept private (PritamHeree/PritamHeree.github.io holds only the earlier GitHub Pages CNAME setup).",
     ],
     problemStatement:
-      "Establishing a permanent, fast-resolving custom web identity with zero hosting bloat and reliable DNS-to-Pages routing.",
+      "Everyday messaging apps make heartfelt notes fleeting and easy to bury in chat threads, leaving no calm, memorable space to send or preserve meaningful letters and invitations.",
     motivation:
-      "Building an owned, domain-backed engineering home where upcoming AI & ML and web builds can ship directly under one coherent identity.",
+      "Giving thoughtful words room to breathe—combining careful papercraft art direction, gentle soundscapes, and reliable full-stack engineering into a keepsake experience worth saving and sharing.",
     architecture:
-      "Canonical domain routing (urochithi.me) bound via GitHub Pages CNAME to PritamHeree/PritamHeree.github.io.",
+      "Next.js App Router full-stack web application deployed on Vercel at https://urochithi.me, combining dynamic routes (/l/[id], /u/[handle], /letters/new, /invitations/new), Password and Magic Link authentication (/auth/login, /auth/signup), and security headers including CSP and HSTS.",
     implementation: [
-      "Configured canonical urochithi.me CNAME resolution via PritamHeree/PritamHeree.github.io.",
-      "Structured a modular Next.js and TypeScript engineering presentation layer for unified web presence.",
+      "Built interactive homepage demonstrations covering Sealed Letter unboxing (Classic Ivory, Midnight Navy, Vintage Rose), Personal Letter Box, and Celebration invitation previews.",
+      "Implemented dedicated workflows for composing letters (/letters/new), claiming personal handles (/auth/signup), signing in via Password or Magic Link (/auth/login), and creating invitations (/invitations/new).",
+      "Configured production Vercel deployment with canonical custom domain urochithi.me, HSTS, Referrer-Policy, X-Content-Type-Options, and Content-Security-Policy headers.",
     ],
     features: [
-      "Owned custom domain infrastructure (urochithi.me)",
-      "DNS CNAME routing bound to GitHub Pages",
+      "Sealed digital letters with stationery themes, wax-seal unboxing, photo keepsakes, and YouTube soundtrack pairing",
+      "Personal Letter Boxes at urochithi.me/u/yourname with anonymous or named submissions and pause controls",
+      "Digital Invitation Studio with occasion art direction, itineraries, Google Maps directions, and online RSVP tracking",
+      "1080x1920 (9:16) social story card previews paired with scannable QR viewer keys",
     ],
     challenges: [
-      "Maintaining strict domain resolution clarity and modular release readiness ahead of full application launch.",
+      "Balancing rich tactile papercraft themes, cinematic intro transitions, and multimedia playback with crisp usability and strict Content-Security-Policy rules.",
     ],
     results:
-      "Custom domain routing active in PritamHeree/PritamHeree.github.io; iterative application rollout ongoing.",
-    technologies: ["GitHub Pages", "Custom Domain (CNAME)", "DNS Routing"],
+      "Deployed and accessible live in production at https://urochithi.me on Vercel.",
+    technologies: [
+      "Next.js (App Router)",
+      "TypeScript",
+      "Vercel",
+      "Custom Domain",
+      "Authentication",
+      "CSP & Security Headers",
+    ],
     role: "Creator & Developer",
-    githubUrl: "https://github.com/PritamHeree/PritamHeree.github.io",
     liveUrl: "https://urochithi.me",
-    coverImage: {
-      src: "/images/art/project-urochithi.jpg",
-      alt: "Minimalist translucent smoked glass envelope poised over an etched champagne-gold orbital dial",
+    screenshot: {
+      src: "/images/projects/urochithi-live.jpg",
+      alt: "Live production screenshot of Urochithi.me — Give your feelings somewhere beautiful to live",
       caption:
-        "Editorial visual plate representing the Urochithi.me custom-domain web initiative (deployment in progress).",
-      kind: "artwork",
+        "Verified live homepage screenshot captured from https://urochithi.me (deployed on Vercel).",
     },
   },
   {

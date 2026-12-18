@@ -105,11 +105,13 @@ export function PosterBackdrop({
   palette,
   imageSrc,
   imageAlt = "",
+  imageClassName = "object-cover opacity-80",
   children,
 }: {
   palette: PosterPalette;
   imageSrc?: string;
   imageAlt?: string;
+  imageClassName?: string;
   children?: ReactNode;
 }) {
   return (
@@ -125,7 +127,7 @@ export function PosterBackdrop({
           alt={imageAlt}
           fill
           sizes="(max-width: 768px) 85vw, 520px"
-          className="object-cover opacity-80"
+          className={imageClassName}
         />
       ) : null}
 
@@ -157,12 +159,23 @@ export function PosterBackdrop({
 }
 
 /**
- * Resolves each project's bespoke studio visual plate (or Golden Hour horizon artwork).
+ * Resolves each project's verified live screenshot or editorial studio visual plate.
  */
 export function ProjectArt({ slug }: { slug: string }) {
   const meta =
     projectPosterPalettes[slug] ?? projectPosterPalettes["urochithi-me"];
   const project = projects.find((p) => p.slug === slug);
+
+  if (project?.screenshot?.src) {
+    return (
+      <PosterBackdrop
+        palette={meta.palette}
+        imageSrc={project.screenshot.src}
+        imageAlt={project.screenshot.alt}
+        imageClassName="object-cover object-top opacity-95"
+      />
+    );
+  }
 
   if (project?.coverImage?.src) {
     return (

@@ -9,12 +9,12 @@ import {
   MapPin,
   Send,
 } from "lucide-react";
-import { profile } from "@/data/profile";
+import { getActiveSocials, profile } from "@/data/profile";
 import {
   validateContactFields,
   validateContactPayload,
 } from "@/lib/contactValidation";
-import { GitHubIcon, LinkedInIcon } from "@/components/SocialIcons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/SocialIcons";
 
 interface FormErrors {
   name?: string;
@@ -183,6 +183,28 @@ export function Contact() {
               </a>
             </dd>
           </div>
+
+          {(() => {
+            const ig = getActiveSocials().find((s) => s.type === "instagram");
+            if (!ig) return null;
+            return (
+              <div className="flex items-center justify-between gap-4 py-4">
+                <dt className="text-[#9FB3BF]">INSTAGRAM</dt>
+                <dd>
+                  <a
+                    href={ig.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[#E9E8E0] transition-colors hover:text-[#D6B68C]"
+                  >
+                    <InstagramIcon className="h-3.5 w-3.5 text-[#899DA9]" />
+                    <span>{ig.handle}</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+            );
+          })()}
 
           <div className="flex items-center justify-between gap-4 py-4">
             <dt className="text-[#9FB3BF]">LOCATION</dt>

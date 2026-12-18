@@ -11,12 +11,12 @@ import { MagneticButton } from "@/components/MagneticButton";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const TIMELINE = [
-  { at: 180, beat: 1 }, // Studio card ("CALM IN CHAOS")
-  { at: 780, beat: 2 }, // Name ("DEBABRATA PRITAM")
-  { at: 1220, beat: 3 }, // "THE SERIES"
-  { at: 1620, beat: 4 }, // Portrait rim-light reveal
-  { at: 2020, beat: 5 }, // Role tagline
-  { at: 2350, beat: 6 }, // Enter button
+  { at: 120, beat: 1 }, // Studio card ("CALM IN CHAOS")
+  { at: 480, beat: 2 }, // Name ("DEBABRATA PRITAM")
+  { at: 780, beat: 3 }, // "THE SERIES"
+  { at: 1080, beat: 4 }, // Portrait rim-light reveal
+  { at: 1360, beat: 5 }, // Role tagline
+  { at: 1600, beat: 6 }, // Enter button
 ];
 
 /**

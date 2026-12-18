@@ -9,7 +9,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 1643 >>
+<< /Length 1635 >>
 stream
 BT
 /F1 10 Tf
@@ -20,7 +20,7 @@ T* (Aspiring AI & ML Engineer & Full-Stack Developer) Tj
 T* (Dhaka, Bangladesh  |  pritamdebabrata@gmail.com) Tj
 T* (GitHub: https://github.com/PritamHeree) Tj
 T* (LinkedIn: https://www.linkedin.com/in/debabrata-pritam/) Tj
-T* (Portfolio: https://urochithi.me) Tj
+T* (Featured Project: https://urochithi.me) Tj
 T* (------------------------------------------------------------) Tj
 T* (EDUCATION) Tj
 T* (American International University-Bangladesh \(AIUB\)) Tj
@@ -34,8 +34,8 @@ T* (Full-Stack: React & Next.js, Node.js, PostgreSQL, MySQL, MongoDB) Tj
 T* (Frameworks: PyTorch, TensorFlow, Scikit-Learn, LangChain, Three.js) Tj
 T* (Tools: Git, GitHub, VS Code, Visual Studio, Jupyter, Kaggle, W&B) Tj
 T* (------------------------------------------------------------) Tj
-T* (SELECTED PROJECTS \(PUBLIC REPOSITORIES\)) Tj
-T* (- Urochithi.me \(Custom domain configured via GitHub Pages\)) Tj
+T* (SELECTED PROJECTS) Tj
+T* (- Urochithi.me \(Live Next.js digital keepsakes & letters platform\)) Tj
 T* (- KhudaLagse? \(OOP MVC PHP, MySQL PDO, AJAX polling\)) Tj
 T* (- SchoolPro \(Adaptive practice student platform\)) Tj
 T* (- Insurance Predictor \(Tabular ML notebook in Python\)) Tj
@@ -55,9 +55,9 @@ xref
 0000000058 00000 n 
 0000000115 00000 n 
 0000000241 00000 n 
-0000001936 00000 n 
+0000001927 00000 n 
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-2006
+1997
 %%EOF

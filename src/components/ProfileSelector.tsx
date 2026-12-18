@@ -69,7 +69,7 @@ export function ProfileSelector({
       </motion.h2>
 
       <motion.ul
-        className="relative grid grid-cols-2 gap-6 sm:flex sm:gap-8"
+        className="relative grid grid-cols-2 gap-5 sm:gap-7 lg:flex lg:gap-8"
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
@@ -82,8 +82,8 @@ export function ProfileSelector({
               data-cursor="play"
               className="group flex flex-col items-center gap-3 text-center"
             >
-              <Tilt3D maxTilt={8}>
-                <span className="relative block rounded-lg ring-2 ring-transparent transition duration-200 group-hover:ring-[#D5B68E]">
+              <Tilt3D maxTilt={7}>
+                <span className="relative block rounded-lg ring-2 ring-transparent transition duration-200 group-hover:ring-[#D5B68E] group-focus-visible:ring-[#D5B68E]">
                   <ProfileAvatar id={p.id} />
                   {p.badge ? (
                     <span className="absolute -top-2 -right-2 z-20 rounded-[2px] bg-[#D5B68E] px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.16em] text-[#151B20] shadow-md">
@@ -95,7 +95,7 @@ export function ProfileSelector({
               <span className="font-[family-name:var(--font-display)] text-sm font-medium text-[#C5CBC9] transition group-hover:text-[#E9E8E0] sm:text-base">
                 {p.name}
               </span>
-              <span className="max-w-[9.5rem] text-[11px] leading-snug text-[#9FB3BF]">
+              <span className="max-w-[10.5rem] text-[11px] leading-snug text-[#9FB3BF]">
                 {p.blurb}
               </span>
             </button>
@@ -104,8 +104,8 @@ export function ProfileSelector({
       </motion.ul>
 
       <p className="relative mt-10 max-w-md text-center font-mono text-xs leading-relaxed text-[#9FB3BF]">
-        Every lens explores the same verified story of {profile.fullName} — it
-        simply arranges which episodes lead first.
+        Every persona explores the same verified portfolio of {profile.fullName} —
+        it simply arranges which episodes lead first.
       </p>
 
       <button

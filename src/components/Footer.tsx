@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { AlertCircle, ArrowRight, CheckCircle2, ExternalLink, RotateCcw } from "lucide-react";
-import { profile } from "@/data/profile";
+import { getActiveSocials, profile } from "@/data/profile";
 import { KakashiMotif } from "@/components/KakashiMotif";
 import { SlotText } from "@/components/SlotText";
 import {
@@ -295,7 +295,7 @@ export function Footer() {
               Elsewhere
             </p>
             <div className="mt-4 grid gap-2.5 font-mono text-xs">
-              {[...profile.socials, ...profile.researchProfiles].map((s) => (
+              {[...getActiveSocials(), ...profile.researchProfiles].map((s) => (
                 <a
                   key={s.label}
                   href={s.href}

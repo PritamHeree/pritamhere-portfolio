@@ -134,7 +134,8 @@ export function ProjectDetail({ project }: { project: Project }) {
                 src={project.screenshot.src}
                 alt={project.screenshot.alt}
                 fill
-                className="object-cover"
+                sizes="(max-width: 1024px) 94vw, 1080px"
+                className="object-cover object-top"
               />
             ) : (
               <ProjectArt slug={project.slug} />

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-import { profile } from "../src/data/profile.ts";
+import { getActiveSocials, profile } from "../src/data/profile.ts";
 import { projects, featuredProject } from "../src/data/projects.ts";
 import { skillCategories } from "../src/data/skills.ts";
 import { researchInterests, researchStudies } from "../src/data/research.ts";
@@ -35,18 +35,39 @@ test("profile data matches verified identity and assets exist on disk", () => {
     fs.existsSync(path.join(process.cwd(), "public", profile.photo.neutralSrc))
   );
 
+  assert.equal(profile.instagramUrl, "");
+  assert.equal(
+    getActiveSocials().some((s) => s.type === "instagram"),
+    false,
+    "Optional Instagram link must stay hidden while instagramUrl is empty"
+  );
   const pdfPath = path.join(process.cwd(), "public", profile.resume.href);
   assert.ok(fs.existsSync(pdfPath));
   const pdfText = fs.readFileSync(pdfPath, "latin1");
   assert.match(pdfText, /Aspiring AI & ML Engineer/);
+  assert.match(pdfText, /Live Next\.js digital keepsakes/);
   assert.equal(
-    /\[Editable|Replace public\/resume/i.test(pdfText),
+    /\[Editable|Replace public\/resume|Custom domain configured/i.test(pdfText),
     false,
-    "Resume PDF must not contain raw [Editable] or replacement developer notes"
+    "Resume PDF must not contain raw [Editable], developer notes, or outdated Urochithi copy"
   );
 });
 
 test("viewer lenses, projects, and research artwork files exist on disk", () => {
+  assert.deepEqual(
+    viewerProfiles.map((p) => p.name),
+    ["Pritam", "Recruiter", "Engineer", "Explorer"]
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), "public/images/art/lens-aiml.jpg")),
+    false,
+    "Obsolete lens-aiml.jpg must be removed"
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), "public/images/art/project-urochithi.jpg")),
+    false,
+    "Obsolete synthetic project-urochithi.jpg must be removed"
+  );
   for (const viewer of viewerProfiles) {
     assert.ok(
       fs.existsSync(path.join(process.cwd(), "public", viewer.imageSrc)),
@@ -54,6 +75,12 @@ test("viewer lenses, projects, and research artwork files exist on disk", () => 
     );
   }
   for (const proj of projects) {
+    if (proj.screenshot?.src) {
+      assert.ok(
+        fs.existsSync(path.join(process.cwd(), "public", proj.screenshot.src)),
+        `Missing project screenshot on disk: ${proj.screenshot.src}`
+      );
+    }
     if (proj.coverImage?.src) {
       assert.ok(
         fs.existsSync(path.join(process.cwd(), "public", proj.coverImage.src)),
@@ -74,6 +101,14 @@ test("viewer lenses, projects, and research artwork files exist on disk", () => 
 test("featured project is Urochithi.me and copy contains no raw bracket placeholders or backticks", () => {
   assert.equal(featuredProject.slug, "urochithi-me");
   assert.equal(featuredProject.title, "Urochithi.me");
+  assert.equal(featuredProject.isPendingRelease, false);
+  assert.equal(featuredProject.liveUrl, "https://urochithi.me");
+  assert.ok(featuredProject.screenshot?.src);
+  assert.ok(
+    fs.existsSync(
+      path.join(process.cwd(), "public", featuredProject.screenshot.src)
+    )
+  );
   assert.ok(projects.length >= 1);
 
   const publicJson = JSON.stringify({
