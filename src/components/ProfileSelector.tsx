@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { profile } from "@/data/profile";
 import { viewerProfiles, type ProfileId } from "@/data/series";
@@ -51,10 +52,22 @@ export function ProfileSelector({
       aria-modal="true"
       aria-label="Choose viewing perspective"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(128,14,32,0.12),transparent_70%)]"
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <Image
+          src="/images/art/opening-moon-backdrop.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-[0.26] brightness-[0.72]"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(62% 52% at 50% 0%, rgba(128,14,32,0.18), rgba(7,7,9,0.72) 55%, rgba(7,7,9,0.96) 100%)",
+          }}
+        />
+      </div>
 
       <p className="relative font-mono text-xs tracking-[0.26em] text-[#ABA3A9] uppercase">
         PRITAM · SERIES // VIEWER LENS

@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import Image from "next/image";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import { profile } from "@/data/profile";
 import { useReducedMotionPref } from "@/hooks/useMedia";
 import { useScrollLock } from "@/hooks/smoothScroll";
 import { OpeningEyes } from "@/components/OpeningEyes";
+import { EyeTransitionOverlay } from "@/components/EyeTransitionOverlay";
 import { EyeEmblemFallback } from "@/components/EyeEmblem3D";
 import { MagneticButton } from "@/components/MagneticButton";
 
@@ -18,39 +20,61 @@ const EyeEmblem3D = dynamic(
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * 6-Stage Cinematic Eye-Opening Opening Sequence:
- * Stage 01: Obsidian darkness & deep burgundy ambient glow
- * Stage 02: Closed eyes emerge
- * Stage 03: Eyes open smoothly revealing crimson Mangekyo-inspired irises & blink naturally
- * Stage 04: Name, academic details, role & CALM IN CHAOS reveal beneath
- * Stage 05: Subtle crimson reflection, drifting dark feather silhouettes & 3D ring depth
- * Stage 06: ENTER PORTFOLIO -> smooth crimson circular iris-mask expansion exit
+ * Theatrical Landing / Opening Sequence:
+ * - Pre-landing ~0.28s single rotating crimson-eye entrance reveal
+ * - Low-brightness moody crimson eclipse moon backdrop with slow drifting burgundy clouds & 3D mouse parallax
+ * - Continuously blinking crimson eye pair emerging from obsidian darkness
+ * - Clean identity hierarchy (name, CSE/AIUB once, AI & ML role, CALM IN CHAOS)
+ * - ENTER PORTFOLIO -> ~0.30s single rotating crimson-eye transition into "Who's exploring?"
  */
 export function OpeningSequence({ onDone }: { onDone: () => void }) {
   useScrollLock(true);
   const reduced = useReducedMotionPref();
   const [stage, setStage] = useState(reduced ? 6 : 1);
+  const [introFlash, setIntroFlash] = useState(!reduced);
   const [exiting, setExiting] = useState(false);
+
+  // Subtle 3D mouse parallax for moonlit wallpaper depth
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const px = useSpring(rawX, { stiffness: 45, damping: 18 });
+  const py = useSpring(rawY, { stiffness: 45, damping: 18 });
+
+  useEffect(() => {
+    if (reduced) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    const onMove = (e: PointerEvent) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * -18;
+      const ny = (e.clientY / window.innerHeight - 0.5) * -12;
+      rawX.set(nx);
+      rawY.set(ny);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [reduced, rawX, rawY]);
 
   const triggerExit = useCallback(() => {
     if (reduced) {
       onDone();
       return;
     }
+    if (exiting) return;
     setExiting(true);
+    // Crisp ~0.3s single-eye crimson transition into Page 2 ("Who's exploring?")
     window.setTimeout(() => {
       onDone();
-    }, 520);
-  }, [onDone, reduced]);
+    }, 310);
+  }, [onDone, reduced, exiting]);
 
   useEffect(() => {
     if (reduced) return;
     const timers = [
-      window.setTimeout(() => setStage(2), 200),  // Closed eyes emerge
-      window.setTimeout(() => setStage(3), 520),  // Eyes begin opening & blinking
-      window.setTimeout(() => setStage(4), 1450), // Name & academic details reveal
-      window.setTimeout(() => setStage(5), 1850), // Role & CALM IN CHAOS
-      window.setTimeout(() => setStage(6), 2180), // ENTER PORTFOLIO button active
+      window.setTimeout(() => setIntroFlash(false), 300), // Brief ~0.28s single-eye pre-landing flash
+      window.setTimeout(() => setStage(2), 280),          // Closed eyes emerge over moonlit sky
+      window.setTimeout(() => setStage(3), 580),          // Eyes open smoothly & begin blinking loop
+      window.setTimeout(() => setStage(4), 1480),         // Name & academic details reveal
+      window.setTimeout(() => setStage(5), 1860),         // Role & CALM IN CHAOS
+      window.setTimeout(() => setStage(6), 2180),         // ENTER PORTFOLIO button active
     ];
     return () => timers.forEach(clearTimeout);
   }, [reduced]);
@@ -71,35 +95,18 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
     <motion.div
       className="fixed inset-0 z-[120] flex flex-col items-center justify-center overflow-hidden bg-[#070709] px-5 py-8 text-center"
       initial={{ opacity: 1 }}
-      animate={
-        exiting
-          ? {
-              opacity: 0,
-              clipPath: "circle(150% at 50% 42%)",
-              scale: 1.04,
-            }
-          : {
-              opacity: 1,
-              clipPath: "circle(150% at 50% 42%)",
-              scale: 1,
-            }
-      }
+      animate={{ opacity: exiting ? 0.15 : 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.52, ease: EASE }}
+      transition={{ duration: 0.3, ease: EASE }}
       role="dialog"
       aria-modal="true"
       aria-label="Portfolio opening sequence"
     >
-      {/* Iris-expansion exit crimson aperture flash */}
-      {exiting ? (
-        <motion.div
-          aria-hidden="true"
-          initial={{ scale: 0.08, opacity: 0.85 }}
-          animate={{ scale: 18, opacity: 0 }}
-          transition={{ duration: 0.52, ease: EASE }}
-          className="pointer-events-none fixed top-[42%] left-1/2 z-50 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-[#B5122B] bg-[#3D1019]/50"
-        />
-      ) : null}
+      {/* Brief ~0.28s single rotating crimson eye flash before landing reveals */}
+      {introFlash && !reduced ? <EyeTransitionOverlay duration={0.28} /> : null}
+
+      {/* Brief ~0.30s single rotating crimson eye transition moving from Page 1 -> Page 2 */}
+      {exiting && !reduced ? <EyeTransitionOverlay duration={0.3} /> : null}
 
       {/* Top & bottom cinema letterbox bars */}
       <motion.div
@@ -115,16 +122,52 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
         transition={{ duration: 0.75, ease: EASE }}
       />
 
-      {/* Stage 01: Obsidian & Deep Burgundy atmospheric glow */}
+      {/* Live low-brightness crimson moonlit backdrop with subtle 3D parallax & slow breathing */}
+      <motion.div
+        aria-hidden="true"
+        style={reduced ? undefined : { x: px, y: py }}
+        className="pointer-events-none absolute -inset-6"
+      >
+        <motion.div
+          className="relative h-full w-full"
+          animate={reduced ? undefined : { scale: [1.02, 1.065, 1.02] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Image
+            src="/images/art/opening-moon-backdrop.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-[0.6] brightness-[0.82] contrast-[1.08]"
+          />
+        </motion.div>
+      </motion.div>
+
+      {/* Slowly drifting dark burgundy cloud veil (live wallpaper depth) */}
+      {!reduced ? (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 -left-1/4 w-[150%] opacity-[0.38]"
+          animate={{ x: ["-6%", "6%", "-6%"] }}
+          transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
+          style={{
+            background:
+              "radial-gradient(42% 28% at 32% 62%, rgba(61,16,25,0.65) 0%, transparent 72%), radial-gradient(38% 24% at 68% 58%, rgba(128,14,32,0.32) 0%, transparent 72%)",
+          }}
+        />
+      ) : null}
+
+      {/* Obsidian & Deep Burgundy atmospheric radial vignette keeping foreground razor-readable */}
       <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(54% 48% at 50% 40%, rgba(128,14,32,0.28), rgba(61,16,25,0.34) 36%, rgba(17,16,20,0.92) 72%, rgba(7,7,9,1) 100%)",
+            "radial-gradient(58% 52% at 50% 42%, rgba(128,14,32,0.12), rgba(33,17,22,0.22) 48%, rgba(7,7,9,0.78) 82%, rgba(7,7,9,0.96) 100%)",
         }}
-        initial={{ opacity: 0.1 }}
-        animate={{ opacity: stage >= 2 ? 1 : 0.35 }}
+        initial={{ opacity: 0.45 }}
+        animate={{ opacity: stage >= 2 ? 1 : 0.6 }}
         transition={{ duration: 0.9 }}
       />
 
@@ -134,7 +177,7 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
         className="bg-fine-grain pointer-events-none absolute inset-0 opacity-65"
       />
 
-      {/* Stage 05: Subtle floating dark feather silhouettes */}
+      {/* Subtle floating dark feather silhouettes */}
       {!reduced ? (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           {[
@@ -183,7 +226,7 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
           <EyeEmblem3D className="h-64 w-64 sm:h-80 sm:w-80" />
         </motion.div>
 
-        {/* Stage 02 & 03: Large Sculpted Closed -> Opening -> Blinking Eyes */}
+        {/* Continuously blinking vivid crimson eyes */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={
@@ -197,7 +240,7 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
           <OpeningEyes reducedMotion={reduced} onSequenceReady={handleEyesReady} />
         </motion.div>
 
-        {/* Stage 04: Name + Academic Info */}
+        {/* Name + Academic Info (once) */}
         <motion.h2
           initial={{ opacity: 0, y: 16, letterSpacing: "0.2em" }}
           animate={
@@ -240,7 +283,7 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
           </div>
         </motion.div>
 
-        {/* Stage 06: ENTER PORTFOLIO */}
+        {/* ENTER PORTFOLIO */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={stage >= 6 ? { opacity: 1, y: 0 } : {}}

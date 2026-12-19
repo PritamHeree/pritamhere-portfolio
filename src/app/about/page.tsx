@@ -60,9 +60,9 @@ export default function AboutPage() {
           </Reveal>
         </div>
 
-        {/* Right Light-Neutral Original Portrait & Inline CV Strip */}
+        {/* Right Theme-Matched Dark Studio Portrait & Inline CV Strip */}
         <div className="space-y-6 lg:col-span-5">
-          <ProfileImage variant="about" surface="neutral" priority />
+          <ProfileImage variant="about" surface="dark" priority />
 
           <div className="editorial-surface p-6">
             <p className="font-mono text-xs text-[#ABA3A9]">

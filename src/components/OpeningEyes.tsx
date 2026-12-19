@@ -85,41 +85,47 @@ export function OpeningEyes({
     const tick = () => {
       const elapsed = performance.now() - start;
 
-      // Timeline (ms):
-      // 0..420    : Closed eyes sit calmly in darkness
-      // 420..980  : Smooth synchronous opening revealing crimson iris
-      // 1180..1360: First natural blink
-      // 1760..1920: Second softer settle blink
-      // 1920+     : Subtle calm breathing iris focus rotation
+      // Continuous calm timeline (ms):
+      // 0..380     : Closed eyes sit calmly in darkness
+      // 380..940   : Smooth synchronous opening revealing crimson iris
+      // 1160..1340 : First crisp natural blink
+      // 1760..1920 : Second subtle settle blink
+      // 1920+      : Calm luminous gaze with periodic soft fade-blink every 4.2s
       let openness = 0;
       let rot = -140;
       let glow = 0.08;
 
-      if (elapsed < 420) {
+      if (elapsed < 380) {
         openness = 0;
-        glow = 0.08 + (elapsed / 420) * 0.16;
-      } else if (elapsed < 980) {
-        const p = easeOutCubic((elapsed - 420) / 560);
+        glow = 0.08 + (elapsed / 380) * 0.16;
+      } else if (elapsed < 940) {
+        const p = easeOutCubic((elapsed - 380) / 560);
         openness = p;
         rot = -140 + p * 140;
         glow = 0.24 + p * 0.72;
-      } else if (elapsed >= 1180 && elapsed < 1360) {
-        // First crisp natural blink
-        const bp = (elapsed - 1180) / 180;
+      } else if (elapsed >= 1160 && elapsed < 1340) {
+        const bp = (elapsed - 1160) / 180;
         openness = bp < 0.45 ? 1 - easeInOut(bp / 0.45) : easeInOut((bp - 0.45) / 0.55);
-        rot = (elapsed - 980) * 0.015;
-        glow = 0.55 + openness * 0.45;
+        rot = (elapsed - 940) * 0.015;
+        glow = 0.52 + openness * 0.46;
       } else if (elapsed >= 1760 && elapsed < 1920) {
-        // Second subtle natural blink
         const bp = (elapsed - 1760) / 160;
         openness = bp < 0.45 ? 1 - easeInOut(bp / 0.45) : easeInOut((bp - 0.45) / 0.55);
-        rot = 12 + (elapsed - 1360) * 0.01;
-        glow = 0.62 + openness * 0.35;
+        rot = 12 + (elapsed - 1340) * 0.01;
+        glow = 0.58 + openness * 0.38;
       } else {
-        openness = 1;
-        const drift = (elapsed - 980) * 0.001;
+        const cycle = (elapsed - 1920) % 4200;
+        const drift = (elapsed - 940) * 0.001;
         rot = 14 + Math.sin(drift * 0.55) * 8 + drift * 6;
-        glow = 0.86 + Math.sin(drift * 1.4) * 0.1;
+        if (cycle >= 2900 && cycle < 3120) {
+          // Periodic natural blink keeping the landing eyes alive
+          const bp = (cycle - 2900) / 220;
+          openness = bp < 0.44 ? 1 - easeInOut(bp / 0.44) : easeInOut((bp - 0.44) / 0.56);
+          glow = 0.36 + openness * 0.62;
+        } else {
+          openness = 1;
+          glow = 0.86 + Math.sin(drift * 1.4) * 0.12;
+        }
       }
 
       if (elapsed >= 1600 && !readyFired.current) {
@@ -170,9 +176,9 @@ export function OpeningEyes({
                 <stop offset="88%" stopColor="#800E20" stopOpacity="1" />
                 <stop offset="100%" stopColor="#3D1019" stopOpacity="1" />
               </radialGradient>
-              <radialGradient id={`open-sclera-${side}`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#2E1117" />
-                <stop offset="68%" stopColor="#140D11" />
+              <radialGradient id={`open-sclera-${side}`} cx="50%" cy="54%" r="54%">
+                <stop offset="0%" stopColor="#3B2A2F" />
+                <stop offset="56%" stopColor="#1B1317" />
                 <stop offset="100%" stopColor="#070709" />
               </radialGradient>
               <clipPath id={`open-clip-${side}`}>

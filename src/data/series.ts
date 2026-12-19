@@ -28,7 +28,7 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: "Calm in Chaos · Full story in sequence",
     color: "#ABA3A9",
     glyph: "DP",
-    imageSrc: "/images/personas/persona-pritam.jpg",
+    imageSrc: "/images/personas/persona-pritam-crimson.jpg",
     order: [
       "originals",
       "about",
@@ -45,7 +45,7 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: "Builds, resume dossier & skills first",
     color: "#800E20",
     glyph: "CV",
-    imageSrc: "/images/personas/persona-recruiter.jpg",
+    imageSrc: "/images/personas/persona-recruiter-crimson.jpg",
     order: [
       "originals",
       "story",
@@ -62,7 +62,7 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: "Codebases, architecture & stack first",
     color: "#D8D2D3",
     glyph: "</>",
-    imageSrc: "/images/personas/persona-engineer.jpg",
+    imageSrc: "/images/personas/persona-engineer-crimson.jpg",
     order: [
       "originals",
       "skills",
@@ -79,7 +79,7 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: "Discovery, research & journey first",
     color: "#800E20",
     glyph: "EX",
-    imageSrc: "/images/personas/persona-explorer.jpg",
+    imageSrc: "/images/personas/persona-explorer-crimson.jpg",
     order: [
       "research",
       "picks",

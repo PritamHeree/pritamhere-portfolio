@@ -266,9 +266,6 @@ export function Hero({
                 </a>
               ))}
             </div>
-            <p className="mt-2.5 text-[#ABA3A9]">
-              AIUB · {profile.location}
-            </p>
           </div>
         </div>
 
