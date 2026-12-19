@@ -118,7 +118,7 @@ export function Hero({
               <button
                 type="button"
                 onClick={onSwitchProfile}
-                className="group inline-flex items-center gap-2 border border-[rgba(216,210,211,0.22)] bg-[#211116]/80 py-1 pr-2.5 pl-1.5 font-mono text-[10.5px] text-[#D8D2D3] transition hover:border-[#B5122B] hover:text-[#B5122B]"
+                className="group inline-flex items-center gap-2 border border-[rgba(216,210,211,0.22)] bg-[#211116]/80 py-1 pr-2.5 pl-1.5 font-mono text-[10.5px] text-[#D8D2D3] transition hover:border-[#800E20] hover:text-[#EAE5E6]"
               >
                 <ProfileAvatar id={viewerProfileId} size="sm" />
                 <SlidersHorizontal className="h-3 w-3 opacity-80" aria-hidden="true" />
@@ -208,7 +208,7 @@ export function Hero({
                   type="button"
                   onClick={onPlayIntro}
                   data-cursor="play"
-                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] bg-[#EAE5E6] px-6 py-3.5 font-mono text-xs font-bold tracking-[0.14em] text-[#070709] uppercase transition-colors hover:bg-[#B5122B] hover:text-[#EAE5E6]"
+                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] bg-[#EAE5E6] px-6 py-3.5 font-mono text-xs font-bold tracking-[0.14em] text-[#070709] uppercase transition-colors hover:bg-[#800E20] hover:text-[#EAE5E6]"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                   <SlotText>Play Intro</SlotText>
@@ -219,7 +219,7 @@ export function Hero({
             <MagneticButton>
               <Link
                 href="/projects"
-                className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[#B5122B] bg-[#800E20] px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#EAE5E6] uppercase transition-colors hover:bg-[#B5122B]"
+                className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[rgba(128,14,32,0.85)] bg-[#800E20] px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#EAE5E6] uppercase transition-colors hover:bg-[#3D1019] hover:border-[#800E20]"
               >
                 <SlotText>Explore My Work</SlotText>
               </Link>
@@ -231,7 +231,7 @@ export function Hero({
                   type="button"
                   onClick={onOpenResume}
                   data-cursor="view"
-                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[rgba(216,210,211,0.3)] bg-[#211116]/80 px-5 py-3.5 font-mono text-xs font-medium tracking-[0.14em] text-[#EAE5E6] uppercase transition-colors hover:border-[#B5122B] hover:text-[#B5122B]"
+                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[rgba(216,210,211,0.3)] bg-[#211116]/80 px-5 py-3.5 font-mono text-xs font-medium tracking-[0.14em] text-[#EAE5E6] uppercase transition-colors hover:border-[#800E20] hover:bg-[#3D1019]/75"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <SlotText>Download Resume</SlotText>
@@ -242,7 +242,7 @@ export function Hero({
                 <a
                   href={profile.resume.href}
                   download={profile.resume.filename}
-                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[rgba(216,210,211,0.3)] bg-[#211116]/80 px-5 py-3.5 font-mono text-xs font-medium tracking-[0.14em] text-[#EAE5E6] uppercase transition-colors hover:border-[#B5122B] hover:text-[#B5122B]"
+                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[rgba(216,210,211,0.3)] bg-[#211116]/80 px-5 py-3.5 font-mono text-xs font-medium tracking-[0.14em] text-[#EAE5E6] uppercase transition-colors hover:border-[#800E20] hover:bg-[#3D1019]/75"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <SlotText>Download Resume</SlotText>
@@ -260,7 +260,7 @@ export function Hero({
                   href={social.href}
                   target={social.type === "email" ? undefined : "_blank"}
                   rel={social.type === "email" ? undefined : "noopener noreferrer"}
-                  className="text-[#D8D2D3] transition-colors hover:text-[#B5122B]"
+                  className="text-[#D8D2D3] transition-colors hover:text-[#EAE5E6] hover:underline hover:decoration-[#800E20] hover:underline-offset-4"
                 >
                   <SlotText>{social.label} ↗</SlotText>
                 </a>
@@ -295,16 +295,16 @@ export function Hero({
             ))}
 
             {/* Tactile Interactive Desk Artifacts */}
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5 md:justify-between">
+            <div className="relative z-10 mt-3 flex flex-wrap items-center justify-center gap-2.5 md:justify-between">
               <button
                 type="button"
                 onClick={() => setNoteOpen(true)}
                 aria-label="Open personal engineering reflection note"
-                className="group inline-flex min-h-10 items-center gap-2 border border-[rgba(181,18,43,0.45)] bg-[#070709]/95 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#EAE5E6] shadow-lg backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#B5122B] hover:text-[#B5122B]"
+                className="group inline-flex min-h-10 items-center gap-2 border border-[rgba(128,14,32,0.55)] bg-[#070709]/95 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#EAE5E6] shadow-lg backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#800E20] hover:bg-[#211116]"
               >
-                <FileText className="h-3.5 w-3.5 shrink-0 text-[#B5122B]" aria-hidden="true" />
+                <FileText className="h-3.5 w-3.5 shrink-0 text-[#800E20]" aria-hidden="true" />
                 <span>NOTE // 01</span>
-                <span className="text-[#ABA3A9] group-hover:text-[#B5122B]">
+                <span className="text-[#ABA3A9] group-hover:text-[#EAE5E6]">
                   Read ethos
                 </span>
               </button>
@@ -313,9 +313,9 @@ export function Hero({
                 type="button"
                 onClick={pulseOrbit}
                 aria-label="Send pulse wave through the crimson 3D orbital halo"
-                className="group hidden min-h-10 items-center gap-2 border border-[rgba(181,18,43,0.45)] bg-[#070709]/92 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#D8D2D3] transition-all hover:-translate-y-0.5 hover:border-[#D32943] hover:text-[#EAE5E6] md:inline-flex"
+                className="group hidden min-h-10 items-center gap-2 border border-[rgba(128,14,32,0.55)] bg-[#070709]/92 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#D8D2D3] transition-all hover:-translate-y-0.5 hover:border-[#B5122B] hover:text-[#EAE5E6] md:inline-flex"
               >
-                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D32943]" aria-hidden="true" />
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#B5122B]" aria-hidden="true" />
                 <span>ECLIPSE // PULSE</span>
               </button>
             </div>
@@ -327,11 +327,11 @@ export function Hero({
       <div className="mt-8 hidden justify-center md:flex">
         <a
           href="#episodes"
-          className="group/slot inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[#ABA3A9] uppercase transition-colors hover:text-[#B5122B]"
+          className="group/slot inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[#ABA3A9] uppercase transition-colors hover:text-[#EAE5E6]"
         >
           <SlotText>Start Series</SlotText>
           <ArrowDown
-            className={`h-3.5 w-3.5 text-[#B5122B] ${
+            className={`h-3.5 w-3.5 text-[#800E20] ${
               prefersReducedMotion ? "" : "animate-bounce"
             }`}
             aria-hidden="true"
@@ -426,7 +426,7 @@ function ParallaxChip({
       className={`pointer-events-none absolute z-20 hidden border border-[rgba(216,210,211,0.24)] bg-[#070709]/90 px-3 py-2 backdrop-blur-md xl:block ${pos}`}
     >
       <p className="font-mono text-[11px] font-semibold text-[#EAE5E6]">{text}</p>
-      <p className="font-mono text-[9.5px] tracking-wider text-[#B5122B] uppercase">
+      <p className="font-mono text-[9.5px] tracking-wider text-[#ABA3A9] uppercase">
         {sub}
       </p>
     </motion.div>

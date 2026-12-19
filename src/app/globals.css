@@ -12,10 +12,11 @@
   --accent-rain: #ABA3A9;
   --accent-silver: #D8D2D3;
   --accent-leaf: #800E20;
-  --accent-sunset: #B5122B;
+  --accent-sunset: #800E20;
+  --accent-cinematic: #B5122B;
   --accent-scarlet: #D32943;
   --border-hairline: rgba(216,210,211, 0.14);
-  --border-active: rgba(181,18,43, 0.55);
+  --border-active: rgba(128, 14, 32, 0.65);
 }
 
 @theme inline {
@@ -62,7 +63,7 @@ body {
 }
 
 ::selection {
-  background-color: rgba(181,18,43, 0.25);
+  background-color: rgba(128, 14, 32, 0.38);
   color: #EAE5E6;
 }
 
@@ -127,7 +128,7 @@ body {
     90deg,
     #EAE5E6 0%,
     #EAE5E6 42%,
-    #D32943 50%,
+    #B5122B 50%,
     #EAE5E6 58%,
     #EAE5E6 100%
   );

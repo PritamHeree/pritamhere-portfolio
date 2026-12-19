@@ -94,7 +94,7 @@ export function BackgroundEffects() {
       };
     });
 
-    const leafTints = ["#800E20", "#ABA3A9", "#B5122B", "#D8D2D3"];
+    const leafTints = ["#800E20", "#ABA3A9", "#800E20", "#D8D2D3"];
     const leaves: LeafParticle[] = Array.from({ length: leafCount }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -214,7 +214,7 @@ export function BackgroundEffects() {
         }`}
         style={{
           background: isContact
-            ? "radial-gradient(ellipse at center, rgba(181,18,43, 0.24) 0%, rgba(33,17,22, 0.35) 55%, transparent 78%)"
+            ? "radial-gradient(ellipse at center, rgba(128,14,32, 0.24) 0%, rgba(33,17,22, 0.35) 55%, transparent 78%)"
             : "radial-gradient(ellipse at center, rgba(128,14,32, 0.28) 0%, rgba(33,17,22, 0.32) 55%, transparent 78%)",
         }}
       />
@@ -231,7 +231,7 @@ export function BackgroundEffects() {
         }`}
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(181,18,43, 0.24) 0%, rgba(171,163,169, 0.09) 55%, transparent 78%)",
+            "radial-gradient(ellipse at center, rgba(128,14,32, 0.24) 0%, rgba(171,163,169, 0.09) 55%, transparent 78%)",
         }}
       />
 
@@ -258,10 +258,10 @@ export function BackgroundEffects() {
             strokeWidth="1"
             strokeDasharray="4 6"
           />
-          <circle cx="140" cy="160" r="3" fill="#B5122B" />
+          <circle cx="140" cy="160" r="3" fill="#800E20" />
           <circle cx="380" cy="240" r="3.5" fill="#ABA3A9" />
           <circle cx="640" cy="150" r="3" fill="#800E20" />
-          <circle cx="920" cy="260" r="3.5" fill="#B5122B" />
+          <circle cx="920" cy="260" r="3.5" fill="#800E20" />
           <circle cx="500" cy="440" r="3" fill="#ABA3A9" />
           <circle cx="820" cy="390" r="3" fill="#D8D2D3" />
         </svg>
@@ -278,20 +278,20 @@ export function BackgroundEffects() {
         <path
           d="M36 78 C18 78, 12 58, 28 50 C26 32, 46 22, 62 34 C72 18, 98 20, 108 36 C126 26, 152 34, 158 50 C176 46, 198 52, 206 66 C222 62, 240 70, 238 82 C236 92, 224 94, 210 94 L46 94 C40 94, 38 86, 36 78 Z"
           fill="#3D1019"
-          stroke="#B5122B"
+          stroke="#800E20"
           strokeOpacity="0.65"
           strokeWidth="1.6"
         />
         <path
           d="M84 56 C76 56, 72 64, 78 70 C84 76, 94 72, 92 64"
-          stroke="#D32943"
+          stroke="#800E20"
           strokeOpacity="0.55"
           strokeWidth="1.4"
           strokeLinecap="round"
         />
         <path
           d="M150 64 C142 64, 138 72, 144 78 C150 84, 160 80, 158 72"
-          stroke="#D32943"
+          stroke="#800E20"
           strokeOpacity="0.55"
           strokeWidth="1.4"
           strokeLinecap="round"

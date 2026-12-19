@@ -39,14 +39,14 @@ export function Hackathons() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/90 via-transparent to-transparent"
                 />
-                <span className="absolute bottom-3 left-4 font-mono text-[10px] tracking-[0.2em] text-[#B5122B] uppercase">
+                <span className="absolute bottom-3 left-4 font-mono text-[10px] tracking-[0.2em] text-[#D8D2D3] uppercase">
                   COMPETITION ARCHIVE
                 </span>
               </div>
 
               <div className="grid gap-8 p-7 sm:p-10 lg:col-span-8 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-7">
-                  <div className="inline-flex items-center gap-2 font-mono text-xs text-[#B5122B]">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs text-[#D8D2D3]">
                     <Trophy className="h-4 w-4" aria-hidden="true" />
                     <span>PUBLIC PROFILES // VERIFIED RECORDS</span>
                   </div>
@@ -68,7 +68,7 @@ export function Hackathons() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-3 border border-[rgba(216,210,211,0.18)] bg-[#111014] px-4 py-3 font-mono text-xs text-[#EAE5E6] transition-colors hover:border-[#B5122B] hover:text-[#B5122B]"
+                      className="group flex items-center justify-between gap-3 border border-[rgba(216,210,211,0.18)] bg-[#111014] px-4 py-3 font-mono text-xs text-[#EAE5E6] transition-colors hover:border-[#800E20] hover:text-[#EAE5E6]"
                     >
                       <span className="min-w-0">
                         <span className="flex items-center gap-2 whitespace-nowrap">
@@ -78,12 +78,12 @@ export function Hackathons() {
                           />
                           <span>{item.label}</span>
                         </span>
-                        <span className="mt-1 block truncate pl-[22px] text-[11px] text-[#ABA3A9] group-hover:text-[#B5122B]/80">
+                        <span className="mt-1 block truncate pl-[22px] text-[11px] text-[#ABA3A9] group-hover:text-[#EAE5E6]">
                           {item.handle}
                         </span>
                       </span>
                       <ExternalLink
-                        className="h-3.5 w-3.5 shrink-0 text-[#ABA3A9] group-hover:text-[#B5122B]"
+                        className="h-3.5 w-3.5 shrink-0 text-[#ABA3A9] group-hover:text-[#EAE5E6]"
                         aria-hidden="true"
                       />
                     </a>
@@ -101,8 +101,8 @@ export function Hackathons() {
     <div className="space-y-10">
       <div className="flex flex-col justify-between gap-4 border-y border-[rgba(216,210,211,0.14)] py-4">
         <div className="font-mono text-xs text-[#ABA3A9]">
-          <span className="text-[#D32943]">$</span> cat ~/achievements/
-          <span className="text-[#B5122B]">
+          <span className="text-[#D8D2D3]">$</span> cat ~/achievements/
+          <span className="text-[#D8D2D3]">
             {selectedCategory.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.json
           </span>
         </div>
@@ -123,7 +123,7 @@ export function Hackathons() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`border px-3 py-1.5 font-mono text-xs transition-colors ${
                   active
-                    ? "border-[#B5122B] bg-[#211116] text-[#B5122B]"
+                    ? "border-[#800E20] bg-[#211116] text-[#D8D2D3]"
                     : "border-[rgba(216,210,211,0.16)] bg-[#111014] text-[#D8D2D3] hover:border-[#ABA3A9] hover:text-[#EAE5E6]"
                 }`}
               >
@@ -141,11 +141,11 @@ export function Hackathons() {
               <span className="font-mono text-xs text-[#ABA3A9]">
                 {entry.category}
               </span>
-              <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[#B5122B]">
+              <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[#D8D2D3]">
                 <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{entry.year}</span>
               </p>
-              <p className="font-mono text-xs text-[#D32943]">
+              <p className="font-mono text-xs text-[#D8D2D3]">
                 Result: {entry.verifiedResult}
               </p>
             </div>
@@ -172,7 +172,7 @@ export function Hackathons() {
                     href={entry.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[#B5122B] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-[#D8D2D3] hover:underline"
                   >
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{entry.linkLabel ?? "View Certificate / Link"}</span>

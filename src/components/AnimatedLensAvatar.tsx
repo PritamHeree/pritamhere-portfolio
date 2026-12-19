@@ -79,7 +79,7 @@ function LensCanvasFX({ id }: { id: ProfileId }) {
         ctx.lineWidth = 0.9;
         for (const d of drops) {
           ctx.strokeStyle = d.warm
-            ? "rgba(211,41,67, 0.34)"
+            ? "rgba(128,14,32, 0.34)"
             : "rgba(216,210,211, 0.16)";
           ctx.beginPath();
           ctx.moveTo(d.x, d.y);
@@ -96,9 +96,9 @@ function LensCanvasFX({ id }: { id: ProfileId }) {
       } else if (id === "recruiter") {
         const scanY = ((t * 34) % (H + 40)) - 20;
         const grad = ctx.createLinearGradient(0, scanY - 22, 0, scanY + 22);
-        grad.addColorStop(0, "rgba(181,18,43, 0)");
-        grad.addColorStop(0.5, "rgba(211,41,67, 0.16)");
-        grad.addColorStop(1, "rgba(181,18,43, 0)");
+        grad.addColorStop(0, "rgba(128,14,32, 0)");
+        grad.addColorStop(0.5, "rgba(128,14,32, 0.16)");
+        grad.addColorStop(1, "rgba(128,14,32, 0)");
         ctx.fillStyle = grad;
         ctx.fillRect(0, scanY - 22, W, 44);
       } else if (id === "developer") {
@@ -108,7 +108,7 @@ function LensCanvasFX({ id }: { id: ProfileId }) {
           col.y += col.speed;
           if (col.y > H + 12) col.y = -10;
           ctx.fillStyle = col.warm
-            ? "rgba(211,41,67, 0.32)"
+            ? "rgba(128,14,32, 0.32)"
             : "rgba(216,210,211, 0.22)";
           ctx.fillText(i % 2 === 0 ? "01" : "::", col.x, col.y);
         }
@@ -174,7 +174,7 @@ export function AnimatedLensAvatar({
       <span
         className={`relative block h-5 w-5 overflow-hidden rounded-[3px] border bg-[#111014] ${
           id === "debabrata"
-            ? "border-[rgba(181,18,43,0.55)]"
+            ? "border-[rgba(128,14,32,0.55)]"
             : "border-[rgba(216,210,211,0.3)]"
         }`}
       >
@@ -193,7 +193,7 @@ export function AnimatedLensAvatar({
     <span
       className={`relative block aspect-[4/5] w-36 overflow-hidden rounded-lg border bg-[#070709] sm:w-40 md:w-44 ${
         id === "debabrata"
-          ? "border-[rgba(181,18,43,0.55)] shadow-[0_0_30px_-10px_rgba(181,18,43,0.4)]"
+          ? "border-[rgba(128,14,32,0.55)] shadow-[0_0_30px_-10px_rgba(128,14,32,0.4)]"
           : "border-[rgba(216,210,211,0.28)]"
       }`}
     >

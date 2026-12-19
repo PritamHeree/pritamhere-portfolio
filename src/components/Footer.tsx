@@ -119,7 +119,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative z-10 mt-20 overflow-hidden border-t border-[rgba(181,18,43,0.28)] bg-[#070709] text-[#EAE5E6]">
+    <footer className="relative z-10 mt-20 overflow-hidden border-t border-[rgba(128,14,32,0.28)] bg-[#070709] text-[#EAE5E6]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -133,7 +133,7 @@ export function Footer() {
         <div className="grid gap-12 border-b border-[rgba(216,210,211,0.14)] pb-14 lg:grid-cols-12">
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <p className="font-mono text-[11px] tracking-[0.2em] text-[#D32943] uppercase">
+              <p className="font-mono text-[11px] tracking-[0.2em] text-[#D8D2D3] uppercase">
                 TO BE CONTINUED // {profile.terminalPrompt}
               </p>
               <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl leading-tight font-semibold tracking-tight text-[#EAE5E6] sm:text-4xl">
@@ -149,9 +149,9 @@ export function Footer() {
                   window.scrollTo({ top: 0, behavior: "smooth" });
                   window.dispatchEvent(new CustomEvent("pritam-replay-series"));
                 }}
-                className="mt-5 inline-flex w-fit items-center gap-2 border border-[rgba(216,210,211,0.24)] bg-[#111014] px-3.5 py-2 font-mono text-[11px] font-semibold tracking-wider text-[#EAE5E6] uppercase transition hover:border-[#B5122B] hover:bg-[#211116]"
+                className="mt-5 inline-flex w-fit items-center gap-2 border border-[rgba(216,210,211,0.24)] bg-[#111014] px-3.5 py-2 font-mono text-[11px] font-semibold tracking-wider text-[#EAE5E6] uppercase transition hover:border-[#800E20] hover:bg-[#211116]"
               >
-                <RotateCcw className="h-3.5 w-3.5 text-[#D32943]" aria-hidden="true" />
+                <RotateCcw className="h-3.5 w-3.5 text-[#D8D2D3]" aria-hidden="true" />
                 <span>Replay Premiere Intro</span>
               </button>
             </div>
@@ -185,7 +185,7 @@ export function Footer() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="What should I call you?"
-                    className="w-full rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] px-3.5 py-2.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9] focus:border-[#B5122B] focus:outline-none"
+                    className="w-full rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] px-3.5 py-2.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9] focus:border-[#800E20] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -198,7 +198,7 @@ export function Footer() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Where can I reach you?"
-                    className="w-full rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] px-3.5 py-2.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9] focus:border-[#B5122B] focus:outline-none"
+                    className="w-full rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] px-3.5 py-2.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9] focus:border-[#800E20] focus:outline-none"
                   />
                 </div>
               </div>
@@ -213,29 +213,29 @@ export function Footer() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="A project idea, research question, or collaboration note..."
-                  className="w-full resize-none rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] px-3.5 py-2.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9] focus:border-[#B5122B] focus:outline-none"
+                  className="w-full resize-none rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] px-3.5 py-2.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9] focus:border-[#800E20] focus:outline-none"
                 />
               </div>
 
               {errorText ? (
-                <p className="font-mono text-xs text-[#D32943]" role="alert">
+                <p className="font-mono text-xs text-[#D8D2D3]" role="alert">
                   {errorText}
                 </p>
               ) : null}
 
               {submitState.kind === "delivered" ? (
                 <p className="flex items-center gap-2 font-mono text-xs text-[#D8D2D3]">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D32943]" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D8D2D3]" aria-hidden="true" />
                   <span>{submitState.message}</span>
                 </p>
               ) : null}
 
               {submitState.kind === "mailto-fallback" ? (
-                <div className="border border-[rgba(181,18,43,0.4)] bg-[#211116] p-3 font-mono text-xs text-[#EAE5E6]">
+                <div className="border border-[rgba(128,14,32,0.4)] bg-[#211116] p-3 font-mono text-xs text-[#EAE5E6]">
                   <p>{submitState.message}</p>
                   <a
                     href={submitState.mailtoUrl}
-                    className="mt-2 inline-flex items-center gap-1.5 font-semibold text-[#D32943] underline hover:text-[#EAE5E6]"
+                    className="mt-2 inline-flex items-center gap-1.5 font-semibold text-[#D8D2D3] underline hover:text-[#EAE5E6]"
                   >
                     <span>Open Email App to pritamdebabrata@gmail.com</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -244,7 +244,7 @@ export function Footer() {
               ) : null}
 
               {submitState.kind === "error" ? (
-                <p className="flex items-center gap-2 font-mono text-xs text-[#D32943]">
+                <p className="flex items-center gap-2 font-mono text-xs text-[#D8D2D3]">
                   <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{submitState.message}</span>
                 </p>
@@ -254,7 +254,7 @@ export function Footer() {
                 <button
                   type="submit"
                   disabled={submitState.kind === "submitting"}
-                  className="group/slot inline-flex items-center gap-3 rounded-[2px] bg-[#B5122B] px-6 py-3 font-mono text-xs font-semibold tracking-[0.14em] text-[#EAE5E6] uppercase transition-colors hover:bg-[#EAE5E6] hover:text-[#070709] disabled:opacity-60"
+                  className="group/slot inline-flex items-center gap-3 rounded-[2px] bg-[#800E20] px-6 py-3 font-mono text-xs font-semibold tracking-[0.14em] text-[#EAE5E6] uppercase transition-colors hover:bg-[#EAE5E6] hover:text-[#070709] disabled:opacity-60"
                 >
                   <SlotText>
                     {submitState.kind === "submitting" ? "Sending..." : "Send Note"}
@@ -267,7 +267,7 @@ export function Footer() {
 
                 <Link
                   href="/contact"
-                  className="font-mono text-xs text-[#D8D2D3] underline underline-offset-4 hover:text-[#D32943]"
+                  className="font-mono text-xs text-[#D8D2D3] underline underline-offset-4 hover:text-[#EAE5E6]"
                 >
                   Prefer the full contact page? →
                 </Link>
@@ -290,7 +290,7 @@ export function Footer() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-[#D8D2D3] transition-colors hover:text-[#D32943]"
+                  className="text-[#D8D2D3] transition-colors hover:text-[#EAE5E6]"
                 >
                   <SlotText>{link.label}</SlotText>
                 </Link>
@@ -309,7 +309,7 @@ export function Footer() {
                   href={s.href}
                   target={s.type === "email" ? undefined : "_blank"}
                   rel={s.type === "email" ? undefined : "noopener noreferrer"}
-                  className="inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-0.5 text-[#D8D2D3] transition-colors hover:text-[#D32943]"
+                  className="inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-0.5 text-[#D8D2D3] transition-colors hover:text-[#EAE5E6]"
                 >
                   <SlotText>{s.label} ↗</SlotText>
                   <span className="text-[#ABA3A9]">({s.handle})</span>
@@ -331,7 +331,7 @@ export function Footer() {
           aria-hidden="true"
           className="mt-4 border-t border-[rgba(216,210,211,0.1)] pt-4 text-center select-none"
         >
-          <p className="font-[family-name:var(--font-display)] text-[11vw] leading-[0.88] font-bold tracking-[-0.04em] text-[#B5122B]/[0.12] sm:text-8xl lg:text-[7.5rem]">
+          <p className="font-[family-name:var(--font-display)] text-[11vw] leading-[0.88] font-bold tracking-[-0.04em] text-[#800E20]/[0.18] sm:text-8xl lg:text-[7.5rem]">
             CALM IN CHAOS
           </p>
         </div>

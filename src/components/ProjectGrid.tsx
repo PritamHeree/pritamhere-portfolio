@@ -51,8 +51,8 @@ export function ProjectGrid() {
       {/* Filter Bar */}
       <div className="mb-10 flex flex-col justify-between gap-4 border-y border-[rgba(216,210,211,0.14)] py-4 sm:flex-row sm:items-center">
         <div className="font-mono text-xs text-[#ABA3A9]">
-          <span className="text-[#D32943]">$</span> cat ~/projects/
-          <span className="text-[#B5122B]">
+          <span className="text-[#D8D2D3]">$</span> cat ~/projects/
+          <span className="text-[#D8D2D3]">
             {slugifyFilter(selectedCategory)}.json
           </span>
           <span className="ml-2 text-[#D8D2D3]">({filtered.length})</span>
@@ -74,7 +74,7 @@ export function ProjectGrid() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`border px-3 py-1.5 font-mono text-xs transition-colors ${
                   active
-                    ? "border-[#B5122B] bg-[#211116] text-[#B5122B]"
+                    ? "border-[#800E20] bg-[#211116] text-[#D8D2D3]"
                     : "border-[rgba(216,210,211,0.16)] bg-[#111014] text-[#D8D2D3] hover:border-[#ABA3A9] hover:text-[#EAE5E6]"
                 }`}
               >
@@ -100,7 +100,7 @@ export function ProjectGrid() {
             }`}
           >
             <Tilt3D maxTilt={4} className="h-full">
-              <SpotlightCard className="editorial-surface group h-full min-w-0 transition-colors duration-300 hover:border-[rgba(181,18,43,0.45)]">
+              <SpotlightCard className="editorial-surface group h-full min-w-0 transition-colors duration-300 hover:border-[rgba(128,14,32,0.45)]">
               <article
                 className={`flex h-full min-w-0 flex-col justify-between ${
                   project.featured && selectedCategory === "All"
@@ -130,7 +130,7 @@ export function ProjectGrid() {
                           <span className="border border-white/15 bg-[#070709]/82 px-2.5 py-1 text-[#EAE5E6] backdrop-blur-sm">
                             {String(index + 1).padStart(2, "0")} · {project.slug}
                           </span>
-                          <span className="border border-[rgba(128,14,32,0.6)] bg-[#070709]/88 px-2.5 py-1 font-semibold text-[#D32943] backdrop-blur-sm">
+                          <span className="border border-[rgba(128,14,32,0.6)] bg-[#070709]/88 px-2.5 py-1 font-semibold text-[#D8D2D3] backdrop-blur-sm">
                             LIVE · {project.year}
                           </span>
                         </div>
@@ -160,14 +160,14 @@ export function ProjectGrid() {
                         type="button"
                         onClick={() => setModalProject(project)}
                         aria-label={`Quick preview ${project.title}`}
-                        className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#D8D2D3] transition-colors hover:text-[#B5122B]"
+                        className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#D8D2D3] transition-colors hover:text-[#EAE5E6]"
                       >
                         <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Preview</span>
                       </button>
                     </div>
 
-                    <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#EAE5E6] transition-colors group-hover:text-[#B5122B]">
+                    <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#EAE5E6] transition-colors group-hover:text-[#EAE5E6]">
                       <Link href={`/projects/${project.slug}`}>{project.title}</Link>
                     </h2>
 
@@ -191,7 +191,7 @@ export function ProjectGrid() {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#B5122B] transition-colors hover:text-[#EAE5E6]"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#D8D2D3] transition-colors hover:text-[#EAE5E6]"
                       >
                         <span>Case Study</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -216,7 +216,7 @@ export function ProjectGrid() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Live demo for ${project.title}`}
-                            className="inline-flex items-center gap-1 font-mono text-xs text-[#D8D2D3] transition-colors hover:text-[#B5122B]"
+                            className="inline-flex items-center gap-1 font-mono text-xs text-[#D8D2D3] transition-colors hover:text-[#EAE5E6]"
                           >
                             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Live</span>
@@ -279,7 +279,7 @@ export function ProjectGrid() {
               <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#D8D2D3]">
                 <p>{modalProject.summary}</p>
                 <div>
-                  <h4 className="font-mono text-xs text-[#B5122B]">
+                  <h4 className="font-mono text-xs text-[#D8D2D3]">
                     PROBLEM STATEMENT
                   </h4>
                   <p className="mt-1 text-[#EAE5E6]">
@@ -287,7 +287,7 @@ export function ProjectGrid() {
                   </p>
                 </div>
                 <div>
-                  <h4 className="font-mono text-xs text-[#B5122B]">
+                  <h4 className="font-mono text-xs text-[#D8D2D3]">
                     ARCHITECTURE
                   </h4>
                   <p className="mt-1 text-[#D8D2D3]">
@@ -295,7 +295,7 @@ export function ProjectGrid() {
                   </p>
                 </div>
                 <div>
-                  <h4 className="font-mono text-xs text-[#B5122B]">
+                  <h4 className="font-mono text-xs text-[#D8D2D3]">
                     KEY FEATURES
                   </h4>
                   <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[#D8D2D3]">
@@ -309,7 +309,7 @@ export function ProjectGrid() {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(216,210,211,0.16)] pt-4">
                 <Link
                   href={`/projects/${modalProject.slug}`}
-                  className="inline-flex items-center gap-2 rounded-[2px] bg-[#B5122B] px-4 py-2 font-mono text-xs font-semibold text-[#EAE5E6] hover:bg-[#EAE5E6] hover:text-[#070709]"
+                  className="inline-flex items-center gap-2 rounded-[2px] bg-[#800E20] px-4 py-2 font-mono text-xs font-semibold text-[#EAE5E6] hover:bg-[#EAE5E6] hover:text-[#070709]"
                 >
                   <span>Open Full Case Study</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -331,7 +331,7 @@ export function ProjectGrid() {
                       href={modalProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 border border-[rgba(171,163,169,0.35)] bg-[#211116] px-3 py-2 font-mono text-xs text-[#B5122B]"
+                      className="inline-flex items-center gap-1.5 border border-[rgba(171,163,169,0.35)] bg-[#211116] px-3 py-2 font-mono text-xs text-[#D8D2D3]"
                     >
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Live</span>

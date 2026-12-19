@@ -31,10 +31,10 @@ function ObserverStatusPill() {
     <Link
       href="/contact"
       title={profile.availability.note}
-      className="group/pill inline-flex shrink-0 items-center gap-2 rounded-full border border-[rgba(216,210,211,0.22)] bg-[#111014]/92 py-1 pr-1.5 pl-1.5 font-mono text-[10.5px] tracking-wide whitespace-nowrap text-[#EAE5E6] transition-colors hover:border-[#B5122B] sm:pr-3"
+      className="group/pill inline-flex shrink-0 items-center gap-2 rounded-full border border-[rgba(216,210,211,0.22)] bg-[#111014]/92 py-1 pr-1.5 pl-1.5 font-mono text-[10.5px] tracking-wide whitespace-nowrap text-[#EAE5E6] transition-colors hover:border-[#800E20] sm:pr-3"
     >
       <MangekyoEyes />
-      <span className="hidden transition-colors group-hover/pill:text-[#D32943] sm:inline">
+      <span className="hidden transition-colors group-hover/pill:text-[#D8D2D3] sm:inline">
         {profile.availability.status}
       </span>
     </Link>
@@ -88,11 +88,11 @@ export function Navbar() {
         {/* Terminal Identity Prompt */}
         <Link
           href="/"
-          className="group inline-flex shrink-0 items-center gap-1.5 py-1 font-mono text-xs tracking-tight text-[#EAE5E6] transition-colors hover:text-[#B5122B] sm:text-[13px]"
+          className="group inline-flex shrink-0 items-center gap-1.5 py-1 font-mono text-xs tracking-tight text-[#EAE5E6] transition-colors hover:text-[#EAE5E6] sm:text-[13px]"
         >
-          <span className="text-[#D32943]">&gt;</span>
+          <span className="text-[#D8D2D3]">&gt;</span>
           <SlotText>{profile.terminalPrompt}</SlotText>
-          <span className="inline-block h-3.5 w-[5px] animate-status-dot bg-[#B5122B]" />
+          <span className="inline-block h-3.5 w-[5px] animate-status-dot bg-[#800E20]" />
         </Link>
 
         {/* Desktop All-Route Navigation (consistent with mobile drawer, fits cleanly at >= 1280px) */}
@@ -119,7 +119,7 @@ export function Navbar() {
                   <SlotText>{item.label}</SlotText>
                   <span
                     aria-hidden="true"
-                    className={`absolute right-2 bottom-0.5 left-2 h-[1.5px] origin-left bg-[#B5122B] transition-transform duration-200 ease-out ${
+                    className={`absolute right-2 bottom-0.5 left-2 h-[1.5px] origin-left bg-[#800E20] transition-transform duration-200 ease-out ${
                       active ? "scale-x-100" : "scale-x-0"
                     }`}
                   />
@@ -139,7 +139,7 @@ export function Navbar() {
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
                 title="GitHub"
-                className="flex h-8 w-8 items-center justify-center rounded-[2px] text-[#D8D2D3] transition-colors hover:bg-[#211116] hover:text-[#B5122B]"
+                className="flex h-8 w-8 items-center justify-center rounded-[2px] text-[#D8D2D3] transition-colors hover:bg-[#211116] hover:text-[#EAE5E6]"
               >
                 <GitHubIcon className="h-3.5 w-3.5" />
               </a>
@@ -151,7 +151,7 @@ export function Navbar() {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
                 title="LinkedIn"
-                className="flex h-8 w-8 items-center justify-center rounded-[2px] text-[#D8D2D3] transition-colors hover:bg-[#211116] hover:text-[#B5122B]"
+                className="flex h-8 w-8 items-center justify-center rounded-[2px] text-[#D8D2D3] transition-colors hover:bg-[#211116] hover:text-[#EAE5E6]"
               >
                 <LinkedInIcon className="h-3.5 w-3.5" />
               </a>
@@ -163,7 +163,7 @@ export function Navbar() {
                 rel="noopener noreferrer"
                 aria-label="Instagram profile"
                 title="Instagram"
-                className="flex h-8 w-8 items-center justify-center rounded-[2px] text-[#D8D2D3] transition-colors hover:bg-[#211116] hover:text-[#B5122B]"
+                className="flex h-8 w-8 items-center justify-center rounded-[2px] text-[#D8D2D3] transition-colors hover:bg-[#211116] hover:text-[#EAE5E6]"
               >
                 <InstagramIcon className="h-3.5 w-3.5" />
               </a>
@@ -173,7 +173,7 @@ export function Navbar() {
               download={profile.resume.filename}
               aria-label="Download Resume PDF"
               title="Download Resume (PDF)"
-              className="inline-flex h-8 items-center gap-1 rounded-[2px] border border-[rgba(216,210,211,0.2)] px-2 font-mono text-[10px] tracking-wider text-[#EAE5E6] uppercase transition-colors hover:border-[#B5122B] hover:text-[#B5122B]"
+              className="inline-flex h-8 items-center gap-1 rounded-[2px] border border-[rgba(216,210,211,0.2)] px-2 font-mono text-[10px] tracking-wider text-[#EAE5E6] uppercase transition-colors hover:border-[#800E20] hover:text-[#EAE5E6]"
             >
               <Download className="h-3 w-3" aria-hidden="true" />
               <span>CV</span>
@@ -191,11 +191,11 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex min-h-9 items-center gap-2 border border-[rgba(216,210,211,0.22)] bg-[#211116] px-3 py-1.5 font-mono text-[11px] tracking-widest text-[#EAE5E6] uppercase transition-transform active:scale-95 hover:border-[#B5122B] xl:hidden"
+            className="inline-flex min-h-9 items-center gap-2 border border-[rgba(216,210,211,0.22)] bg-[#211116] px-3 py-1.5 font-mono text-[11px] tracking-widest text-[#EAE5E6] uppercase transition-transform active:scale-95 hover:border-[#800E20] xl:hidden"
           >
             <span>{mobileOpen ? "Close" : "Menu"}</span>
             {mobileOpen ? (
-              <X className="h-3.5 w-3.5 text-[#B5122B]" aria-hidden="true" />
+              <X className="h-3.5 w-3.5 text-[#D8D2D3]" aria-hidden="true" />
             ) : (
               <Menu className="h-3.5 w-3.5 text-[#D8D2D3]" aria-hidden="true" />
             )}
@@ -232,7 +232,7 @@ export function Navbar() {
                     onClick={() => setOpenPath(null)}
                     className={`flex min-h-11 items-center justify-between px-3 py-2 font-mono text-xs tracking-[0.14em] transition-colors ${
                       active
-                        ? "border-l-2 border-[#B5122B] bg-[#211116] text-[#B5122B]"
+                        ? "border-l-2 border-[#800E20] bg-[#211116] text-[#D8D2D3]"
                         : "text-[#D8D2D3] hover:bg-[#211116]/60 hover:text-[#EAE5E6]"
                     }`}
                   >
@@ -252,7 +252,7 @@ export function Navbar() {
                     href={s.href}
                     target={s.type === "email" ? undefined : "_blank"}
                     rel={s.type === "email" ? undefined : "noopener noreferrer"}
-                    className="text-[#D8D2D3] hover:text-[#B5122B]"
+                    className="text-[#D8D2D3] hover:text-[#EAE5E6]"
                   >
                     {s.label} ↗
                   </a>
@@ -260,7 +260,7 @@ export function Navbar() {
                 <a
                   href={profile.resume.href}
                   download={profile.resume.filename}
-                  className="ml-auto inline-flex items-center gap-1.5 border border-[rgba(181,18,43,0.4)] px-3 py-1.5 text-[#B5122B]"
+                  className="ml-auto inline-flex items-center gap-1.5 border border-[rgba(128,14,32,0.6)] bg-[#3D1019]/60 px-3 py-1.5 text-[#EAE5E6]"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Resume PDF</span>

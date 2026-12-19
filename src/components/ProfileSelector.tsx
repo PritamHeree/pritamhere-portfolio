@@ -53,7 +53,7 @@ export function ProfileSelector({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(181,18,43,0.12),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(128,14,32,0.12),transparent_70%)]"
       />
 
       <p className="relative font-mono text-xs tracking-[0.26em] text-[#ABA3A9] uppercase">
@@ -83,10 +83,10 @@ export function ProfileSelector({
               className="group flex flex-col items-center gap-3 text-center"
             >
               <Tilt3D maxTilt={7}>
-                <span className="relative block rounded-lg ring-2 ring-transparent transition duration-200 group-hover:shadow-[0_0_28px_rgba(128,14,32,0.5)] group-hover:ring-[#B5122B] group-focus-visible:ring-[#B5122B]">
+                <span className="relative block rounded-lg ring-2 ring-transparent transition duration-200 group-hover:shadow-[0_0_28px_rgba(128,14,32,0.5)] group-hover:ring-[#800E20] group-focus-visible:ring-[#800E20]">
                   <ProfileAvatar id={p.id} />
                   {p.badge ? (
-                    <span className="absolute -top-2 -right-2 z-20 rounded-[2px] border border-[#D32943]/55 bg-[#800E20] px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.16em] text-[#EAE5E6] shadow-md">
+                    <span className="absolute -top-2 -right-2 z-20 rounded-[2px] border border-[#800E20]/55 bg-[#800E20] px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.16em] text-[#EAE5E6] shadow-md">
                       {p.badge}
                     </span>
                   ) : null}
@@ -111,7 +111,7 @@ export function ProfileSelector({
       <button
         type="button"
         onClick={onClose}
-        className="relative mt-6 font-mono text-xs text-[#D32943] underline underline-offset-4 hover:text-[#EAE5E6]"
+        className="relative mt-6 font-mono text-xs text-[#D8D2D3] underline decoration-[#800E20] underline-offset-4 hover:text-[#EAE5E6] hover:decoration-[#D8D2D3]"
       >
         Continue viewing
       </button>

@@ -28,7 +28,7 @@ export default function AboutPage() {
         <div className="space-y-8 lg:col-span-7">
           <section className="space-y-4">
             <p className="font-mono text-xs text-[#ABA3A9]">
-              <span className="text-[#D32943]">$</span> cat ~/about/intro.md
+              <span className="text-[#D8D2D3]">$</span> cat ~/about/intro.md
             </p>
             <div className="space-y-4 text-base leading-relaxed text-[#D8D2D3]">
               {profile.aboutIntro.map((paragraph) => (
@@ -41,7 +41,7 @@ export default function AboutPage() {
           <Reveal>
             <section className="border-t border-[rgba(216,210,211,0.16)] pt-8">
               <p className="font-mono text-xs text-[#ABA3A9]">
-                <span className="text-[#D32943]">$</span> cat /etc/specialties
+                <span className="text-[#D8D2D3]">$</span> cat /etc/specialties
               </p>
               <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-[#EAE5E6]">
                 Technical &amp; Research Interests
@@ -66,7 +66,7 @@ export default function AboutPage() {
 
           <div className="editorial-surface p-6">
             <p className="font-mono text-xs text-[#ABA3A9]">
-              <span className="text-[#D32943]">$</span> ls ~/resume
+              <span className="text-[#D8D2D3]">$</span> ls ~/resume
             </p>
             <h2 className="mt-2 font-[family-name:var(--font-display)] text-lg font-medium text-[#EAE5E6]">
               Curriculum Vitae
@@ -78,14 +78,14 @@ export default function AboutPage() {
               <a
                 href={profile.resume.href}
                 download={profile.resume.filename}
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#B5122B] px-4 py-2.5 font-mono text-xs font-semibold text-[#EAE5E6] uppercase transition-colors hover:bg-[#EAE5E6] hover:text-[#070709]"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#800E20] px-4 py-2.5 font-mono text-xs font-semibold text-[#EAE5E6] uppercase transition-colors hover:bg-[#EAE5E6] hover:text-[#070709]"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Download Resume</span>
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[rgba(216,210,211,0.26)] px-4 py-2.5 font-mono text-xs text-[#EAE5E6] uppercase transition-colors hover:border-[#B5122B] hover:text-[#B5122B]"
+                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[rgba(216,210,211,0.26)] px-4 py-2.5 font-mono text-xs text-[#EAE5E6] uppercase transition-colors hover:border-[#800E20] hover:text-[#EAE5E6]"
               >
                 <span>Contact</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -111,14 +111,14 @@ export default function AboutPage() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/35 to-transparent"
               />
-              <div className="absolute bottom-3 left-5 font-mono text-[11px] tracking-[0.18em] text-[#B5122B] uppercase">
+              <div className="absolute bottom-3 left-5 font-mono text-[11px] tracking-[0.18em] text-[#D8D2D3] uppercase">
                 CALM IN CHAOS // ENGINEERING TEMPERAMENT
               </div>
             </div>
           </div>
 
           <p className="font-mono text-xs text-[#ABA3A9]">
-            <span className="text-[#D32943]">$</span> cat ~/about/engineering-approach.md
+            <span className="text-[#D8D2D3]">$</span> cat ~/about/engineering-approach.md
           </p>
           <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#EAE5E6]">
             03 // Engineering Approach
@@ -132,7 +132,7 @@ export default function AboutPage() {
                 <span className="font-mono text-xs text-[#ABA3A9]">
                   0{idx + 1}
                 </span>
-                <h3 className="mt-2 font-[family-name:var(--font-display)] text-base font-medium text-[#B5122B]">
+                <h3 className="mt-2 font-[family-name:var(--font-display)] text-base font-medium text-[#D8D2D3]">
                   {item.principle}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#D8D2D3]">

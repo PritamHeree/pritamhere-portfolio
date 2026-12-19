@@ -12,7 +12,7 @@ export function Skills() {
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs text-[#ABA3A9]">
-            <span className="text-[#D32943]">&gt;_</span> $ cat /etc/tech-stack
+            <span className="text-[#D8D2D3]">&gt;_</span> $ cat /etc/tech-stack
           </p>
           <h2
             id="skills-heading"
@@ -36,7 +36,7 @@ export function Skills() {
             >
               <div className="lg:col-span-4">
                 <div className="flex items-center gap-3 font-mono text-xs text-[#ABA3A9]">
-                  <span className="text-[#B5122B]">0{idx + 1}</span>
+                  <span className="text-[#D8D2D3]">0{idx + 1}</span>
                   <span>{category.commandPath}</span>
                 </div>
                 <h3 className="mt-1.5 font-[family-name:var(--font-display)] text-lg font-medium text-[#EAE5E6]">
@@ -53,9 +53,9 @@ export function Skills() {
                   {category.items.map((item) => (
                     <li
                       key={item}
-                      className={`inline-flex items-center gap-2 border px-2.5 py-1.5 font-mono text-xs transition-colors hover:border-[#B5122B]/60 ${
+                      className={`inline-flex items-center gap-2 border px-2.5 py-1.5 font-mono text-xs transition-colors hover:border-[#800E20]/60 ${
                         category.isEditableSlot
-                          ? "border-dashed border-[rgba(181,18,43,0.4)] text-[#B5122B]"
+                          ? "border-dashed border-[rgba(128,14,32,0.4)] text-[#D8D2D3]"
                           : "border-[rgba(216,210,211,0.18)] bg-[#111014]/85 text-[#EAE5E6]"
                       }`}
                     >

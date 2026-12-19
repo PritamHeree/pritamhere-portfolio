@@ -175,7 +175,7 @@ export function ProjectArchitectureDiagram({ project }: { project: Project }) {
     <div className="border border-[rgba(216,210,211,0.16)] bg-[#070709] p-6 sm:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#ABA3A9]">
         <span>SYSTEM ARCHITECTURE // {project.slug.toUpperCase()}</span>
-        <span className="text-[#D32943]">
+        <span className="text-[#D8D2D3]">
           interactive flow · select stage to inspect
         </span>
       </div>
@@ -195,11 +195,11 @@ export function ProjectArchitectureDiagram({ project }: { project: Project }) {
                 transition={{ duration: 0.3, delay: idx * 0.08 }}
                 className={`border p-4 text-left transition-colors ${
                   isActive
-                    ? "border-[#B5122B] bg-[#211116]"
+                    ? "border-[#800E20] bg-[#211116]"
                     : "border-[rgba(216,210,211,0.18)] bg-[#111014] hover:border-[#ABA3A9]"
                 }`}
               >
-                <span className="font-mono text-[10px] text-[#B5122B]">
+                <span className="font-mono text-[10px] text-[#D8D2D3]">
                   0{idx + 1}
                 </span>
                 <p className="mt-1 font-mono text-sm font-medium text-[#EAE5E6]">
@@ -231,7 +231,7 @@ export function ProjectArchitectureDiagram({ project }: { project: Project }) {
                         cx="4"
                         cy="8"
                         r="2"
-                        fill="#B5122B"
+                        fill="#800E20"
                         animate={{ cx: [4, 40], opacity: [0.3, 1, 0.3] }}
                         transition={{
                           duration: 1.8,
@@ -243,7 +243,7 @@ export function ProjectArchitectureDiagram({ project }: { project: Project }) {
                     ) : null}
                     <path
                       d="M38 4L44 8L38 12"
-                      stroke="#B5122B"
+                      stroke="#800E20"
                       strokeWidth="1.25"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -257,7 +257,7 @@ export function ProjectArchitectureDiagram({ project }: { project: Project }) {
       </div>
 
       <div className="mt-5 border-t border-[rgba(216,210,211,0.12)] pt-4">
-        <p className="font-mono text-[11px] text-[#B5122B]">
+        <p className="font-mono text-[11px] text-[#D8D2D3]">
           STAGE 0{activeIndex + 1} {"//"} {activeNode.label}
         </p>
         <p className="mt-1.5 text-xs leading-relaxed text-[#D8D2D3] sm:text-sm">

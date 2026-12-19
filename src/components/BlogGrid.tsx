@@ -34,7 +34,7 @@ export function BlogGrid() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/90 via-transparent to-transparent"
               />
-              <span className="absolute bottom-3 left-4 font-mono text-[10px] tracking-[0.2em] text-[#B5122B] uppercase">
+              <span className="absolute bottom-3 left-4 font-mono text-[10px] tracking-[0.2em] text-[#D8D2D3] uppercase">
                 TECHNICAL ARCHIVE
               </span>
             </div>
@@ -42,7 +42,7 @@ export function BlogGrid() {
             <div className="grid gap-8 p-7 sm:p-10 lg:col-span-8 lg:items-center">
               <div>
                 <div className="inline-flex items-center gap-2 font-mono text-xs text-[#ABA3A9]">
-                  <BookOpen className="h-4 w-4 text-[#B5122B]" aria-hidden="true" />
+                  <BookOpen className="h-4 w-4 text-[#D8D2D3]" aria-hidden="true" />
                   <span>WRITING &amp; RESEARCH NOTES</span>
                 </div>
                 <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#EAE5E6]">
@@ -61,14 +61,14 @@ export function BlogGrid() {
                   href={profile.socials[0].href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-[2px] bg-[#B5122B] px-5 py-2.5 font-mono text-xs font-semibold text-[#EAE5E6] uppercase transition-colors hover:bg-[#EAE5E6] hover:text-[#070709]"
+                  className="inline-flex items-center gap-2 rounded-[2px] bg-[#800E20] px-5 py-2.5 font-mono text-xs font-semibold text-[#EAE5E6] uppercase transition-colors hover:bg-[#EAE5E6] hover:text-[#070709]"
                 >
                   <span>GitHub Repositories</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-[2px] border border-[rgba(216,210,211,0.28)] px-5 py-2.5 font-mono text-xs text-[#EAE5E6] uppercase transition-colors hover:border-[#B5122B] hover:text-[#B5122B]"
+                  className="inline-flex items-center gap-2 rounded-[2px] border border-[rgba(216,210,211,0.28)] px-5 py-2.5 font-mono text-xs text-[#EAE5E6] uppercase transition-colors hover:border-[#800E20] hover:text-[#EAE5E6]"
                 >
                   <span>Discuss Research</span>
                 </Link>
@@ -90,7 +90,7 @@ export function BlogGrid() {
       <div className="border-y border-[rgba(216,210,211,0.14)] py-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#ABA3A9]">
           <span>
-            <span className="text-[#D32943]">$</span> ls ~/blog/published
+            <span className="text-[#D8D2D3]">$</span> ls ~/blog/published
           </span>
           <span className="text-[#D8D2D3]">
             {visiblePosts.length} published article
@@ -114,7 +114,7 @@ export function BlogGrid() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`border px-2.5 py-1 font-mono text-xs transition-colors ${
                   active
-                    ? "border-[#B5122B] bg-[#211116] text-[#B5122B]"
+                    ? "border-[#800E20] bg-[#211116] text-[#D8D2D3]"
                     : "border-[rgba(216,210,211,0.16)] bg-[#111014] text-[#D8D2D3] hover:border-[#ABA3A9] hover:text-[#EAE5E6]"
                 }`}
               >
@@ -141,7 +141,7 @@ export function BlogGrid() {
 
             <div className={post.thumbnail ? "md:col-span-8" : "md:col-span-12"}>
               <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-[#ABA3A9]">
-                <span className="text-[#B5122B]">{post.category}</span>
+                <span className="text-[#D8D2D3]">{post.category}</span>
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="h-3 w-3" aria-hidden="true" />
                   {post.publishedAt}
@@ -155,7 +155,7 @@ export function BlogGrid() {
               <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#EAE5E6]">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="transition-colors hover:text-[#B5122B]"
+                  className="transition-colors hover:text-[#EAE5E6]"
                 >
                   {post.title}
                 </Link>
@@ -167,7 +167,7 @@ export function BlogGrid() {
 
               <Link
                 href={`/blog/${post.slug}`}
-                className="mt-4 inline-flex items-center gap-2 font-mono text-xs font-medium text-[#B5122B] hover:text-[#EAE5E6]"
+                className="mt-4 inline-flex items-center gap-2 font-mono text-xs font-medium text-[#D8D2D3] hover:text-[#EAE5E6]"
               >
                 <span>Read Article</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -128,7 +128,7 @@ export function Contact() {
       {/* Left Direct Channels Table */}
       <div className="lg:col-span-5">
         <p className="font-mono text-xs text-[#ABA3A9]">
-          <span className="text-[#D32943]">$</span> cat ~/contact/direct.txt
+          <span className="text-[#D8D2D3]">$</span> cat ~/contact/direct.txt
         </p>
         <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-[#EAE5E6]">
           Direct Channels
@@ -144,7 +144,7 @@ export function Contact() {
             <dd>
               <a
                 href="mailto:pritamdebabrata@gmail.com"
-                className="inline-flex items-center gap-1.5 text-[#B5122B] transition-colors hover:text-[#EAE5E6] hover:underline"
+                className="inline-flex items-center gap-1.5 text-[#D8D2D3] transition-colors hover:text-[#EAE5E6] hover:underline"
               >
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>pritamdebabrata@gmail.com</span>
@@ -159,7 +159,7 @@ export function Contact() {
                 href="https://github.com/PritamHeree"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#EAE5E6] transition-colors hover:text-[#B5122B]"
+                className="inline-flex items-center gap-1.5 text-[#EAE5E6] transition-colors hover:text-[#EAE5E6]"
               >
                 <GitHubIcon className="h-3.5 w-3.5 text-[#ABA3A9]" />
                 <span>github.com/PritamHeree</span>
@@ -175,7 +175,7 @@ export function Contact() {
                 href="https://www.linkedin.com/in/debabrata-pritam/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#EAE5E6] transition-colors hover:text-[#B5122B]"
+                className="inline-flex items-center gap-1.5 text-[#EAE5E6] transition-colors hover:text-[#EAE5E6]"
               >
                 <LinkedInIcon className="h-3.5 w-3.5 text-[#ABA3A9]" />
                 <span>debabrata-pritam</span>
@@ -195,7 +195,7 @@ export function Contact() {
                     href={ig.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[#EAE5E6] transition-colors hover:text-[#B5122B]"
+                    className="inline-flex items-center gap-1.5 text-[#EAE5E6] transition-colors hover:text-[#EAE5E6]"
                   >
                     <InstagramIcon className="h-3.5 w-3.5 text-[#ABA3A9]" />
                     <span>{ig.handle}</span>
@@ -224,8 +224,8 @@ export function Contact() {
           className="editorial-surface p-6 sm:p-8"
         >
           <div className="mb-6 border-b border-[rgba(216,210,211,0.14)] pb-4">
-            <p className="font-mono text-xs text-[#B5122B]">
-              <span className="text-[#D32943]">&gt;_</span> Say hello
+            <p className="font-mono text-xs text-[#D8D2D3]">
+              <span className="text-[#D8D2D3]">&gt;_</span> Say hello
             </p>
             <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#EAE5E6]">
               Send a Message
@@ -250,10 +250,10 @@ export function Contact() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
                   aria-invalid={Boolean(errors.name)}
-                  className="mt-2 w-full rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] px-3.5 py-2.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9]/60 transition-colors focus:border-[#B5122B] focus:outline-none"
+                  className="mt-2 w-full rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] px-3.5 py-2.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9]/60 transition-colors focus:border-[#800E20] focus:outline-none"
                 />
                 {errors.name ? (
-                  <p className="mt-1.5 font-mono text-xs text-[#B5122B]">
+                  <p className="mt-1.5 font-mono text-xs text-[#D8D2D3]">
                     {errors.name}
                   </p>
                 ) : null}
@@ -275,10 +275,10 @@ export function Contact() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   aria-invalid={Boolean(errors.email)}
-                  className="mt-2 w-full rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] px-3.5 py-2.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9]/60 transition-colors focus:border-[#B5122B] focus:outline-none"
+                  className="mt-2 w-full rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] px-3.5 py-2.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9]/60 transition-colors focus:border-[#800E20] focus:outline-none"
                 />
                 {errors.email ? (
-                  <p className="mt-1.5 font-mono text-xs text-[#B5122B]">
+                  <p className="mt-1.5 font-mono text-xs text-[#D8D2D3]">
                     {errors.email}
                   </p>
                 ) : null}
@@ -301,10 +301,10 @@ export function Contact() {
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="Project collaboration, research, or hello"
                 aria-invalid={Boolean(errors.subject)}
-                className="mt-2 w-full rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] px-3.5 py-2.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9]/60 transition-colors focus:border-[#B5122B] focus:outline-none"
+                className="mt-2 w-full rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] px-3.5 py-2.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9]/60 transition-colors focus:border-[#800E20] focus:outline-none"
               />
               {errors.subject ? (
-                <p className="mt-1.5 font-mono text-xs text-[#B5122B]">
+                <p className="mt-1.5 font-mono text-xs text-[#D8D2D3]">
                   {errors.subject}
                 </p>
               ) : null}
@@ -326,10 +326,10 @@ export function Contact() {
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Share what you'd like to build or discuss..."
                 aria-invalid={Boolean(errors.message)}
-                className="mt-2 w-full rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] p-3.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9]/60 transition-colors focus:border-[#B5122B] focus:outline-none"
+                className="mt-2 w-full rounded-[2px] border border-[rgba(216,210,211,0.2)] bg-[#111014] p-3.5 text-sm text-[#EAE5E6] placeholder-[#ABA3A9]/60 transition-colors focus:border-[#800E20] focus:outline-none"
               />
               {errors.message ? (
-                <p className="mt-1.5 font-mono text-xs text-[#B5122B]">
+                <p className="mt-1.5 font-mono text-xs text-[#D8D2D3]">
                   {errors.message}
                 </p>
               ) : null}
@@ -342,7 +342,7 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={submitState.kind === "submitting"}
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#B5122B] px-7 py-3 font-mono text-xs font-semibold tracking-widest text-[#EAE5E6] uppercase transition-colors hover:bg-[#EAE5E6] hover:text-[#070709] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#800E20] px-7 py-3 font-mono text-xs font-semibold tracking-widest text-[#EAE5E6] uppercase transition-colors hover:bg-[#EAE5E6] hover:text-[#070709] disabled:opacity-60"
               >
                 <Send className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
@@ -372,11 +372,11 @@ export function Contact() {
         {submitState.kind === "mailto-fallback" ? (
           <div
             role="status"
-            className="mt-5 space-y-3 border border-dashed border-[rgba(181,18,43,0.5)] bg-[rgba(181,18,43,0.08)] p-4 text-sm text-[#EAE5E6]"
+            className="mt-5 space-y-3 border border-dashed border-[rgba(128,14,32,0.5)] bg-[rgba(128,14,32,0.08)] p-4 text-sm text-[#EAE5E6]"
           >
             <div className="flex items-start gap-3">
               <AlertCircle
-                className="mt-0.5 h-5 w-5 shrink-0 text-[#B5122B]"
+                className="mt-0.5 h-5 w-5 shrink-0 text-[#D8D2D3]"
                 aria-hidden="true"
               />
               <p className="leading-relaxed text-[#D8D2D3]">
@@ -386,7 +386,7 @@ export function Contact() {
             <div>
               <a
                 href={submitState.mailtoUrl}
-                className="inline-flex items-center gap-2 rounded-[2px] border border-[#B5122B] bg-[#211116] px-4 py-2 font-mono text-xs font-medium text-[#B5122B] transition-colors hover:bg-[#B5122B] hover:text-[#EAE5E6]"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-[#800E20] bg-[#211116] px-4 py-2 font-mono text-xs font-medium text-[#D8D2D3] transition-colors hover:bg-[#800E20] hover:text-[#EAE5E6]"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Open Pre-filled Email to pritamdebabrata@gmail.com</span>
@@ -398,7 +398,7 @@ export function Contact() {
         {submitState.kind === "error" ? (
           <div
             role="alert"
-            className="mt-5 flex items-start gap-3 border border-[rgba(181,18,43,0.5)] bg-[#211116] p-4 text-sm text-[#B5122B]"
+            className="mt-5 flex items-start gap-3 border border-[rgba(128,14,32,0.5)] bg-[#211116] p-4 text-sm text-[#D8D2D3]"
           >
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <p>{submitState.message}</p>

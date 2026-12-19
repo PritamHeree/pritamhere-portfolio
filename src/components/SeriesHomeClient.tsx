@@ -116,11 +116,11 @@ export function SeriesHomeClient() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/85 via-transparent to-transparent"
                 />
-                <span className="absolute bottom-2.5 left-3 font-mono text-[10px] tracking-[0.18em] text-[#B5122B] uppercase">
+                <span className="absolute bottom-2.5 left-3 font-mono text-[10px] tracking-[0.18em] text-[#D8D2D3] uppercase">
                   CALM IN CHAOS // SANCTUARY MOTIF
                 </span>
               </div>
-              <p className="font-mono text-[11px] tracking-[0.18em] text-[#B5122B] uppercase">
+              <p className="font-mono text-[11px] tracking-[0.18em] text-[#D8D2D3] uppercase">
                 The Pilot · Overview
               </p>
               <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#EAE5E6] sm:text-3xl">
@@ -134,14 +134,14 @@ export function SeriesHomeClient() {
               <div className="flex flex-wrap gap-6 font-mono text-xs">
                 <Link
                   href="/about"
-                  className="group/slot inline-flex items-center gap-2 text-[#B5122B] hover:text-[#EAE5E6]"
+                  className="group/slot inline-flex items-center gap-2 text-[#D8D2D3] hover:text-[#EAE5E6]"
                 >
                   <SlotText>Full Biography &amp; Education</SlotText>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/experience"
-                  className="group/slot inline-flex items-center gap-2 text-[#ABA3A9] hover:text-[#B5122B]"
+                  className="group/slot inline-flex items-center gap-2 text-[#ABA3A9] hover:text-[#EAE5E6]"
                 >
                   <SlotText>Verified Experience</SlotText>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -157,8 +157,8 @@ export function SeriesHomeClient() {
         <div className="mx-auto max-w-6xl border-y border-dashed border-[rgba(216,210,211,0.18)] px-5 py-12 sm:px-8 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="mb-2 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#B5122B] uppercase">
-                <span className="h-px w-8 bg-[#B5122B]" aria-hidden="true" />
+              <p className="mb-2 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#D8D2D3] uppercase">
+                <span className="h-px w-8 bg-[#800E20]" aria-hidden="true" />
                 <span>Research Agenda · {researchStudies.length} Active Studies</span>
               </p>
               <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#EAE5E6] sm:text-4xl">
@@ -168,7 +168,7 @@ export function SeriesHomeClient() {
 
             <Link
               href="/research"
-              className="group/slot inline-flex items-center gap-2 font-mono text-xs tracking-wider text-[#B5122B] uppercase hover:text-[#EAE5E6]"
+              className="group/slot inline-flex items-center gap-2 font-mono text-xs tracking-wider text-[#D8D2D3] uppercase hover:text-[#EAE5E6]"
             >
               <SlotText>Explore Interactive Graph</SlotText>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -181,7 +181,7 @@ export function SeriesHomeClient() {
                 key={study.id}
                 href="/research"
                 data-cursor="view"
-                className="group overflow-hidden border border-[rgba(216,210,211,0.18)] bg-[#111014] transition-colors hover:border-[#B5122B]"
+                className="group overflow-hidden border border-[rgba(216,210,211,0.18)] bg-[#111014] transition-colors hover:border-[#800E20]"
               >
                 {study.coverImage ? (
                   <div className="relative h-44 w-full overflow-hidden border-b border-[rgba(216,210,211,0.14)] bg-[#070709]">
@@ -196,13 +196,13 @@ export function SeriesHomeClient() {
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111014] via-transparent to-transparent"
                     />
-                    <span className="absolute bottom-2.5 left-4 font-mono text-[10px] tracking-[0.2em] text-[#B5122B] uppercase">
+                    <span className="absolute bottom-2.5 left-4 font-mono text-[10px] tracking-[0.2em] text-[#D8D2D3] uppercase">
                       {study.domain}
                     </span>
                   </div>
                 ) : null}
                 <div className="p-5">
-                  <h3 className="font-[family-name:var(--font-display)] text-lg font-medium text-[#EAE5E6] transition-colors group-hover:text-[#B5122B]">
+                  <h3 className="font-[family-name:var(--font-display)] text-lg font-medium text-[#EAE5E6] transition-colors group-hover:text-[#EAE5E6]">
                     {study.title}
                   </h3>
                   <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#D8D2D3]">
@@ -219,9 +219,9 @@ export function SeriesHomeClient() {
                 key={interest.id}
                 href="/research"
                 data-cursor="view"
-                className="border border-[rgba(216,210,211,0.16)] bg-[#111014]/90 p-5 transition-colors hover:border-[#B5122B] hover:bg-[#211116]"
+                className="border border-[rgba(216,210,211,0.16)] bg-[#111014]/90 p-5 transition-colors hover:border-[#800E20] hover:bg-[#211116]"
               >
-                <span className="font-mono text-[10px] tracking-wider text-[#B5122B] uppercase">
+                <span className="font-mono text-[10px] tracking-wider text-[#D8D2D3] uppercase">
                   {interest.stage}
                 </span>
                 <h3 className="mt-1.5 font-[family-name:var(--font-display)] text-base font-medium text-[#EAE5E6]">

@@ -56,7 +56,7 @@ function BrowserChrome({
         }`}
       >
         <div className="flex min-w-0 items-center gap-1">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B5122B]/85" />
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#800E20]/85" />
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ABA3A9]/80" />
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D8D2D3]/80" />
           <span className="ml-1.5 truncate opacity-85">{url}</span>
@@ -64,7 +64,7 @@ function BrowserChrome({
         <span
           className={`shrink-0 rounded-[2px] border px-1.5 py-0.5 text-[7px] font-semibold tracking-wider uppercase ${
             dark
-              ? "border-[#B5122B]/45 bg-[#070709] text-[#D32943]"
+              ? "border-[#800E20]/45 bg-[#070709] text-[#D8D2D3]"
               : "border-[#0055A5]/25 bg-white text-[#0055A5]"
           }`}
         >
@@ -294,7 +294,7 @@ function SchoolProPreview({ compact }: { compact: boolean }) {
   const modules = [
     { label: "Algebra Sets", pct: "w-4/5", color: "#800E20" },
     { label: "Physics Motion", pct: "w-3/5", color: "#ABA3A9" },
-    { label: "English Essay", pct: "w-11/12", color: "#B5122B" },
+    { label: "English Essay", pct: "w-11/12", color: "#800E20" },
   ];
   return (
     <BrowserChrome url="schoolpro.app/study" badge="Repo UI Preview" dark>
@@ -304,11 +304,11 @@ function SchoolProPreview({ compact }: { compact: boolean }) {
             <div className="text-[11px] font-bold tracking-tight text-[#EAE5E6]">
               SchoolPro
             </div>
-            <div className="font-mono text-[6.5px] text-[#D32943]">
+            <div className="font-mono text-[6.5px] text-[#D8D2D3]">
               Adaptive Practice Workspace
             </div>
           </div>
-          <span className="rounded border border-[#800E20]/50 bg-[#800E20]/15 px-1.5 py-0.5 font-mono text-[6.2px] text-[#D32943]">
+          <span className="rounded border border-[#800E20]/50 bg-[#800E20]/15 px-1.5 py-0.5 font-mono text-[6.2px] text-[#D8D2D3]">
             FOCUS MODE
           </span>
         </div>
@@ -316,7 +316,7 @@ function SchoolProPreview({ compact }: { compact: boolean }) {
         <div className="my-2 grid grid-cols-2 gap-2">
           <div className="rounded border border-white/10 bg-[#211116] p-2">
             <div className="font-mono text-[6px] text-[#ABA3A9]">DAILY CADENCE</div>
-            <div className="mt-1 text-[10px] font-semibold text-[#B5122B]">
+            <div className="mt-1 text-[10px] font-semibold text-[#D8D2D3]">
               Adaptive Drill
             </div>
             <div className="mt-1 flex gap-1">
@@ -353,7 +353,7 @@ function SchoolProPreview({ compact }: { compact: boolean }) {
 
         <div className="flex items-center justify-between rounded border border-white/10 bg-[#111014] px-2 py-1.5 font-mono text-[6.5px] text-[#ABA3A9]">
           <span>Personalized practice queues</span>
-          <span className="text-[#B5122B]">Resume Session →</span>
+          <span className="text-[#D8D2D3]">Resume Session →</span>
         </div>
       </div>
     </BrowserChrome>
@@ -366,7 +366,7 @@ function InsurancePreview({ compact }: { compact: boolean }) {
       <div className="flex h-full flex-col justify-between p-3 font-mono text-[#EAE5E6]">
         <div className="flex items-center justify-between border-b border-white/10 pb-1.5 text-[7px]">
           <span className="text-[#ABA3A9]">In [4]: model.fit(X_train, y_train)</span>
-          <span className="text-[#D32943]">insurance.csv</span>
+          <span className="text-[#D8D2D3]">insurance.csv</span>
         </div>
 
         <div className="my-1.5 grid flex-1 grid-cols-12 gap-2">
@@ -379,7 +379,7 @@ function InsurancePreview({ compact }: { compact: boolean }) {
               <line x1="12" y1="8" x2="12" y2="66" stroke="#4A3A42" strokeWidth="1" />
               <path
                 d="M16 62 L166 14"
-                stroke="#B5122B"
+                stroke="#800E20"
                 strokeWidth="1.2"
                 strokeDasharray="3 3"
               />
@@ -410,7 +410,7 @@ function InsurancePreview({ compact }: { compact: boolean }) {
                   className="flex justify-between border-b border-white/5 pb-0.5 text-[#D8D2D3]"
                 >
                   <span>{col}</span>
-                  <span className="text-[#B5122B]">attr</span>
+                  <span className="text-[#D8D2D3]">attr</span>
                 </div>
               ))}
             </div>
@@ -463,8 +463,8 @@ function RentRooftopPreview({ compact }: { compact: boolean }) {
               <span
                 className={`rounded-full px-1.5 py-0.5 font-mono text-[5.8px] font-bold ${
                   item.tag === "Open"
-                    ? "bg-[#800E20]/25 text-[#D32943]"
-                    : "bg-[#B5122B]/20 text-[#B5122B]"
+                    ? "bg-[#800E20]/25 text-[#D8D2D3]"
+                    : "bg-[#800E20]/20 text-[#D8D2D3]"
                 }`}
               >
                 {item.tag}
@@ -507,8 +507,8 @@ function GoldenHourPreview({ compact }: { compact: boolean }) {
           <circle cx="320" cy="145" r="150" fill="url(#gh-prev-sun)" />
           <circle cx="320" cy="145" r="38" fill="#D32943" />
           <path d="M0 185 Q180 165 340 182 T640 176 L640 300 L0 300 Z" fill="#070709" />
-          <ellipse cx="320" cy="198" rx="125" ry="5" fill="#B5122B" fillOpacity="0.45" />
-          <ellipse cx="320" cy="214" rx="82" ry="4" fill="#B5122B" fillOpacity="0.3" />
+          <ellipse cx="320" cy="198" rx="125" ry="5" fill="#800E20" fillOpacity="0.45" />
+          <ellipse cx="320" cy="214" rx="82" ry="4" fill="#800E20" fillOpacity="0.3" />
           <path d="M40 226 Q200 218 340 228 T610 224" stroke="#ABA3A9" strokeOpacity="0.5" />
         </svg>
 
@@ -517,14 +517,14 @@ function GoldenHourPreview({ compact }: { compact: boolean }) {
         </div>
 
         <div className="relative z-10 m-2.5 flex items-center gap-2 rounded border border-white/15 bg-[#070709]/85 px-2.5 py-1.5 backdrop-blur-sm">
-          <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#B5122B] text-[6px] font-bold text-[#EAE5E6]">
+          <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#800E20] text-[6px] font-bold text-[#EAE5E6]">
             ▶
           </span>
           <div className="flex flex-1 items-center gap-0.5">
             {[28, 52, 74, 42, 88, 60, 38, 70, 56, 30, 64, 48, 82, 40].map((h, i) => (
               <span
                 key={i}
-                className="flex-1 rounded-full bg-[#B5122B]/75"
+                className="flex-1 rounded-full bg-[#800E20]/75"
                 style={{ height: `${Math.max(4, h * 0.16)}px` }}
               />
             ))}
@@ -545,7 +545,7 @@ function DsaPreview({ compact }: { compact: boolean }) {
           <div className="text-[#D8D2D3]">
             <div>
               <span className="text-[#ABA3A9]">function</span>{" "}
-              <span className="text-[#B5122B]">traverse</span>(node) {"{"}
+              <span className="text-[#D8D2D3]">traverse</span>(node) {"{"}
             </div>
             <div className="pl-2">
               <span className="text-[#ABA3A9]">if</span> (!node) return;
@@ -553,11 +553,11 @@ function DsaPreview({ compact }: { compact: boolean }) {
             {!compact ? (
               <div className="pl-2">traverse(node.left);</div>
             ) : null}
-            <div className="pl-2 text-[#D32943]">visit(node.val);</div>
+            <div className="pl-2 text-[#D8D2D3]">visit(node.val);</div>
             <div className="pl-2">traverse(node.right);</div>
             <div>{"}"}</div>
           </div>
-          <div className="text-[5.8px] text-[#800E20]">0 external dependencies</div>
+          <div className="text-[5.8px] text-[#D8D2D3]">0 external dependencies</div>
         </div>
 
         <div className="col-span-6 flex items-center justify-center rounded border border-white/10 bg-[#111014] p-1">
@@ -569,7 +569,7 @@ function DsaPreview({ compact }: { compact: boolean }) {
             <line x1="104" y1="52" x2="86" y2="82" stroke="#800E20" strokeWidth="1.2" />
             <line x1="104" y1="52" x2="122" y2="82" stroke="#800E20" strokeWidth="1.2" />
             {[
-              [70, 20, "8", "#B5122B"],
+              [70, 20, "8", "#800E20"],
               [36, 52, "4", "#ABA3A9"],
               [104, 52, "12", "#ABA3A9"],
               [18, 82, "2", "#800E20"],

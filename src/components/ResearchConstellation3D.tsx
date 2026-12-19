@@ -52,15 +52,15 @@ export function ResearchConstellationFallback({
                 cx={n.x}
                 cy={n.y}
                 r={isActive ? 16 : 11}
-                fill={isActive ? "rgba(181,18,43,0.16)" : "rgba(171,163,169,0.12)"}
-                stroke={isActive ? "#B5122B" : "#ABA3A9"}
+                fill={isActive ? "rgba(128,14,32,0.16)" : "rgba(171,163,169,0.12)"}
+                stroke={isActive ? "#800E20" : "#ABA3A9"}
                 strokeWidth="1.2"
               />
               <text
                 x={n.x}
                 y={n.y + 3}
                 textAnchor="middle"
-                fill={isActive ? "#B5122B" : "#D8D2D3"}
+                fill={isActive ? "#EAE5E6" : "#D8D2D3"}
                 fontSize="8"
                 fontFamily="ui-monospace, monospace"
               >

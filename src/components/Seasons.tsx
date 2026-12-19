@@ -21,8 +21,8 @@ export function Seasons() {
     <div className="py-10">
       <div className="mx-auto mb-8 flex max-w-6xl flex-wrap items-end justify-between gap-4 px-5 sm:px-8 lg:px-10">
         <div>
-          <p className="mb-2 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#B5122B] uppercase">
-            <span className="h-px w-8 bg-[#B5122B]" aria-hidden="true" />
+          <p className="mb-2 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#D8D2D3] uppercase">
+            <span className="h-px w-8 bg-[#800E20]" aria-hidden="true" />
             <span>{seriesSeasons.length} Seasons</span>
           </p>
           <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#EAE5E6] sm:text-4xl">
@@ -59,7 +59,7 @@ export function Seasons() {
             {i === active ? (
               <motion.span
                 layoutId="season-pill"
-                className="absolute inset-0 rounded-full bg-[#B5122B]"
+                className="absolute inset-0 rounded-full bg-[#800E20]"
                 transition={{ duration: 0.35, ease: EASE }}
               />
             ) : null}
@@ -112,7 +112,7 @@ export function Seasons() {
                     className="w-[78vw] shrink-0 snap-start sm:w-[46vw] md:w-[36vw] lg:w-[320px]"
                   >
                     <Tilt3D maxTilt={5} className="h-full">
-                      <article className="group flex h-full flex-col overflow-hidden border border-[rgba(216,210,211,0.18)] bg-[#111014] transition-colors hover:border-[#B5122B]">
+                      <article className="group flex h-full flex-col overflow-hidden border border-[rgba(216,210,211,0.18)] bg-[#111014] transition-colors hover:border-[#800E20]">
                         <div className="relative aspect-video overflow-hidden">
                           <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
                             <PosterBackdrop
@@ -128,7 +128,7 @@ export function Seasons() {
 
                           <div className="relative z-10 flex h-full flex-col justify-between p-4">
                             <div className="flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.18em]">
-                              <span className="bg-[#070709]/80 px-2 py-0.5 text-[#B5122B]">
+                              <span className="bg-[#070709]/80 px-2 py-0.5 text-[#D8D2D3]">
                                 {sCode}
                               </span>
                               <span className="text-[#EAE5E6]/85">
@@ -144,7 +144,7 @@ export function Seasons() {
 
                         <div className="flex flex-1 flex-col justify-between p-5">
                           <div>
-                            <p className="font-mono text-[11px] font-medium text-[#B5122B]">
+                            <p className="font-mono text-[11px] font-medium text-[#D8D2D3]">
                               {ep.runtime}
                             </p>
                             <p className="mt-2.5 text-sm leading-relaxed text-[#D8D2D3]">

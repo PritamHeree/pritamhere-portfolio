@@ -8,7 +8,7 @@ export function SeriesMark({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <KakashiMotif className="h-5 w-5" />
-      <span className="font-mono text-[10px] font-semibold tracking-[0.32em] text-[#B5122B] uppercase">
+      <span className="font-mono text-[10px] font-semibold tracking-[0.32em] text-[#D8D2D3] uppercase">
         CALM · SERIES
       </span>
     </span>

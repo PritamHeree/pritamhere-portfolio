@@ -22,7 +22,7 @@ export function KakashiMotif({ className = "h-12 w-12" }: { className?: string }
         cx="32"
         cy="32"
         r="19"
-        stroke="#B5122B"
+        stroke="#800E20"
         strokeOpacity="0.82"
         strokeWidth="1.4"
       />
@@ -32,7 +32,7 @@ export function KakashiMotif({ className = "h-12 w-12" }: { className?: string }
           key={deg}
           d="M32 16 C38 21, 39 29, 32 32 C29 27, 29 21, 32 16 Z"
           fill="#211116"
-          stroke="#D32943"
+          stroke="#800E20"
           strokeWidth="1"
           transform={`rotate(${deg} 32 32)`}
         />

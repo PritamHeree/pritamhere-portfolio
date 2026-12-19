@@ -46,7 +46,7 @@ export function ScrollRingButton() {
         })
       }
       aria-label="Scroll back to top"
-      className={`fixed right-5 bottom-5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#111014]/90 text-[#EAE5E6] shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 hover:text-[#B5122B] sm:right-7 sm:bottom-7 ${
+      className={`fixed right-5 bottom-5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#111014]/90 text-[#EAE5E6] shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 hover:text-[#EAE5E6] sm:right-7 sm:bottom-7 ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0"
@@ -70,7 +70,7 @@ export function ScrollRingButton() {
           cy="22"
           r={RADIUS}
           fill="none"
-          stroke="#B5122B"
+          stroke="#800E20"
           strokeWidth="1.75"
           strokeLinecap="round"
           strokeDasharray={CIRCUMFERENCE}

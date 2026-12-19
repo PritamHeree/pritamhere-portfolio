@@ -20,7 +20,7 @@ export function ResumeSection({ onOpenModal }: { onOpenModal: () => void }) {
         <div className="editorial-surface p-7 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs tracking-[0.2em] text-[#B5122B] uppercase">
+              <p className="font-mono text-xs tracking-[0.2em] text-[#D8D2D3] uppercase">
                 FINALE DOSSIER // CURRICULUM VITAE
               </p>
               <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#EAE5E6] sm:text-3xl">
@@ -48,7 +48,7 @@ export function ResumeSection({ onOpenModal }: { onOpenModal: () => void }) {
                 type="button"
                 onClick={onOpenModal}
                 data-cursor="view"
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#B5122B] px-5 py-3 font-mono text-xs font-semibold tracking-wider text-[#EAE5E6] uppercase transition hover:bg-[#EAE5E6] hover:text-[#070709]"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#800E20] px-5 py-3 font-mono text-xs font-semibold tracking-wider text-[#EAE5E6] uppercase transition hover:bg-[#EAE5E6] hover:text-[#070709]"
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 <span>Inspect Dossier</span>
@@ -57,7 +57,7 @@ export function ResumeSection({ onOpenModal }: { onOpenModal: () => void }) {
               <a
                 href={profile.resume.href}
                 download={profile.resume.filename}
-                className="inline-flex items-center gap-2 rounded-[2px] border border-[rgba(216,210,211,0.3)] bg-[#070709] px-5 py-3 font-mono text-xs font-medium tracking-wider text-[#EAE5E6] uppercase transition hover:border-[#B5122B] hover:text-[#B5122B]"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-[rgba(216,210,211,0.3)] bg-[#070709] px-5 py-3 font-mono text-xs font-medium tracking-wider text-[#EAE5E6] uppercase transition hover:border-[#800E20] hover:text-[#EAE5E6]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download PDF</span>
@@ -115,7 +115,7 @@ export function ResumeModal({ onClose }: { onClose: () => void }) {
               href={profile.resume.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 border border-[rgba(216,210,211,0.22)] px-3 py-1.5 font-mono text-[11px] text-[#D8D2D3] hover:border-[#B5122B] hover:text-[#B5122B]"
+              className="inline-flex items-center gap-1 border border-[rgba(216,210,211,0.22)] px-3 py-1.5 font-mono text-[11px] text-[#D8D2D3] hover:border-[#800E20] hover:text-[#EAE5E6]"
             >
               <span>Open PDF</span>
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function ResumeModal({ onClose }: { onClose: () => void }) {
             <a
               href={profile.resume.href}
               download={profile.resume.filename}
-              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#B5122B] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#EAE5E6] uppercase hover:bg-[#EAE5E6] hover:text-[#070709]"
+              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#800E20] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#EAE5E6] uppercase hover:bg-[#EAE5E6] hover:text-[#070709]"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Download</span>

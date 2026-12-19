@@ -128,7 +128,7 @@ export default function RootLayout({
           <SmoothScrollProvider>
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:rounded-[2px] focus:bg-[#B5122B] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#EAE5E6]"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:rounded-[2px] focus:bg-[#800E20] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#EAE5E6]"
             >
               Skip to main content
             </a>

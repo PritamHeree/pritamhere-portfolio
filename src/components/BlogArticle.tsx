@@ -14,9 +14,9 @@ export function BlogArticle({ post }: { post: BlogPost }) {
         <span>Back to ~/blog</span>
       </Link>
 
-      <header className="border-b border-[rgba(181,18,43,0.14)] pb-8">
+      <header className="border-b border-[rgba(128,14,32,0.14)] pb-8">
         <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#ABA3A9]">
-          <span className="rounded-[2px] border border-[rgba(181,18,43,0.35)] bg-[rgba(181,18,43,0.08)] px-3 py-0.5 text-[#EAE5E6]">
+          <span className="rounded-[2px] border border-[rgba(128,14,32,0.35)] bg-[rgba(128,14,32,0.08)] px-3 py-0.5 text-[#EAE5E6]">
             {post.category}
           </span>
           <span className="inline-flex items-center gap-1">
@@ -41,7 +41,7 @@ export function BlogArticle({ post }: { post: BlogPost }) {
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-[2px] border border-[rgba(181,18,43,0.14)] bg-[#111014] px-2.5 py-0.5 font-mono text-xs text-[#D8D2D3]"
+                className="rounded-[2px] border border-[rgba(128,14,32,0.14)] bg-[#111014] px-2.5 py-0.5 font-mono text-xs text-[#D8D2D3]"
               >
                 #{tag}
               </span>
@@ -51,7 +51,7 @@ export function BlogArticle({ post }: { post: BlogPost }) {
       </header>
 
       {post.thumbnail ? (
-        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[2px] border border-[rgba(181,18,43,0.14)]">
+        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[2px] border border-[rgba(128,14,32,0.14)]">
           <Image
             src={post.thumbnail}
             alt={post.title}

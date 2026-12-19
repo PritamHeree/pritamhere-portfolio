@@ -73,7 +73,7 @@ export function CustomCursor() {
         animate={{
           scale: badge ? 1.9 : isAction ? 1.5 : 1,
           borderColor: isAction
-            ? "rgba(181,18,43, 0.85)"
+            ? "rgba(128,14,32, 0.85)"
             : "rgba(171,163,169, 0.45)",
           backgroundColor: badge ? "rgba(17,16,20, 0.9)" : "rgba(0,0,0,0)",
         }}
@@ -81,7 +81,7 @@ export function CustomCursor() {
         className="-mt-4 -ml-4 flex h-8 w-8 items-center justify-center rounded-full border"
       >
         {badge ? (
-          <span className="font-mono text-[6px] font-bold tracking-wider text-[#B5122B]">
+          <span className="font-mono text-[6px] font-bold tracking-wider text-[#D8D2D3]">
             {badge}
           </span>
         ) : null}
@@ -92,7 +92,7 @@ export function CustomCursor() {
           style={{ x: rawX, y: rawY }}
           animate={{ scale: isAction ? 0.6 : 1 }}
           transition={{ duration: 0.12 }}
-          className="-mt-1 -ml-1 h-2 w-2 rounded-full bg-[#B5122B]/85"
+          className="-mt-1 -ml-1 h-2 w-2 rounded-full bg-[#800E20]/85"
         />
       ) : null}
     </div>

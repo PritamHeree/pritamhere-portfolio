@@ -38,7 +38,7 @@ export function Tilt3D({
   const smoothRotateX = useSpring(rotateX, { stiffness: 220, damping: 24 });
   const smoothRotateY = useSpring(rotateY, { stiffness: 220, damping: 24 });
 
-  const sheenBackground = useMotionTemplate`radial-gradient(380px circle at ${glowX}% ${glowY}%, rgba(181,18,43, 0.14), transparent 70%)`;
+  const sheenBackground = useMotionTemplate`radial-gradient(380px circle at ${glowX}% ${glowY}%, rgba(128,14,32, 0.14), transparent 70%)`;
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     if (prefersReducedMotion || !ref.current) return;

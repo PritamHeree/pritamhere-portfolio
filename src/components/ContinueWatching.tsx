@@ -84,7 +84,7 @@ export function ContinueWatching({ order }: { order: SectionId[] }) {
                 }}
                 transition={{ duration: 0.38, ease: EASE }}
               >
-                <div className="relative h-full w-full overflow-hidden border border-[rgba(216,210,211,0.18)] transition duration-300 group-hover:border-[#B5122B]">
+                <div className="relative h-full w-full overflow-hidden border border-[rgba(216,210,211,0.18)] transition duration-300 group-hover:border-[#800E20]">
                   <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
                     <PosterBackdrop
                       palette={meta.palette}
@@ -97,7 +97,7 @@ export function ContinueWatching({ order }: { order: SectionId[] }) {
                   </div>
 
                   <div className="relative z-10 flex h-full flex-col justify-end p-3.5">
-                    <span className="font-mono text-[9.5px] font-bold tracking-[0.22em] text-[#B5122B] uppercase">
+                    <span className="font-mono text-[9.5px] font-bold tracking-[0.22em] text-[#D8D2D3] uppercase">
                       Episode {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="mt-0.5 font-cinema text-2xl leading-none tracking-wide text-[#EAE5E6] transition-transform duration-300 group-hover:-translate-y-0.5">
@@ -108,7 +108,7 @@ export function ContinueWatching({ order }: { order: SectionId[] }) {
                     </span>
                   </div>
 
-                  <span className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/35 bg-[#070709]/75 text-[10px] text-[#EAE5E6] transition group-hover:border-[#B5122B] group-hover:bg-[#B5122B] group-hover:text-[#EAE5E6]">
+                  <span className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/35 bg-[#070709]/75 text-[10px] text-[#EAE5E6] transition group-hover:border-[#800E20] group-hover:bg-[#800E20] group-hover:text-[#EAE5E6]">
                     ▶
                   </span>
                 </div>
@@ -116,7 +116,7 @@ export function ContinueWatching({ order }: { order: SectionId[] }) {
                 {/* Live Watch Progress Track */}
                 <div className="mt-2 h-[3px] w-full overflow-hidden bg-white/15">
                   <motion.div
-                    className="h-full origin-left bg-[#B5122B]"
+                    className="h-full origin-left bg-[#800E20]"
                     animate={{ scaleX: Math.max(0.06, ratio) }}
                     transition={{ duration: 0.45 }}
                   />

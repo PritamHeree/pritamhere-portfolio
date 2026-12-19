@@ -73,7 +73,7 @@ export function SpotlightCard({
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: coords.active ? 1 : 0,
-          background: `radial-gradient(340px circle at ${coords.x}px ${coords.y}px, rgba(181,18,43, 0.075), rgba(171,163,169, 0.04) 48%, transparent 75%)`,
+          background: `radial-gradient(340px circle at ${coords.x}px ${coords.y}px, rgba(128,14,32, 0.075), rgba(171,163,169, 0.04) 48%, transparent 75%)`,
         }}
       />
       <div className="relative z-10 h-full min-w-0">{children}</div>
@@ -117,11 +117,11 @@ export function CommandHeader({
     <header className="mb-12 border-b border-[rgba(216,210,211,0.16)] pb-8">
       <div className="mb-4 flex items-center gap-3 font-mono text-xs text-[#ABA3A9]">
         {index ? (
-          <span className="text-[#B5122B]">{index}</span>
+          <span className="text-[#D8D2D3]">{index}</span>
         ) : null}
         {index ? <span className="text-[#ABA3A9]/45">/</span> : null}
         <span>
-          <span className="text-[#D32943]">&gt;_</span> {command}
+          <span className="text-[#D8D2D3]">&gt;_</span> {command}
         </span>
       </div>
       <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#EAE5E6] sm:text-5xl">

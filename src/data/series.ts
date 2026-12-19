@@ -43,7 +43,7 @@ export const viewerProfiles: ViewerProfile[] = [
     id: "recruiter",
     name: "Recruiter",
     blurb: "Builds, resume dossier & skills first",
-    color: "#B5122B",
+    color: "#800E20",
     glyph: "CV",
     imageSrc: "/images/personas/persona-recruiter.jpg",
     order: [
@@ -111,7 +111,7 @@ export const sectionMeta: Record<
       bg1: "#070709",
       bg2: "#211116",
       bg3: "#111014",
-      accent: "#B5122B",
+      accent: "#800E20",
     },
   },
   about: {
@@ -144,7 +144,7 @@ export const sectionMeta: Record<
       bg1: "#111014",
       bg2: "#211116",
       bg3: "#070709",
-      accent: "#B5122B",
+      accent: "#800E20",
     },
   },
   skills: {
@@ -177,7 +177,7 @@ export const sectionMeta: Record<
       bg1: "#111014",
       bg2: "#211116",
       bg3: "#070709",
-      accent: "#B5122B",
+      accent: "#800E20",
     },
   },
 };
@@ -192,7 +192,7 @@ export const projectPosterPalettes: Record<
       bg1: "#070709",
       bg2: "#211116",
       bg3: "#070709",
-      accent: "#B5122B",
+      accent: "#800E20",
     },
   },
   "khudalagse-food-ordering": {
@@ -201,7 +201,7 @@ export const projectPosterPalettes: Record<
       bg1: "#111014",
       bg2: "#211116",
       bg3: "#121518",
-      accent: "#B5122B",
+      accent: "#800E20",
     },
   },
   schoolpro: {
@@ -237,7 +237,7 @@ export const projectPosterPalettes: Record<
       bg1: "#111014",
       bg2: "#211116",
       bg3: "#121417",
-      accent: "#B5122B",
+      accent: "#800E20",
     },
   },
   "dsa-assistant": {

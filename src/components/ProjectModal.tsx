@@ -69,7 +69,7 @@ export function ProjectModal({
               onClick={onClose}
               aria-label="Close project overlay"
               data-cursor="close"
-              className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#070709]/90 text-[#EAE5E6] transition hover:border-[#B5122B] hover:text-[#B5122B]"
+              className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#070709]/90 text-[#EAE5E6] transition hover:border-[#800E20] hover:text-[#EAE5E6]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -93,7 +93,7 @@ export function ProjectModal({
 
             <div className="relative z-10 flex flex-col justify-end bg-[#111014] px-6 py-5 sm:px-8 sm:py-6">
               <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-                <span className="border border-[rgba(181,18,43,0.45)] bg-[#070709]/85 px-2.5 py-0.5 text-[#B5122B]">
+                <span className="border border-[rgba(128,14,32,0.45)] bg-[#070709]/85 px-2.5 py-0.5 text-[#D8D2D3]">
                   {meta.genre}
                 </span>
                 <span className="text-[#D8D2D3]">
@@ -122,7 +122,7 @@ export function ProjectModal({
               <Link
                 href={`/projects/${project.slug}`}
                 onClick={onClose}
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#B5122B] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#EAE5E6] uppercase hover:bg-[#EAE5E6] hover:text-[#070709]"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#800E20] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#EAE5E6] uppercase hover:bg-[#EAE5E6] hover:text-[#070709]"
               >
                 <span>Open Full Case Study</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -132,7 +132,7 @@ export function ProjectModal({
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-[2px] border border-[rgba(216,210,211,0.28)] px-4 py-2.5 font-mono text-xs text-[#EAE5E6] uppercase hover:border-[#B5122B] hover:text-[#B5122B]"
+                  className="inline-flex items-center gap-2 rounded-[2px] border border-[rgba(216,210,211,0.28)] px-4 py-2.5 font-mono text-xs text-[#EAE5E6] uppercase hover:border-[#800E20] hover:text-[#EAE5E6]"
                 >
                   <GitHubIcon className="h-3.5 w-3.5" />
                   <span>GitHub</span>
@@ -143,7 +143,7 @@ export function ProjectModal({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-[rgba(216,210,211,0.22)] px-4 py-2.5 font-mono text-xs text-[#D8D2D3] hover:border-[#B5122B] hover:text-[#B5122B]"
+                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-[rgba(216,210,211,0.22)] px-4 py-2.5 font-mono text-xs text-[#D8D2D3] hover:border-[#800E20] hover:text-[#EAE5E6]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
@@ -156,9 +156,9 @@ export function ProjectModal({
             </div>
 
             {project.isPendingRelease ? (
-              <div className="flex items-start gap-3 border border-dashed border-[rgba(181,18,43,0.4)] bg-[rgba(181,18,43,0.05)] p-4 font-mono text-xs text-[#D8D2D3]">
+              <div className="flex items-start gap-3 border border-dashed border-[rgba(128,14,32,0.4)] bg-[rgba(128,14,32,0.05)] p-4 font-mono text-xs text-[#D8D2D3]">
                 <Info
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#B5122B]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#D8D2D3]"
                   aria-hidden="true"
                 />
                 <p className="leading-relaxed">
@@ -177,7 +177,7 @@ export function ProjectModal({
             {/* Problem, Stack & Contributions */}
             <div className="grid gap-8 lg:grid-cols-12">
               <div className="space-y-4 lg:col-span-7">
-                <h3 className="font-mono text-xs tracking-wider text-[#B5122B] uppercase">
+                <h3 className="font-mono text-xs tracking-wider text-[#D8D2D3] uppercase">
                   Problem &amp; Contribution
                 </h3>
                 <p className="text-sm leading-relaxed text-[#D8D2D3]">
@@ -186,7 +186,7 @@ export function ProjectModal({
                 <ul className="space-y-2 text-sm text-[#EAE5E6]">
                   {project.implementation.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#B5122B]" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#800E20]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -238,13 +238,13 @@ export function ProjectModal({
                     type="button"
                     data-cursor="view"
                     onClick={() => onSwitch(p)}
-                    className="group relative flex h-28 items-end overflow-hidden border border-[rgba(216,210,211,0.18)] p-4 text-left transition hover:border-[#B5122B]"
+                    className="group relative flex h-28 items-end overflow-hidden border border-[rgba(216,210,211,0.18)] p-4 text-left transition hover:border-[#800E20]"
                   >
                     <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
                       <ProjectArt slug={p.slug} />
                     </div>
                     <div className="relative z-10">
-                      <span className="font-mono text-[10px] text-[#B5122B]">
+                      <span className="font-mono text-[10px] text-[#D8D2D3]">
                         {p.category}
                       </span>
                       <p className="font-cinema text-2xl leading-none text-[#EAE5E6]">

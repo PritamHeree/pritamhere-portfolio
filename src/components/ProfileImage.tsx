@@ -54,14 +54,14 @@ export function ProfileImage({
             aria-hidden="true"
             style={{ transform: "translateZ(18px)" }}
             className={`pointer-events-none absolute -top-px -left-px h-3.5 w-3.5 border-t border-l ${
-              isNeutral ? "border-[#111014]" : "border-[#B5122B]"
+              isNeutral ? "border-[#111014]" : "border-[#800E20]"
             }`}
           />
           <span
             aria-hidden="true"
             style={{ transform: "translateZ(18px)" }}
             className={`pointer-events-none absolute -right-px -bottom-px h-3.5 w-3.5 border-r border-b ${
-              isNeutral ? "border-[#111014]" : "border-[#B5122B]"
+              isNeutral ? "border-[#111014]" : "border-[#800E20]"
             }`}
           />
 
@@ -103,7 +103,7 @@ export function ProfileImage({
               </span>
               <span
                 className={`shrink-0 ${
-                  isNeutral ? "text-[#4A3A42]" : "text-[#B5122B]"
+                  isNeutral ? "text-[#4A3A42]" : "text-[#D8D2D3]"
                 }`}
               >
                 Dhaka, BD

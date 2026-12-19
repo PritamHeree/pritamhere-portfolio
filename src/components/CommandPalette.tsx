@@ -39,19 +39,19 @@ function ItemIcon({ icon }: { icon: CommandItem["icon"] }) {
     case "user":
       return <User className="h-4 w-4 text-[#ABA3A9]" aria-hidden="true" />;
     case "code":
-      return <Code2 className="h-4 w-4 text-[#B5122B]" aria-hidden="true" />;
+      return <Code2 className="h-4 w-4 text-[#D8D2D3]" aria-hidden="true" />;
     case "briefcase":
       return <Briefcase className="h-4 w-4 text-[#800E20]" aria-hidden="true" />;
     case "trophy":
-      return <Trophy className="h-4 w-4 text-[#B5122B]" aria-hidden="true" />;
+      return <Trophy className="h-4 w-4 text-[#D8D2D3]" aria-hidden="true" />;
     case "book":
       return <BookOpen className="h-4 w-4 text-[#ABA3A9]" aria-hidden="true" />;
     case "mail":
-      return <Mail className="h-4 w-4 text-[#B5122B]" aria-hidden="true" />;
+      return <Mail className="h-4 w-4 text-[#D8D2D3]" aria-hidden="true" />;
     case "download":
       return <Download className="h-4 w-4 text-[#800E20]" aria-hidden="true" />;
     case "copy":
-      return <Copy className="h-4 w-4 text-[#B5122B]" aria-hidden="true" />;
+      return <Copy className="h-4 w-4 text-[#D8D2D3]" aria-hidden="true" />;
     default:
       return <ExternalLink className="h-4 w-4 text-[#ABA3A9]" aria-hidden="true" />;
   }
@@ -192,7 +192,7 @@ export function CommandPalette() {
           setOpen(true);
         }}
         aria-label="Open command palette"
-        className="hidden items-center gap-1.5 rounded-md border border-[rgba(216,210,211,0.2)] bg-[#111014] px-2.5 py-1 font-mono text-[11px] text-[#D8D2D3] transition-colors hover:border-[#B5122B]/70 hover:text-[#EAE5E6] sm:inline-flex"
+        className="hidden items-center gap-1.5 rounded-md border border-[rgba(216,210,211,0.2)] bg-[#111014] px-2.5 py-1 font-mono text-[11px] text-[#D8D2D3] transition-colors hover:border-[#800E20]/70 hover:text-[#EAE5E6] sm:inline-flex"
       >
         <Command className="h-3 w-3 text-[#ABA3A9]" aria-hidden="true" />
         <span>K</span>

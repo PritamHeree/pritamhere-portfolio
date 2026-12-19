@@ -35,8 +35,8 @@ export function Originals({ onOpen }: { onOpen: (project: Project) => void }) {
 function IntroBlock() {
   return (
     <div className="flex w-full shrink-0 flex-col justify-center lg:w-[32vw]">
-      <p className="mb-3 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#B5122B] uppercase">
-        <span className="h-px w-8 bg-[#B5122B]" aria-hidden="true" />
+      <p className="mb-3 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#D8D2D3] uppercase">
+        <span className="h-px w-8 bg-[#800E20]" aria-hidden="true" />
         <span>
           {projects.length} Originals · {projects[0]?.year ?? "2026"}
         </span>
@@ -63,9 +63,9 @@ function OutroCard() {
       target="_blank"
       rel="noopener noreferrer"
       data-cursor="link"
-      className="group flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col items-center justify-center gap-4 border border-dashed border-[rgba(216,210,211,0.24)] bg-[#070709]/70 text-center transition hover:border-[#B5122B] sm:w-[44vw] lg:aspect-auto lg:h-[min(62vh,540px)] lg:w-[270px] xl:w-[22vw]"
+      className="group flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col items-center justify-center gap-4 border border-dashed border-[rgba(216,210,211,0.24)] bg-[#070709]/70 text-center transition hover:border-[#800E20] sm:w-[44vw] lg:aspect-auto lg:h-[min(62vh,540px)] lg:w-[270px] xl:w-[22vw]"
     >
-      <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(216,210,211,0.3)] font-mono text-xl text-[#EAE5E6] transition group-hover:scale-110 group-hover:border-[#B5122B] group-hover:text-[#B5122B]">
+      <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(216,210,211,0.3)] font-mono text-xl text-[#EAE5E6] transition group-hover:scale-110 group-hover:border-[#800E20] group-hover:text-[#EAE5E6]">
         ↗
       </span>
       <span className="font-cinema text-3xl tracking-wide text-[#EAE5E6]">
@@ -98,7 +98,7 @@ function OriginalCard({
           type="button"
           onClick={onOpen}
           data-cursor="view"
-          className="group relative flex aspect-[3/4] h-full w-full flex-col overflow-hidden border border-[rgba(216,210,211,0.2)] bg-[#111014] text-left transition-colors duration-300 hover:border-[#B5122B] lg:aspect-auto"
+          className="group relative flex aspect-[3/4] h-full w-full flex-col overflow-hidden border border-[rgba(216,210,211,0.2)] bg-[#111014] text-left transition-colors duration-300 hover:border-[#800E20] lg:aspect-auto"
           whileTap={{ scale: 0.99 }}
         >
           {/* Upper Interface / Live Screenshot Viewport */}
@@ -121,7 +121,7 @@ function OriginalCard({
             )}
 
             <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-2 p-2.5 font-mono text-[9.5px]">
-              <span className="border border-[rgba(181,18,43,0.45)] bg-[#070709]/90 px-2 py-0.5 text-[#B5122B] backdrop-blur-sm">
+              <span className="border border-[rgba(128,14,32,0.45)] bg-[#070709]/90 px-2 py-0.5 text-[#D8D2D3] backdrop-blur-sm">
                 {project.screenshot ? "LIVE · " + project.year : posterMeta.genre}
               </span>
               <span className="border border-white/15 bg-[#070709]/85 px-1.5 py-0.5 text-[#EAE5E6] backdrop-blur-sm">
@@ -138,7 +138,7 @@ function OriginalCard({
               </p>
               <motion.h3
                 layoutId={`orig-title-${project.slug}`}
-                className="mt-1 font-cinema text-2xl leading-[0.94] tracking-wide text-[#EAE5E6] transition-colors group-hover:text-[#B5122B] sm:text-3xl"
+                className="mt-1 font-cinema text-2xl leading-[0.94] tracking-wide text-[#EAE5E6] transition-colors group-hover:text-[#EAE5E6] sm:text-3xl"
               >
                 {project.title}
               </motion.h3>
@@ -158,7 +158,7 @@ function OriginalCard({
                   </span>
                 ))}
               </div>
-              <span className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#B5122B]">
+              <span className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#D8D2D3]">
                 <span>Inspect Original</span>
                 <ArrowRight
                   className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
@@ -216,7 +216,7 @@ function PinnedOriginals({ onOpen }: { onOpen: (p: Project) => void }) {
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_70%_50%,rgba(181,18,43,0.08),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_70%_50%,rgba(128,14,32,0.08),transparent_70%)]"
         />
         <motion.div
           ref={track}
@@ -242,7 +242,7 @@ function PinnedOriginals({ onOpen }: { onOpen: (p: Project) => void }) {
           </span>
           <div className="h-[2px] flex-1 overflow-hidden bg-white/15">
             <motion.div
-              className="h-full origin-left bg-[#B5122B]"
+              className="h-full origin-left bg-[#800E20]"
               style={{ scaleX: bar }}
             />
           </div>

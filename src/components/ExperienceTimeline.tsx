@@ -29,8 +29,8 @@ export function ExperienceTimeline() {
     <section aria-labelledby="timeline-heading" className="py-4">
       <div className="mb-8 flex flex-col justify-between gap-4 border-y border-[rgba(216,210,211,0.14)] py-4 sm:flex-row sm:items-center">
         <div className="font-mono text-xs text-[#ABA3A9]">
-          <span className="text-[#D32943]">$</span> cat ~/experience/
-          <span className="text-[#B5122B]">
+          <span className="text-[#D8D2D3]">$</span> cat ~/experience/
+          <span className="text-[#D8D2D3]">
             {activeTab.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.json
           </span>
         </div>
@@ -51,7 +51,7 @@ export function ExperienceTimeline() {
                 onClick={() => setActiveTab(tab)}
                 className={`border px-3 py-1.5 font-mono text-xs transition-colors ${
                   active
-                    ? "border-[#B5122B] bg-[#211116] text-[#B5122B]"
+                    ? "border-[#800E20] bg-[#211116] text-[#D8D2D3]"
                     : "border-[rgba(216,210,211,0.16)] bg-[#111014] text-[#D8D2D3] hover:border-[#ABA3A9] hover:text-[#EAE5E6]"
                 }`}
               >
@@ -78,10 +78,10 @@ export function ExperienceTimeline() {
             >
               {/* Left Period & Category Column */}
               <div className="space-y-2 lg:col-span-4">
-                <span className="font-mono text-xs tracking-wider text-[#D32943] uppercase">
+                <span className="font-mono text-xs tracking-wider text-[#D8D2D3] uppercase">
                   {item.category}
                 </span>
-                <p className="flex items-center gap-2 font-mono text-xs text-[#B5122B]">
+                <p className="flex items-center gap-2 font-mono text-xs text-[#D8D2D3]">
                   <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{item.period}</span>
                 </p>
@@ -107,7 +107,7 @@ export function ExperienceTimeline() {
                 <ul className="mt-4 space-y-2 text-sm text-[#D8D2D3]">
                   {item.highlights.map((hl) => (
                     <li key={hl} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1 w-1 shrink-0 bg-[#B5122B]" />
+                      <span className="mt-2 h-1 w-1 shrink-0 bg-[#800E20]" />
                       <span>{hl}</span>
                     </li>
                   ))}

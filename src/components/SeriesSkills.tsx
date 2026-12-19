@@ -7,7 +7,7 @@ import { skillEvidence } from "@/data/series";
 import { SkillLogo } from "@/components/SkillLogo";
 import { Tilt3D } from "@/components/Tilt3D";
 
-const HUES = ["#B5122B", "#ABA3A9", "#800E20", "#D8D2D3", "#B5122B"];
+const HUES = ["#800E20", "#ABA3A9", "#800E20", "#D8D2D3", "#800E20"];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
@@ -23,8 +23,8 @@ export function SeriesSkills() {
     <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:px-10">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#B5122B] uppercase">
-            <span className="h-px w-8 bg-[#B5122B]" aria-hidden="true" />
+          <p className="mb-2 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#D8D2D3] uppercase">
+            <span className="h-px w-8 bg-[#800E20]" aria-hidden="true" />
             <span>Genres · Interactive Stack</span>
           </p>
           <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#EAE5E6] sm:text-4xl">
@@ -63,7 +63,7 @@ export function SeriesSkills() {
                 {active ? (
                   <motion.span
                     layoutId="skill-genre-bg"
-                    className="absolute inset-0 border border-[rgba(181,18,43,0.4)] bg-[#211116]"
+                    className="absolute inset-0 border border-[rgba(128,14,32,0.4)] bg-[#211116]"
                     transition={{ duration: 0.35, ease: EASE }}
                   />
                 ) : null}
@@ -96,7 +96,7 @@ export function SeriesSkills() {
               transition={{ duration: 0.25, ease: EASE }}
             >
               <p className="mb-5 text-sm leading-relaxed text-[#D8D2D3]">
-                <span className="font-mono font-semibold text-[#B5122B]">
+                <span className="font-mono font-semibold text-[#D8D2D3]">
                   {category.title}
                 </span>{" "}
                 — {category.description}
@@ -131,7 +131,7 @@ function SkillTile({ name, hue }: { name: string; hue: string }) {
         aria-expanded={open}
         className={`group flex h-full min-h-[132px] w-full flex-col justify-between border p-4 text-left transition-colors duration-200 ${
           open
-            ? "border-[#B5122B] bg-[#211116]"
+            ? "border-[#800E20] bg-[#211116]"
             : "border-[rgba(216,210,211,0.16)] bg-[#111014] hover:border-[#ABA3A9]"
         }`}
       >
@@ -151,7 +151,7 @@ function SkillTile({ name, hue }: { name: string; hue: string }) {
         </div>
 
         <div className="mt-3.5">
-          <p className="font-[family-name:var(--font-display)] text-base font-medium text-[#EAE5E6] group-hover:text-[#B5122B] transition-colors">
+          <p className="font-[family-name:var(--font-display)] text-base font-medium text-[#EAE5E6] group-hover:text-[#EAE5E6] transition-colors">
             {name}
           </p>
           <p className="mt-1 text-xs leading-relaxed text-[#D8D2D3]">
