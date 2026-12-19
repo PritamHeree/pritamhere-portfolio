@@ -94,7 +94,7 @@ export function BackgroundEffects() {
       };
     });
 
-    const leafTints = ["#6F1528", "#999096", "#B9233D", "#ADB3BD"];
+    const leafTints = ["#800E20", "#ABA3A9", "#B5122B", "#D8D2D3"];
     const leaves: LeafParticle[] = Array.from({ length: leafCount }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -136,8 +136,8 @@ export function BackgroundEffects() {
           cloud.y,
           cloud.rx
         );
-        grad.addColorStop(0, `rgba(153, 144, 150, ${cloud.opacity})`);
-        grad.addColorStop(1, "rgba(21, 17, 22, 0)");
+        grad.addColorStop(0, `rgba(171,163,169, ${cloud.opacity})`);
+        grad.addColorStop(1, "rgba(17,16,20, 0)");
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.ellipse(cloud.x, cloud.y, cloud.rx, cloud.ry, 0, 0, Math.PI * 2);
@@ -147,7 +147,7 @@ export function BackgroundEffects() {
       // Soft angled rain threads
       ctx.lineWidth = 1;
       for (const drop of drops) {
-        ctx.strokeStyle = `rgba(153, 144, 150, ${drop.opacity})`;
+        ctx.strokeStyle = `rgba(171,163,169, ${drop.opacity})`;
         ctx.beginPath();
         ctx.moveTo(drop.x, drop.y);
         ctx.lineTo(drop.x - (drop.layer === 1 ? 3.8 : 2.4), drop.y + drop.length);
@@ -214,15 +214,15 @@ export function BackgroundEffects() {
         }`}
         style={{
           background: isContact
-            ? "radial-gradient(ellipse at center, rgba(185, 35, 61, 0.24) 0%, rgba(40, 19, 27, 0.35) 55%, transparent 78%)"
-            : "radial-gradient(ellipse at center, rgba(111, 21, 40, 0.28) 0%, rgba(40, 19, 27, 0.32) 55%, transparent 78%)",
+            ? "radial-gradient(ellipse at center, rgba(181,18,43, 0.24) 0%, rgba(33,17,22, 0.35) 55%, transparent 78%)"
+            : "radial-gradient(ellipse at center, rgba(128,14,32, 0.28) 0%, rgba(33,17,22, 0.32) 55%, transparent 78%)",
         }}
       />
       <div
         className="absolute top-[38%] -left-44 h-[420px] w-[420px] rounded-full opacity-22 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(111, 21, 40, 0.24) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(128,14,32, 0.24) 0%, transparent 70%)",
         }}
       />
       <div
@@ -231,7 +231,7 @@ export function BackgroundEffects() {
         }`}
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(185, 35, 61, 0.24) 0%, rgba(153, 144, 150, 0.09) 55%, transparent 78%)",
+            "radial-gradient(ellipse at center, rgba(181,18,43, 0.24) 0%, rgba(171,163,169, 0.09) 55%, transparent 78%)",
         }}
       />
 
@@ -254,18 +254,64 @@ export function BackgroundEffects() {
         >
           <path
             d="M140 160 L380 240 L640 150 L920 260 L1080 180 M380 240 L500 440 L820 390 L920 260"
-            stroke="#999096"
+            stroke="#ABA3A9"
             strokeWidth="1"
             strokeDasharray="4 6"
           />
-          <circle cx="140" cy="160" r="3" fill="#B9233D" />
-          <circle cx="380" cy="240" r="3.5" fill="#999096" />
-          <circle cx="640" cy="150" r="3" fill="#6F1528" />
-          <circle cx="920" cy="260" r="3.5" fill="#B9233D" />
-          <circle cx="500" cy="440" r="3" fill="#999096" />
-          <circle cx="820" cy="390" r="3" fill="#ADB3BD" />
+          <circle cx="140" cy="160" r="3" fill="#B5122B" />
+          <circle cx="380" cy="240" r="3.5" fill="#ABA3A9" />
+          <circle cx="640" cy="150" r="3" fill="#800E20" />
+          <circle cx="920" cy="260" r="3.5" fill="#B5122B" />
+          <circle cx="500" cy="440" r="3" fill="#ABA3A9" />
+          <circle cx="820" cy="390" r="3" fill="#D8D2D3" />
         </svg>
       ) : null}
+
+      {/* Subtle dark red cloud motif silhouettes drifting calmly along the horizon */}
+      <svg
+        viewBox="0 0 260 110"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="absolute right-[-36px] bottom-10 hidden h-28 w-64 opacity-[0.11] md:block"
+        aria-hidden="true"
+      >
+        <path
+          d="M36 78 C18 78, 12 58, 28 50 C26 32, 46 22, 62 34 C72 18, 98 20, 108 36 C126 26, 152 34, 158 50 C176 46, 198 52, 206 66 C222 62, 240 70, 238 82 C236 92, 224 94, 210 94 L46 94 C40 94, 38 86, 36 78 Z"
+          fill="#3D1019"
+          stroke="#B5122B"
+          strokeOpacity="0.65"
+          strokeWidth="1.6"
+        />
+        <path
+          d="M84 56 C76 56, 72 64, 78 70 C84 76, 94 72, 92 64"
+          stroke="#D32943"
+          strokeOpacity="0.55"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+        <path
+          d="M150 64 C142 64, 138 72, 144 78 C150 84, 160 80, 158 72"
+          stroke="#D32943"
+          strokeOpacity="0.55"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+      </svg>
+      <svg
+        viewBox="0 0 260 110"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="absolute bottom-24 left-[-44px] hidden h-24 w-56 scale-x-[-1] opacity-[0.09] lg:block"
+        aria-hidden="true"
+      >
+        <path
+          d="M36 78 C18 78, 12 58, 28 50 C26 32, 46 22, 62 34 C72 18, 98 20, 108 36 C126 26, 152 34, 158 50 C176 46, 198 52, 206 66 C222 62, 240 70, 238 82 C236 92, 224 94, 210 94 L46 94 C40 94, 38 86, 36 78 Z"
+          fill="#211116"
+          stroke="#800E20"
+          strokeOpacity="0.72"
+          strokeWidth="1.6"
+        />
+      </svg>
 
       <svg
         viewBox="0 0 1440 240"
@@ -276,11 +322,11 @@ export function BackgroundEffects() {
       >
         <path
           d="M0 185 C220 135, 390 190, 630 130 C830 80, 1040 160, 1250 112 C1335 94, 1395 112, 1440 124 L1440 240 L0 240 Z"
-          fill="#999096"
+          fill="#ABA3A9"
         />
         <path
           d="M0 205 C290 168, 520 206, 770 164 C1000 126, 1230 185, 1440 156 L1440 240 L0 240 Z"
-          fill="#6F1528"
+          fill="#800E20"
         />
       </svg>
 

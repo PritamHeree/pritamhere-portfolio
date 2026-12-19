@@ -101,10 +101,10 @@ export function SeriesHomeClient() {
     originals: <Originals onOpen={setActiveProject} />,
     about: (
       <Reveal>
-        <div className="mx-auto max-w-6xl border-y border-dashed border-[rgba(173,179,189,0.2)] px-5 py-12 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-6xl border-y border-dashed border-[rgba(216,210,211,0.2)] px-5 py-12 sm:px-8 lg:px-10">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <div className="relative mb-5 aspect-[16/9] overflow-hidden border border-[rgba(173,179,189,0.18)] bg-[#08080B]">
+              <div className="relative mb-5 aspect-[16/9] overflow-hidden border border-[rgba(216,210,211,0.18)] bg-[#070709]">
                 <Image
                   src="/images/art/ep-pilot.jpg"
                   alt="Quiet glass-and-slate study desk illuminated by a warm champagne lamp beside rain-streaked twilight windows"
@@ -114,34 +114,34 @@ export function SeriesHomeClient() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080B]/85 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/85 via-transparent to-transparent"
                 />
-                <span className="absolute bottom-2.5 left-3 font-mono text-[10px] tracking-[0.18em] text-[#B9233D] uppercase">
+                <span className="absolute bottom-2.5 left-3 font-mono text-[10px] tracking-[0.18em] text-[#B5122B] uppercase">
                   CALM IN CHAOS // SANCTUARY MOTIF
                 </span>
               </div>
-              <p className="font-mono text-[11px] tracking-[0.18em] text-[#B9233D] uppercase">
+              <p className="font-mono text-[11px] tracking-[0.18em] text-[#B5122B] uppercase">
                 The Pilot · Overview
               </p>
-              <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#F0ECEB] sm:text-3xl">
+              <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#EAE5E6] sm:text-3xl">
                 Curiosity first. Structure underneath.
               </h2>
             </div>
             <div className="space-y-4 lg:col-span-7">
-              <p className="text-sm leading-relaxed text-[#ADB3BD] sm:text-base">
+              <p className="text-sm leading-relaxed text-[#D8D2D3] sm:text-base">
                 {profile.aboutIntro[0]} {profile.aboutIntro[2]}
               </p>
               <div className="flex flex-wrap gap-6 font-mono text-xs">
                 <Link
                   href="/about"
-                  className="group/slot inline-flex items-center gap-2 text-[#B9233D] hover:text-[#F0ECEB]"
+                  className="group/slot inline-flex items-center gap-2 text-[#B5122B] hover:text-[#EAE5E6]"
                 >
                   <SlotText>Full Biography &amp; Education</SlotText>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/experience"
-                  className="group/slot inline-flex items-center gap-2 text-[#999096] hover:text-[#B9233D]"
+                  className="group/slot inline-flex items-center gap-2 text-[#ABA3A9] hover:text-[#B5122B]"
                 >
                   <SlotText>Verified Experience</SlotText>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -154,21 +154,21 @@ export function SeriesHomeClient() {
     ),
     research: (
       <Reveal>
-        <div className="mx-auto max-w-6xl border-y border-dashed border-[rgba(173,179,189,0.18)] px-5 py-12 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-6xl border-y border-dashed border-[rgba(216,210,211,0.18)] px-5 py-12 sm:px-8 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="mb-2 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#B9233D] uppercase">
-                <span className="h-px w-8 bg-[#B9233D]" aria-hidden="true" />
+              <p className="mb-2 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.26em] text-[#B5122B] uppercase">
+                <span className="h-px w-8 bg-[#B5122B]" aria-hidden="true" />
                 <span>Research Agenda · {researchStudies.length} Active Studies</span>
               </p>
-              <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#F0ECEB] sm:text-4xl">
+              <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[#EAE5E6] sm:text-4xl">
                 Research &amp; Exploration
               </h2>
             </div>
 
             <Link
               href="/research"
-              className="group/slot inline-flex items-center gap-2 font-mono text-xs tracking-wider text-[#B9233D] uppercase hover:text-[#F0ECEB]"
+              className="group/slot inline-flex items-center gap-2 font-mono text-xs tracking-wider text-[#B5122B] uppercase hover:text-[#EAE5E6]"
             >
               <SlotText>Explore Interactive Graph</SlotText>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -181,10 +181,10 @@ export function SeriesHomeClient() {
                 key={study.id}
                 href="/research"
                 data-cursor="view"
-                className="group overflow-hidden border border-[rgba(173,179,189,0.18)] bg-[#151116] transition-colors hover:border-[#B9233D]"
+                className="group overflow-hidden border border-[rgba(216,210,211,0.18)] bg-[#111014] transition-colors hover:border-[#B5122B]"
               >
                 {study.coverImage ? (
-                  <div className="relative h-44 w-full overflow-hidden border-b border-[rgba(173,179,189,0.14)] bg-[#08080B]">
+                  <div className="relative h-44 w-full overflow-hidden border-b border-[rgba(216,210,211,0.14)] bg-[#070709]">
                     <Image
                       src={study.coverImage.src}
                       alt={study.coverImage.alt}
@@ -194,18 +194,18 @@ export function SeriesHomeClient() {
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151116] via-transparent to-transparent"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111014] via-transparent to-transparent"
                     />
-                    <span className="absolute bottom-2.5 left-4 font-mono text-[10px] tracking-[0.2em] text-[#B9233D] uppercase">
+                    <span className="absolute bottom-2.5 left-4 font-mono text-[10px] tracking-[0.2em] text-[#B5122B] uppercase">
                       {study.domain}
                     </span>
                   </div>
                 ) : null}
                 <div className="p-5">
-                  <h3 className="font-[family-name:var(--font-display)] text-lg font-medium text-[#F0ECEB] transition-colors group-hover:text-[#B9233D]">
+                  <h3 className="font-[family-name:var(--font-display)] text-lg font-medium text-[#EAE5E6] transition-colors group-hover:text-[#B5122B]">
                     {study.title}
                   </h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#ADB3BD]">
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#D8D2D3]">
                     {study.researchProblem}
                   </p>
                 </div>
@@ -219,15 +219,15 @@ export function SeriesHomeClient() {
                 key={interest.id}
                 href="/research"
                 data-cursor="view"
-                className="border border-[rgba(173,179,189,0.16)] bg-[#151116]/90 p-5 transition-colors hover:border-[#B9233D] hover:bg-[#28131B]"
+                className="border border-[rgba(216,210,211,0.16)] bg-[#111014]/90 p-5 transition-colors hover:border-[#B5122B] hover:bg-[#211116]"
               >
-                <span className="font-mono text-[10px] tracking-wider text-[#B9233D] uppercase">
+                <span className="font-mono text-[10px] tracking-wider text-[#B5122B] uppercase">
                   {interest.stage}
                 </span>
-                <h3 className="mt-1.5 font-[family-name:var(--font-display)] text-base font-medium text-[#F0ECEB]">
+                <h3 className="mt-1.5 font-[family-name:var(--font-display)] text-base font-medium text-[#EAE5E6]">
                   {interest.name}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#ADB3BD]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#D8D2D3]">
                   {interest.focus}
                 </p>
               </Link>

@@ -43,7 +43,7 @@ export function AmbientSpotlight() {
         className="h-full w-full rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(153, 144, 150, 0.14) 0%, rgba(185, 35, 61, 0.05) 45%, transparent 72%)",
+            "radial-gradient(circle, rgba(171,163,169, 0.14) 0%, rgba(181,18,43, 0.05) 45%, transparent 72%)",
         }}
       />
     </motion.div>

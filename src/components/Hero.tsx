@@ -118,7 +118,7 @@ export function Hero({
               <button
                 type="button"
                 onClick={onSwitchProfile}
-                className="group inline-flex items-center gap-2 border border-[rgba(173,179,189,0.22)] bg-[#28131B]/80 py-1 pr-2.5 pl-1.5 font-mono text-[10.5px] text-[#ADB3BD] transition hover:border-[#B9233D] hover:text-[#B9233D]"
+                className="group inline-flex items-center gap-2 border border-[rgba(216,210,211,0.22)] bg-[#211116]/80 py-1 pr-2.5 pl-1.5 font-mono text-[10.5px] text-[#D8D2D3] transition hover:border-[#B5122B] hover:text-[#B5122B]"
               >
                 <ProfileAvatar id={viewerProfileId} size="sm" />
                 <SlidersHorizontal className="h-3 w-3 opacity-80" aria-hidden="true" />
@@ -132,12 +132,12 @@ export function Hero({
             initial={{ opacity: 0.92, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-start gap-3 font-mono text-[11px] leading-snug tracking-[0.18em] text-[#999096] uppercase sm:text-xs"
+            className="flex items-start gap-3 font-mono text-[11px] leading-snug tracking-[0.18em] text-[#ABA3A9] uppercase sm:text-xs"
           >
-            <span className="mt-2 h-px w-7 shrink-0 bg-[#B9233D]" aria-hidden="true" />
+            <span className="mt-2 h-px w-7 shrink-0 bg-[#B5122B]" aria-hidden="true" />
             <div>
               <span className="block">{profile.heroIntroLines[0]}</span>
-              <span className="mt-0.5 block text-[#ADB3BD]">
+              <span className="mt-0.5 block text-[#D8D2D3]">
                 {profile.heroIntroLines[1]}
               </span>
             </div>
@@ -149,10 +149,10 @@ export function Hero({
             initial={{ opacity: 0.95, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 font-[family-name:var(--font-display)] text-5xl leading-[0.94] font-bold tracking-[-0.03em] text-[#F0ECEB] sm:text-6xl lg:text-7xl"
+            className="mt-5 font-[family-name:var(--font-display)] text-5xl leading-[0.94] font-bold tracking-[-0.03em] text-[#EAE5E6] sm:text-6xl lg:text-7xl"
           >
             <span className="shimmer-cinema block">DEBABRATA</span>
-            <span className="mt-1 block text-[#ADB3BD]">PRITAM</span>
+            <span className="mt-1 block text-[#D8D2D3]">PRITAM</span>
           </motion.h1>
 
           {/* 3. Professional Designation + Compact Academic Line */}
@@ -162,10 +162,10 @@ export function Hero({
             transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
             className="mt-5 space-y-1.5"
           >
-            <p className="font-mono text-xs font-medium tracking-[0.14em] text-[#ADB3BD] uppercase sm:text-sm">
+            <p className="font-mono text-xs font-medium tracking-[0.14em] text-[#D8D2D3] uppercase sm:text-sm">
               {profile.title}
             </p>
-            <p className="font-mono text-[11px] text-[#999096]">
+            <p className="font-mono text-[11px] text-[#ABA3A9]">
               Department of Computer Science and Engineering · {profile.university}
             </p>
           </motion.div>
@@ -175,7 +175,7 @@ export function Hero({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-[#D04A57] sm:text-2xl"
+            className="mt-6 font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-[#D32943] sm:text-2xl"
           >
             {profile.brandStatement}
           </motion.p>
@@ -187,10 +187,10 @@ export function Hero({
             transition={{ duration: 0.5, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
             className="mt-3 max-w-xl space-y-2.5"
           >
-            <p className="text-base leading-relaxed text-[#F0ECEB]">
+            <p className="text-base leading-relaxed text-[#EAE5E6]">
               {profile.heroDescription}
             </p>
-            <p className="text-sm leading-relaxed text-[#ADB3BD]">
+            <p className="text-sm leading-relaxed text-[#D8D2D3]">
               {profile.heroFocusLine}
             </p>
           </motion.div>
@@ -208,7 +208,7 @@ export function Hero({
                   type="button"
                   onClick={onPlayIntro}
                   data-cursor="play"
-                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] bg-[#F0ECEB] px-6 py-3.5 font-mono text-xs font-bold tracking-[0.14em] text-[#08080B] uppercase transition-colors hover:bg-[#B9233D] hover:text-[#F0ECEB]"
+                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] bg-[#EAE5E6] px-6 py-3.5 font-mono text-xs font-bold tracking-[0.14em] text-[#070709] uppercase transition-colors hover:bg-[#B5122B] hover:text-[#EAE5E6]"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                   <SlotText>Play Intro</SlotText>
@@ -219,7 +219,7 @@ export function Hero({
             <MagneticButton>
               <Link
                 href="/projects"
-                className="group/slot inline-flex items-center gap-2.5 rounded-[2px] bg-[#B9233D] px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#F0ECEB] uppercase transition-colors hover:bg-[#F0ECEB] hover:text-[#08080B]"
+                className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[#B5122B] bg-[#800E20] px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#EAE5E6] uppercase transition-colors hover:bg-[#B5122B]"
               >
                 <SlotText>Explore My Work</SlotText>
               </Link>
@@ -231,7 +231,7 @@ export function Hero({
                   type="button"
                   onClick={onOpenResume}
                   data-cursor="view"
-                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[rgba(173,179,189,0.3)] bg-[#28131B]/80 px-5 py-3.5 font-mono text-xs font-medium tracking-[0.14em] text-[#F0ECEB] uppercase transition-colors hover:border-[#B9233D] hover:text-[#B9233D]"
+                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[rgba(216,210,211,0.3)] bg-[#211116]/80 px-5 py-3.5 font-mono text-xs font-medium tracking-[0.14em] text-[#EAE5E6] uppercase transition-colors hover:border-[#B5122B] hover:text-[#B5122B]"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <SlotText>Download Resume</SlotText>
@@ -242,7 +242,7 @@ export function Hero({
                 <a
                   href={profile.resume.href}
                   download={profile.resume.filename}
-                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[rgba(173,179,189,0.3)] bg-[#28131B]/80 px-5 py-3.5 font-mono text-xs font-medium tracking-[0.14em] text-[#F0ECEB] uppercase transition-colors hover:border-[#B9233D] hover:text-[#B9233D]"
+                  className="group/slot inline-flex items-center gap-2.5 rounded-[2px] border border-[rgba(216,210,211,0.3)] bg-[#211116]/80 px-5 py-3.5 font-mono text-xs font-medium tracking-[0.14em] text-[#EAE5E6] uppercase transition-colors hover:border-[#B5122B] hover:text-[#B5122B]"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <SlotText>Download Resume</SlotText>
@@ -252,7 +252,7 @@ export function Hero({
           </motion.div>
 
           {/* 7. Social & Affiliation Metadata Row */}
-          <div className="mt-10 border-t border-[rgba(173,179,189,0.14)] pt-6 font-mono text-xs">
+          <div className="mt-10 border-t border-[rgba(216,210,211,0.14)] pt-6 font-mono text-xs">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
               {getActiveSocials().map((social) => (
                 <a
@@ -260,14 +260,14 @@ export function Hero({
                   href={social.href}
                   target={social.type === "email" ? undefined : "_blank"}
                   rel={social.type === "email" ? undefined : "noopener noreferrer"}
-                  className="text-[#ADB3BD] transition-colors hover:text-[#B9233D]"
+                  className="text-[#D8D2D3] transition-colors hover:text-[#B5122B]"
                 >
                   <SlotText>{social.label} ↗</SlotText>
                 </a>
               ))}
             </div>
-            <p className="mt-2.5 text-[#999096]">
-              {profile.university}
+            <p className="mt-2.5 text-[#ABA3A9]">
+              AIUB · {profile.location}
             </p>
           </div>
         </div>
@@ -300,11 +300,11 @@ export function Hero({
                 type="button"
                 onClick={() => setNoteOpen(true)}
                 aria-label="Open personal engineering reflection note"
-                className="group inline-flex min-h-10 items-center gap-2 border border-[rgba(185,35,61,0.45)] bg-[#08080B]/95 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#F0ECEB] shadow-lg backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#B9233D] hover:text-[#B9233D]"
+                className="group inline-flex min-h-10 items-center gap-2 border border-[rgba(181,18,43,0.45)] bg-[#070709]/95 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#EAE5E6] shadow-lg backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#B5122B] hover:text-[#B5122B]"
               >
-                <FileText className="h-3.5 w-3.5 shrink-0 text-[#B9233D]" aria-hidden="true" />
+                <FileText className="h-3.5 w-3.5 shrink-0 text-[#B5122B]" aria-hidden="true" />
                 <span>NOTE // 01</span>
-                <span className="text-[#999096] group-hover:text-[#B9233D]">
+                <span className="text-[#ABA3A9] group-hover:text-[#B5122B]">
                   Read ethos
                 </span>
               </button>
@@ -313,9 +313,9 @@ export function Hero({
                 type="button"
                 onClick={pulseOrbit}
                 aria-label="Send pulse wave through the crimson 3D orbital halo"
-                className="group hidden min-h-10 items-center gap-2 border border-[rgba(185,35,61,0.45)] bg-[#08080B]/92 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#ADB3BD] transition-all hover:-translate-y-0.5 hover:border-[#D04A57] hover:text-[#F0ECEB] md:inline-flex"
+                className="group hidden min-h-10 items-center gap-2 border border-[rgba(181,18,43,0.45)] bg-[#070709]/92 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-[#D8D2D3] transition-all hover:-translate-y-0.5 hover:border-[#D32943] hover:text-[#EAE5E6] md:inline-flex"
               >
-                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D04A57]" aria-hidden="true" />
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D32943]" aria-hidden="true" />
                 <span>ECLIPSE // PULSE</span>
               </button>
             </div>
@@ -327,11 +327,11 @@ export function Hero({
       <div className="mt-8 hidden justify-center md:flex">
         <a
           href="#episodes"
-          className="group/slot inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[#999096] uppercase transition-colors hover:text-[#B9233D]"
+          className="group/slot inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[#ABA3A9] uppercase transition-colors hover:text-[#B5122B]"
         >
           <SlotText>Start Series</SlotText>
           <ArrowDown
-            className={`h-3.5 w-3.5 text-[#B9233D] ${
+            className={`h-3.5 w-3.5 text-[#B5122B] ${
               prefersReducedMotion ? "" : "animate-bounce"
             }`}
             aria-hidden="true"
@@ -358,21 +358,21 @@ export function Hero({
               exit={{ opacity: 0, y: 10 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md border border-[#151116]/20 bg-[#F0ECEB] p-7 text-[#151116] shadow-2xl sm:p-9"
+              className="relative w-full max-w-md border border-[#111014]/20 bg-[#EAE5E6] p-7 text-[#111014] shadow-2xl sm:p-9"
             >
-              <div className="flex items-center justify-between border-b border-[#151116]/15 pb-3 font-mono text-[11px] tracking-widest text-[#4A3A42] uppercase">
+              <div className="flex items-center justify-between border-b border-[#111014]/15 pb-3 font-mono text-[11px] tracking-widest text-[#4A3A42] uppercase">
                 <span>DESK NOTE // CALM IN CHAOS</span>
                 <button
                   type="button"
                   onClick={() => setNoteOpen(false)}
                   aria-label="Close reflection note"
-                  className="p-1 text-[#151116] hover:text-[#6F1528]"
+                  className="p-1 text-[#111014] hover:text-[#800E20]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="mt-5 space-y-4 font-[family-name:var(--font-script)] text-2xl leading-snug text-[#151116]">
+              <div className="mt-5 space-y-4 font-[family-name:var(--font-script)] text-2xl leading-snug text-[#111014]">
                 <p>
                   &ldquo;Calm in chaos. A quiet mind. A steady smile. An
                   unstoppable spirit.&rdquo;
@@ -383,7 +383,7 @@ export function Hero({
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-[#151116]/15 pt-4 font-mono text-xs text-[#4A3A42]">
+              <div className="mt-6 flex items-center justify-between border-t border-[#111014]/15 pt-4 font-mono text-xs text-[#4A3A42]">
                 <span>— Debabrata Pritam</span>
                 <span>Dhaka, Bangladesh</span>
               </div>
@@ -423,10 +423,10 @@ function ParallaxChip({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.42, delay: 0.14 + index * 0.06 }}
-      className={`pointer-events-none absolute z-20 hidden border border-[rgba(173,179,189,0.24)] bg-[#08080B]/90 px-3 py-2 backdrop-blur-md xl:block ${pos}`}
+      className={`pointer-events-none absolute z-20 hidden border border-[rgba(216,210,211,0.24)] bg-[#070709]/90 px-3 py-2 backdrop-blur-md xl:block ${pos}`}
     >
-      <p className="font-mono text-[11px] font-semibold text-[#F0ECEB]">{text}</p>
-      <p className="font-mono text-[9.5px] tracking-wider text-[#B9233D] uppercase">
+      <p className="font-mono text-[11px] font-semibold text-[#EAE5E6]">{text}</p>
+      <p className="font-mono text-[9.5px] tracking-wider text-[#B5122B] uppercase">
         {sub}
       </p>
     </motion.div>

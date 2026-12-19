@@ -8,15 +8,15 @@ export function BlogArticle({ post }: { post: BlogPost }) {
     <article className="mx-auto max-w-3xl py-10">
       <Link
         href="/blog"
-        className="mb-6 inline-flex items-center gap-2 font-mono text-xs text-[#999096] transition-colors hover:text-[#F0ECEB]"
+        className="mb-6 inline-flex items-center gap-2 font-mono text-xs text-[#ABA3A9] transition-colors hover:text-[#EAE5E6]"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         <span>Back to ~/blog</span>
       </Link>
 
-      <header className="border-b border-[rgba(185,35,61,0.14)] pb-8">
-        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#999096]">
-          <span className="rounded-[2px] border border-[rgba(185,35,61,0.35)] bg-[rgba(185,35,61,0.08)] px-3 py-0.5 text-[#F0ECEB]">
+      <header className="border-b border-[rgba(181,18,43,0.14)] pb-8">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#ABA3A9]">
+          <span className="rounded-[2px] border border-[rgba(181,18,43,0.35)] bg-[rgba(181,18,43,0.08)] px-3 py-0.5 text-[#EAE5E6]">
             {post.category}
           </span>
           <span className="inline-flex items-center gap-1">
@@ -29,10 +29,10 @@ export function BlogArticle({ post }: { post: BlogPost }) {
           </span>
         </div>
 
-        <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#F0ECEB] sm:text-4xl">
+        <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#EAE5E6] sm:text-4xl">
           {post.title}
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#ADB3BD] sm:text-lg">
+        <p className="mt-3 text-base leading-relaxed text-[#D8D2D3] sm:text-lg">
           {post.summary}
         </p>
 
@@ -41,7 +41,7 @@ export function BlogArticle({ post }: { post: BlogPost }) {
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-[2px] border border-[rgba(185,35,61,0.14)] bg-[#151116] px-2.5 py-0.5 font-mono text-xs text-[#ADB3BD]"
+                className="rounded-[2px] border border-[rgba(181,18,43,0.14)] bg-[#111014] px-2.5 py-0.5 font-mono text-xs text-[#D8D2D3]"
               >
                 #{tag}
               </span>
@@ -51,7 +51,7 @@ export function BlogArticle({ post }: { post: BlogPost }) {
       </header>
 
       {post.thumbnail ? (
-        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[2px] border border-[rgba(185,35,61,0.14)]">
+        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[2px] border border-[rgba(181,18,43,0.14)]">
           <Image
             src={post.thumbnail}
             alt={post.title}
@@ -64,19 +64,19 @@ export function BlogArticle({ post }: { post: BlogPost }) {
       <div className="mt-8 space-y-8">
         {post.sections.map((section) => (
           <section key={section.heading} className="space-y-4">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[#F0ECEB]">
+            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[#EAE5E6]">
               {section.heading}
             </h2>
             {section.paragraphs.map((paragraph) => (
               <p
                 key={paragraph}
-                className="text-base leading-relaxed text-[#ADB3BD]"
+                className="text-base leading-relaxed text-[#D8D2D3]"
               >
                 {paragraph}
               </p>
             ))}
             {section.codeBlock ? (
-              <pre className="overflow-x-auto rounded-[2px] border border-[rgba(153,144,150,0.28)] bg-[#151116] p-4 font-mono text-xs leading-relaxed text-[#F0ECEB]">
+              <pre className="overflow-x-auto rounded-[2px] border border-[rgba(171,163,169,0.28)] bg-[#111014] p-4 font-mono text-xs leading-relaxed text-[#EAE5E6]">
                 <code>{section.codeBlock.code}</code>
               </pre>
             ) : null}

@@ -14,48 +14,48 @@ export function ProjectDetail({ project }: { project: Project }) {
 
   return (
     <article className="py-12">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(173,179,189,0.16)] pb-4 font-mono text-xs">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(216,210,211,0.16)] pb-4 font-mono text-xs">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 text-[#B9233D] transition-colors hover:text-[#F0ECEB]"
+          className="inline-flex items-center gap-2 text-[#B5122B] transition-colors hover:text-[#EAE5E6]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Projects</span>
         </Link>
-        <span className="text-[#999096]">
+        <span className="text-[#ABA3A9]">
           {indexLabel} / {totalLabel}
         </span>
       </div>
 
-      <header className="border-b border-[rgba(173,179,189,0.16)] pb-10">
-        <p className="font-mono text-xs text-[#999096]">
-          <span className="text-[#D04A57]">&gt;_</span> $ cat ~/projects/
+      <header className="border-b border-[rgba(216,210,211,0.16)] pb-10">
+        <p className="font-mono text-xs text-[#ABA3A9]">
+          <span className="text-[#D32943]">&gt;_</span> $ cat ~/projects/
           {project.slug}/README.md
         </p>
 
-        <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#F0ECEB] sm:text-5xl">
+        <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#EAE5E6] sm:text-5xl">
           {project.title}
         </h1>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-[#ADB3BD]">
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-[#D8D2D3]">
           {project.tagline}
         </p>
 
-        <dl className="mt-8 grid gap-6 border-y border-[rgba(173,179,189,0.14)] py-5 sm:grid-cols-3">
+        <dl className="mt-8 grid gap-6 border-y border-[rgba(216,210,211,0.14)] py-5 sm:grid-cols-3">
           <div>
-            <dt className="font-mono text-[11px] text-[#999096]">CATEGORY</dt>
-            <dd className="mt-1 text-sm font-medium text-[#F0ECEB]">
+            <dt className="font-mono text-[11px] text-[#ABA3A9]">CATEGORY</dt>
+            <dd className="mt-1 text-sm font-medium text-[#EAE5E6]">
               {project.category}
             </dd>
           </div>
           <div>
-            <dt className="font-mono text-[11px] text-[#999096]">ROLE</dt>
-            <dd className="mt-1 text-sm font-medium text-[#F0ECEB]">
+            <dt className="font-mono text-[11px] text-[#ABA3A9]">ROLE</dt>
+            <dd className="mt-1 text-sm font-medium text-[#EAE5E6]">
               {project.role}
             </dd>
           </div>
           <div>
-            <dt className="font-mono text-[11px] text-[#999096]">STATUS</dt>
-            <dd className="mt-1 text-sm font-medium text-[#B9233D]">
+            <dt className="font-mono text-[11px] text-[#ABA3A9]">STATUS</dt>
+            <dd className="mt-1 text-sm font-medium text-[#B5122B]">
               {project.status}
             </dd>
           </div>
@@ -65,7 +65,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="border border-[rgba(173,179,189,0.18)] bg-[#151116] px-3 py-1 font-mono text-xs text-[#ADB3BD]"
+              className="border border-[rgba(216,210,211,0.18)] bg-[#111014] px-3 py-1 font-mono text-xs text-[#D8D2D3]"
             >
               {tech}
             </span>
@@ -78,7 +78,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[2px] bg-[#B9233D] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#F0ECEB] uppercase transition-colors hover:bg-[#F0ECEB] hover:text-[#08080B]"
+              className="inline-flex items-center gap-2 rounded-[2px] bg-[#B5122B] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#EAE5E6] uppercase transition-colors hover:bg-[#EAE5E6] hover:text-[#070709]"
             >
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
               <span>
@@ -94,7 +94,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[2px] border border-[rgba(173,179,189,0.28)] bg-[#151116] px-5 py-2.5 font-mono text-xs font-medium tracking-wider text-[#F0ECEB] uppercase transition-colors hover:border-[#B9233D] hover:text-[#B9233D]"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-[rgba(216,210,211,0.28)] bg-[#111014] px-5 py-2.5 font-mono text-xs font-medium tracking-wider text-[#EAE5E6] uppercase transition-colors hover:border-[#B5122B] hover:text-[#B5122B]"
             >
               <GitHubIcon className="h-4 w-4" />
               <span>GitHub Code</span>
@@ -104,19 +104,19 @@ export function ProjectDetail({ project }: { project: Project }) {
       </header>
 
       {project.isPendingRelease ? (
-        <div className="mt-8 flex items-start gap-3 border border-dashed border-[rgba(185,35,61,0.45)] bg-[rgba(185,35,61,0.05)] p-5 text-sm text-[#ADB3BD]">
+        <div className="mt-8 flex items-start gap-3 border border-dashed border-[rgba(181,18,43,0.45)] bg-[rgba(181,18,43,0.05)] p-5 text-sm text-[#D8D2D3]">
           <Info
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#B9233D]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#B5122B]"
             aria-hidden="true"
           />
           <div>
-            <p className="font-mono text-xs font-semibold text-[#B9233D]">
+            <p className="font-mono text-xs font-semibold text-[#B5122B]">
               DOMAIN CONFIGURED · DEPLOYMENT PENDING
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#ADB3BD]">
+            <p className="mt-1 text-xs leading-relaxed text-[#D8D2D3]">
               Repository verification confirms{" "}
-              <code className="text-[#F0ECEB]">CNAME: urochithi.me</code> in{" "}
-              <code className="text-[#F0ECEB]">PritamHeree/PritamHeree.github.io</code>,
+              <code className="text-[#EAE5E6]">CNAME: urochithi.me</code> in{" "}
+              <code className="text-[#EAE5E6]">PritamHeree/PritamHeree.github.io</code>,
               while application pages are not yet published. Real screenshots
               and production architecture details will be added once the live
               site ships.
@@ -127,7 +127,7 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       {/* Visual Plate + Verified Interactive Architecture Diagram */}
       <Reveal className="mt-8 space-y-8">
-        <figure className="overflow-hidden border border-[rgba(173,179,189,0.18)] bg-[#151116]">
+        <figure className="overflow-hidden border border-[rgba(216,210,211,0.18)] bg-[#111014]">
           <div className="relative min-h-[285px] w-full overflow-hidden sm:min-h-0 sm:aspect-[16/9] sm:max-h-[460px]">
             {project.screenshot ? (
               <Image
@@ -141,12 +141,12 @@ export function ProjectDetail({ project }: { project: Project }) {
               <ProjectInterfacePreview slug={project.slug} />
             )}
           </div>
-          <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(173,179,189,0.12)] px-4 py-2.5 font-mono text-xs text-[#999096]">
+          <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(216,210,211,0.12)] px-4 py-2.5 font-mono text-xs text-[#ABA3A9]">
             <span>
               {project.screenshot?.caption ??
                 `Interface preview reconstructed from verified public repository modules (${project.title}).`}
             </span>
-            <span className="text-[10px] tracking-wider text-[#B9233D] uppercase">
+            <span className="text-[10px] tracking-wider text-[#B5122B] uppercase">
               {project.screenshot ? "VERIFIED SCREENSHOT" : "REPO UI PREVIEW"}
             </span>
           </figcaption>
@@ -158,41 +158,41 @@ export function ProjectDetail({ project }: { project: Project }) {
       {/* Case Study Narrative */}
       <div className="mt-12 grid gap-10 lg:grid-cols-12">
         <div className="space-y-10 lg:col-span-8">
-          <section className="border-t border-[rgba(173,179,189,0.14)] pt-6">
-            <h2 className="font-mono text-xs tracking-wider text-[#B9233D] uppercase">
+          <section className="border-t border-[rgba(216,210,211,0.14)] pt-6">
+            <h2 className="font-mono text-xs tracking-wider text-[#B5122B] uppercase">
               01 // Project Overview
             </h2>
-            <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#ADB3BD] sm:text-base">
+            <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#D8D2D3] sm:text-base">
               {project.overview.map((para) => (
                 <p key={para}>{para}</p>
               ))}
             </div>
           </section>
 
-          <section className="border-t border-[rgba(173,179,189,0.14)] pt-6">
-            <h2 className="font-mono text-xs tracking-wider text-[#B9233D] uppercase">
+          <section className="border-t border-[rgba(216,210,211,0.14)] pt-6">
+            <h2 className="font-mono text-xs tracking-wider text-[#B5122B] uppercase">
               02 // Problem Statement &amp; Motivation
             </h2>
-            <div className="mt-4 space-y-5 text-sm leading-relaxed text-[#ADB3BD] sm:text-base">
+            <div className="mt-4 space-y-5 text-sm leading-relaxed text-[#D8D2D3] sm:text-base">
               <div>
-                <h3 className="font-mono text-xs text-[#999096]">PROBLEM</h3>
-                <p className="mt-1.5 text-[#F0ECEB]">{project.problemStatement}</p>
+                <h3 className="font-mono text-xs text-[#ABA3A9]">PROBLEM</h3>
+                <p className="mt-1.5 text-[#EAE5E6]">{project.problemStatement}</p>
               </div>
               <div>
-                <h3 className="font-mono text-xs text-[#999096]">MOTIVATION</h3>
+                <h3 className="font-mono text-xs text-[#ABA3A9]">MOTIVATION</h3>
                 <p className="mt-1.5">{project.motivation}</p>
               </div>
             </div>
           </section>
 
-          <section className="border-t border-[rgba(173,179,189,0.14)] pt-6">
-            <h2 className="font-mono text-xs tracking-wider text-[#B9233D] uppercase">
+          <section className="border-t border-[rgba(216,210,211,0.14)] pt-6">
+            <h2 className="font-mono text-xs tracking-wider text-[#B5122B] uppercase">
               03 // Architecture &amp; Implementation
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#F0ECEB] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#EAE5E6] sm:text-base">
               {project.architecture}
             </p>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#ADB3BD]">
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#D8D2D3]">
               {project.implementation.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -202,13 +202,13 @@ export function ProjectDetail({ project }: { project: Project }) {
 
         <aside className="space-y-8 lg:col-span-4">
           <section className="editorial-surface p-6">
-            <h2 className="font-mono text-xs tracking-wider text-[#D04A57] uppercase">
+            <h2 className="font-mono text-xs tracking-wider text-[#D32943] uppercase">
               Key Features
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#ADB3BD]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#D8D2D3]">
               {project.features.map((feat) => (
                 <li key={feat} className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1 w-1 shrink-0 bg-[#6F1528]" />
+                  <span className="mt-2 h-1 w-1 shrink-0 bg-[#800E20]" />
                   <span>{feat}</span>
                 </li>
               ))}
@@ -216,13 +216,13 @@ export function ProjectDetail({ project }: { project: Project }) {
           </section>
 
           <section className="editorial-surface p-6">
-            <h2 className="font-mono text-xs tracking-wider text-[#999096] uppercase">
+            <h2 className="font-mono text-xs tracking-wider text-[#ABA3A9] uppercase">
               Technical Challenges
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#ADB3BD]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#D8D2D3]">
               {project.challenges.map((challenge) => (
                 <li key={challenge} className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1 w-1 shrink-0 bg-[#999096]" />
+                  <span className="mt-2 h-1 w-1 shrink-0 bg-[#ABA3A9]" />
                   <span>{challenge}</span>
                 </li>
               ))}
@@ -230,10 +230,10 @@ export function ProjectDetail({ project }: { project: Project }) {
           </section>
 
           <section className="editorial-surface p-6">
-            <h2 className="font-mono text-xs tracking-wider text-[#B9233D] uppercase">
+            <h2 className="font-mono text-xs tracking-wider text-[#B5122B] uppercase">
               Results &amp; Outcome
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#ADB3BD]">
+            <p className="mt-3 text-sm leading-relaxed text-[#D8D2D3]">
               {project.results}
             </p>
           </section>

@@ -48,8 +48,8 @@ export function MangekyoEyes() {
       target.x = Math.cos(angle) * maxShift * scale;
       target.y = Math.sin(angle) * maxShift * scale * 0.72;
 
-      // Subtle illumination ramp within 240px of the eyes
-      targetProximity = Math.max(0, 1 - dist / 240);
+      // Subtle illumination ramp within 280px of the eyes
+      targetProximity = Math.max(0, 1 - dist / 280);
     };
 
     const onPointerLeave = () => {
@@ -81,7 +81,7 @@ export function MangekyoEyes() {
       if (wrapRef.current) {
         wrapRef.current.style.filter =
           proximity > 0.04
-            ? `drop-shadow(0 0 ${(3 + proximity * 6).toFixed(1)}px rgba(208, 74, 87, ${(0.25 + proximity * 0.4).toFixed(2)}))`
+            ? `drop-shadow(0 0 ${(3 + proximity * 6).toFixed(1)}px rgba(211,41,67, ${(0.25 + proximity * 0.4).toFixed(2)}))`
             : "none";
       }
     };
@@ -103,13 +103,13 @@ export function MangekyoEyes() {
     <span
       ref={wrapRef}
       aria-hidden="true"
-      className="pointer-events-none inline-flex shrink-0 items-center gap-1 rounded-full border border-[rgba(173,179,189,0.2)] bg-[#08080B] px-1.5 py-0.5 transition-[filter] duration-200"
+      className="pointer-events-none inline-flex shrink-0 items-center gap-1 rounded-full border border-[rgba(181,18,43,0.38)] bg-[#070709] px-1.5 py-0.5 transition-[filter] duration-200"
     >
       {[0, 1].map((side) => (
         <svg
           key={side}
           viewBox="0 0 28 16"
-          className="h-[11px] w-[19px]"
+          className="h-[13px] w-[22px]"
           fill="none"
         >
           <defs>
@@ -117,11 +117,11 @@ export function MangekyoEyes() {
               <stop
                 ref={side === 0 ? glowLeftRef : glowRightRef}
                 offset="0%"
-                stopColor="#D04A57"
-                stopOpacity="0.82"
+                stopColor="#D32943"
+                stopOpacity="0.88"
               />
-              <stop offset="58%" stopColor="#B9233D" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#6F1528" stopOpacity="1" />
+              <stop offset="56%" stopColor="#B5122B" stopOpacity="0.98" />
+              <stop offset="100%" stopColor="#3D1019" stopOpacity="1" />
             </radialGradient>
             <clipPath id={`m-clip-${side}`}>
               <path d="M1.5 8 C5.5 1.8, 22.5 1.8, 26.5 8 C22.5 14.2, 5.5 14.2, 1.5 8 Z" />
@@ -131,8 +131,8 @@ export function MangekyoEyes() {
           {/* Almond obsidian sclera frame */}
           <path
             d="M1.5 8 C5.5 1.8, 22.5 1.8, 26.5 8 C22.5 14.2, 5.5 14.2, 1.5 8 Z"
-            fill="#151116"
-            stroke="#ADB3BD"
+            fill="#111014"
+            stroke="#D8D2D3"
             strokeOpacity="0.45"
             strokeWidth="0.9"
           />
@@ -148,7 +148,7 @@ export function MangekyoEyes() {
                 cx="14"
                 cy="8"
                 r="4.1"
-                stroke="#08080B"
+                stroke="#070709"
                 strokeOpacity="0.65"
                 strokeWidth="0.55"
               />
@@ -162,7 +162,7 @@ export function MangekyoEyes() {
                   <path
                     key={deg}
                     d="M14 4.1 C15.8 5.2, 15.8 7.2, 14 7.7 C13.2 6.8, 13.2 5.2, 14 4.1 Z"
-                    fill="#08080B"
+                    fill="#070709"
                     fillOpacity="0.9"
                     transform={`rotate(${deg} 14 8)`}
                   />
@@ -170,8 +170,8 @@ export function MangekyoEyes() {
               </g>
 
               {/* Center obsidian pupil + silver reflection */}
-              <circle cx="14" cy="8" r="1.45" fill="#08080B" />
-              <circle cx="15.7" cy="6.2" r="0.85" fill="#F0ECEB" fillOpacity="0.85" />
+              <circle cx="14" cy="8" r="1.45" fill="#070709" />
+              <circle cx="15.7" cy="6.2" r="0.85" fill="#EAE5E6" fillOpacity="0.85" />
             </g>
           </g>
         </svg>

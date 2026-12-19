@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#08080B" />
-  <circle cx="32" cy="32" r="24" stroke="#ADB3BD" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="6 4" />
-  <circle cx="32" cy="32" r="18" stroke="#B9233D" stroke-width="2" />
-  <path d="M32 16 C38 21, 39 29, 32 32 C29 27, 29 21, 32 16 Z" fill="#28131B" stroke="#D04A57" stroke-width="1.2" />
-  <path d="M32 16 C38 21, 39 29, 32 32 C29 27, 29 21, 32 16 Z" fill="#28131B" stroke="#D04A57" stroke-width="1.2" transform="rotate(120 32 32)" />
-  <path d="M32 16 C38 21, 39 29, 32 32 C29 27, 29 21, 32 16 Z" fill="#28131B" stroke="#D04A57" stroke-width="1.2" transform="rotate(240 32 32)" />
-  <circle cx="32" cy="32" r="4.5" fill="#08080B" stroke="#F0ECEB" stroke-width="1.2" />
+  <rect width="64" height="64" rx="14" fill="#070709" />
+  <circle cx="32" cy="32" r="24" stroke="#D8D2D3" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="6 4" />
+  <circle cx="32" cy="32" r="18" stroke="#B5122B" stroke-width="2" />
+  <path d="M32 16 C38 21, 39 29, 32 32 C29 27, 29 21, 32 16 Z" fill="#211116" stroke="#D32943" stroke-width="1.2" />
+  <path d="M32 16 C38 21, 39 29, 32 32 C29 27, 29 21, 32 16 Z" fill="#211116" stroke="#D32943" stroke-width="1.2" transform="rotate(120 32 32)" />
+  <path d="M32 16 C38 21, 39 29, 32 32 C29 27, 29 21, 32 16 Z" fill="#211116" stroke="#D32943" stroke-width="1.2" transform="rotate(240 32 32)" />
+  <circle cx="32" cy="32" r="4.5" fill="#070709" stroke="#EAE5E6" stroke-width="1.2" />
 </svg>

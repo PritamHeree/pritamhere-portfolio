@@ -18,10 +18,10 @@ export function EyeEmblemFallback({ className = "h-44 w-44" }: { className?: str
     >
       <defs>
         <radialGradient id="emblem-core-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#D04A57" stopOpacity="0.34" />
-          <stop offset="45%" stopColor="#6F1528" stopOpacity="0.22" />
-          <stop offset="78%" stopColor="#28131B" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#08080B" stopOpacity="0" />
+          <stop offset="0%" stopColor="#D32943" stopOpacity="0.34" />
+          <stop offset="45%" stopColor="#800E20" stopOpacity="0.22" />
+          <stop offset="78%" stopColor="#211116" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="#070709" stopOpacity="0" />
         </radialGradient>
       </defs>
       <circle cx="120" cy="120" r="112" fill="url(#emblem-core-glow)" />
@@ -29,7 +29,7 @@ export function EyeEmblemFallback({ className = "h-44 w-44" }: { className?: str
         cx="120"
         cy="120"
         r="96"
-        stroke="#ADB3BD"
+        stroke="#D8D2D3"
         strokeOpacity="0.35"
         strokeWidth="0.9"
         strokeDasharray="16 8 3 8"
@@ -38,7 +38,7 @@ export function EyeEmblemFallback({ className = "h-44 w-44" }: { className?: str
         cx="120"
         cy="120"
         r="76"
-        stroke="#B9233D"
+        stroke="#B5122B"
         strokeOpacity="0.72"
         strokeWidth="1.6"
       />
@@ -46,7 +46,7 @@ export function EyeEmblemFallback({ className = "h-44 w-44" }: { className?: str
         cx="120"
         cy="120"
         r="58"
-        stroke="#6F1528"
+        stroke="#800E20"
         strokeOpacity="0.78"
         strokeWidth="1"
         strokeDasharray="30 14"
@@ -55,14 +55,14 @@ export function EyeEmblemFallback({ className = "h-44 w-44" }: { className?: str
         <path
           key={deg}
           d="M120 56 C142 74, 146 104, 120 116 C108 100, 108 76, 120 56 Z"
-          fill="#151116"
-          stroke="#B9233D"
+          fill="#111014"
+          stroke="#B5122B"
           strokeWidth="1.2"
           transform={`rotate(${deg} 120 120)`}
         />
       ))}
-      <circle cx="120" cy="120" r="18" fill="#08080B" stroke="#D04A57" strokeWidth="1.2" />
-      <circle cx="120" cy="120" r="7" fill="#B9233D" fillOpacity="0.85" />
+      <circle cx="120" cy="120" r="18" fill="#070709" stroke="#D32943" strokeWidth="1.2" />
+      <circle cx="120" cy="120" r="7" fill="#B5122B" fillOpacity="0.85" />
     </svg>
   );
 }
@@ -111,12 +111,12 @@ export function EyeEmblem3D({ className = "h-48 w-48 sm:h-56 sm:w-56" }: { class
     renderer.domElement.style.display = "block";
     container.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0x28131b, 1.4));
-    const silverKey = new THREE.DirectionalLight(0xadb3bd, 2.2);
+    scene.add(new THREE.AmbientLight(0x211116, 1.4));
+    const silverKey = new THREE.DirectionalLight(0xd8d2d3, 2.2);
     silverKey.position.set(3, 4, 5);
     scene.add(silverKey);
 
-    const crimsonLight = new THREE.PointLight(0xb9233d, 5.5, 14);
+    const crimsonLight = new THREE.PointLight(0xb5122b, 5.5, 14);
     crimsonLight.position.set(0, 0, 2.8);
     scene.add(crimsonLight);
 
@@ -127,7 +127,7 @@ export function EyeEmblem3D({ className = "h-48 w-48 sm:h-56 sm:w-56" }: { class
     const rOuter = new THREE.Mesh(
       new THREE.TorusGeometry(1.52, 0.016, 16, 128),
       new THREE.MeshStandardMaterial({
-        color: 0xadb3bd,
+        color: 0xd8d2d3,
         metalness: 0.9,
         roughness: 0.18,
       })
@@ -138,8 +138,8 @@ export function EyeEmblem3D({ className = "h-48 w-48 sm:h-56 sm:w-56" }: { class
     const rEclipse = new THREE.Mesh(
       new THREE.TorusGeometry(1.24, 0.022, 16, 128),
       new THREE.MeshStandardMaterial({
-        color: 0xb9233d,
-        emissive: 0x6f1528,
+        color: 0xb5122b,
+        emissive: 0x800e20,
         emissiveIntensity: 0.95,
         metalness: 0.72,
         roughness: 0.24,
@@ -151,8 +151,8 @@ export function EyeEmblem3D({ className = "h-48 w-48 sm:h-56 sm:w-56" }: { class
     const coreDisc = new THREE.Mesh(
       new THREE.CylinderGeometry(0.95, 0.95, 0.06, 64),
       new THREE.MeshStandardMaterial({
-        color: 0x151116,
-        emissive: 0x28131b,
+        color: 0x111014,
+        emissive: 0x211116,
         emissiveIntensity: 0.75,
         metalness: 0.8,
         roughness: 0.28,
@@ -170,8 +170,8 @@ export function EyeEmblem3D({ className = "h-48 w-48 sm:h-56 sm:w-56" }: { class
     bladeShape.quadraticCurveTo(-0.08, 0.36, 0, 0);
     const bladeGeo = new THREE.ShapeGeometry(bladeShape, 12);
     const bladeMat = new THREE.MeshStandardMaterial({
-      color: 0x08080b,
-      emissive: 0xb9233d,
+      color: 0x070709,
+      emissive: 0xb5122b,
       emissiveIntensity: 0.5,
       metalness: 0.82,
       roughness: 0.2,
@@ -190,8 +190,8 @@ export function EyeEmblem3D({ className = "h-48 w-48 sm:h-56 sm:w-56" }: { class
     const pupil = new THREE.Mesh(
       new THREE.TorusGeometry(0.22, 0.025, 16, 64),
       new THREE.MeshStandardMaterial({
-        color: 0xd04a57,
-        emissive: 0xb9233d,
+        color: 0xd32943,
+        emissive: 0xb5122b,
         emissiveIntensity: 1.25,
         metalness: 0.65,
         roughness: 0.2,
@@ -204,7 +204,7 @@ export function EyeEmblem3D({ className = "h-48 w-48 sm:h-56 sm:w-56" }: { class
     const tiltRing = new THREE.Mesh(
       new THREE.TorusGeometry(1.68, 0.012, 12, 112),
       new THREE.MeshStandardMaterial({
-        color: 0xadb3bd,
+        color: 0xd8d2d3,
         metalness: 0.88,
         roughness: 0.2,
         transparent: true,

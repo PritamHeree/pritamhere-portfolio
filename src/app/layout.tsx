@@ -119,7 +119,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${caveat.variable} ${bebasNeue.variable}`}
     >
-      <body className="min-h-screen bg-[#08080B] text-[#F0ECEB] antialiased">
+      <body className="min-h-screen bg-[#070709] text-[#EAE5E6] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -128,7 +128,7 @@ export default function RootLayout({
           <SmoothScrollProvider>
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:rounded-[2px] focus:bg-[#B9233D] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#F0ECEB]"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:rounded-[2px] focus:bg-[#B5122B] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#EAE5E6]"
             >
               Skip to main content
             </a>

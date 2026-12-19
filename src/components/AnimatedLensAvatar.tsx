@@ -79,8 +79,8 @@ function LensCanvasFX({ id }: { id: ProfileId }) {
         ctx.lineWidth = 0.9;
         for (const d of drops) {
           ctx.strokeStyle = d.warm
-            ? "rgba(208, 74, 87, 0.34)"
-            : "rgba(173, 179, 189, 0.16)";
+            ? "rgba(211,41,67, 0.34)"
+            : "rgba(216,210,211, 0.16)";
           ctx.beginPath();
           ctx.moveTo(d.x, d.y);
           ctx.lineTo(d.x - 3.2, d.y + d.len);
@@ -96,9 +96,9 @@ function LensCanvasFX({ id }: { id: ProfileId }) {
       } else if (id === "recruiter") {
         const scanY = ((t * 34) % (H + 40)) - 20;
         const grad = ctx.createLinearGradient(0, scanY - 22, 0, scanY + 22);
-        grad.addColorStop(0, "rgba(185, 35, 61, 0)");
-        grad.addColorStop(0.5, "rgba(208, 74, 87, 0.16)");
-        grad.addColorStop(1, "rgba(185, 35, 61, 0)");
+        grad.addColorStop(0, "rgba(181,18,43, 0)");
+        grad.addColorStop(0.5, "rgba(211,41,67, 0.16)");
+        grad.addColorStop(1, "rgba(181,18,43, 0)");
         ctx.fillStyle = grad;
         ctx.fillRect(0, scanY - 22, W, 44);
       } else if (id === "developer") {
@@ -108,15 +108,15 @@ function LensCanvasFX({ id }: { id: ProfileId }) {
           col.y += col.speed;
           if (col.y > H + 12) col.y = -10;
           ctx.fillStyle = col.warm
-            ? "rgba(208, 74, 87, 0.32)"
-            : "rgba(173, 179, 189, 0.22)";
+            ? "rgba(211,41,67, 0.32)"
+            : "rgba(216,210,211, 0.22)";
           ctx.fillText(i % 2 === 0 ? "01" : "::", col.x, col.y);
         }
       } else {
         // Explorer: gentle moonlit stardust twinkle
         for (const s of stars) {
           const alpha = 0.25 + ((Math.sin(t * 2.1 + s.phase) + 1) * 0.5) * 0.65;
-          ctx.fillStyle = `rgba(240, 236, 235, ${alpha.toFixed(2)})`;
+          ctx.fillStyle = `rgba(234,229,230, ${alpha.toFixed(2)})`;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fill();
@@ -128,8 +128,8 @@ function LensCanvasFX({ id }: { id: ProfileId }) {
           const sx = W * 0.88 - p * 90;
           const sy = 14 + p * 52;
           const grad = ctx.createLinearGradient(sx, sy, sx + 28, sy - 16);
-          grad.addColorStop(0, `rgba(240, 236, 235, ${(1 - p) * 0.7})`);
-          grad.addColorStop(1, "rgba(240, 236, 235, 0)");
+          grad.addColorStop(0, `rgba(234,229,230, ${(1 - p) * 0.7})`);
+          grad.addColorStop(1, "rgba(234,229,230, 0)");
           ctx.strokeStyle = grad;
           ctx.lineWidth = 1.2;
           ctx.beginPath();
@@ -172,10 +172,10 @@ export function AnimatedLensAvatar({
   if (!isLg) {
     return (
       <span
-        className={`relative block h-5 w-5 overflow-hidden rounded-[3px] border bg-[#151116] ${
+        className={`relative block h-5 w-5 overflow-hidden rounded-[3px] border bg-[#111014] ${
           id === "debabrata"
-            ? "border-[rgba(185,35,61,0.55)]"
-            : "border-[rgba(173,179,189,0.3)]"
+            ? "border-[rgba(181,18,43,0.55)]"
+            : "border-[rgba(216,210,211,0.3)]"
         }`}
       >
         <Image
@@ -191,10 +191,10 @@ export function AnimatedLensAvatar({
 
   return (
     <span
-      className={`relative block aspect-[4/5] w-36 overflow-hidden rounded-lg border bg-[#08080B] sm:w-40 md:w-44 ${
+      className={`relative block aspect-[4/5] w-36 overflow-hidden rounded-lg border bg-[#070709] sm:w-40 md:w-44 ${
         id === "debabrata"
-          ? "border-[rgba(185,35,61,0.55)] shadow-[0_0_30px_-10px_rgba(185,35,61,0.4)]"
-          : "border-[rgba(173,179,189,0.28)]"
+          ? "border-[rgba(181,18,43,0.55)] shadow-[0_0_30px_-10px_rgba(181,18,43,0.4)]"
+          : "border-[rgba(216,210,211,0.28)]"
       }`}
     >
       {/* Subtle breathing float on the supplied persona photograph */}
@@ -244,7 +244,7 @@ export function AnimatedLensAvatar({
       {/* Gentle dark frame vignette matching portfolio tone */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#08080B]/55 via-transparent to-[#08080B]/15"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#070709]/55 via-transparent to-[#070709]/15"
       />
     </span>
   );

@@ -45,8 +45,8 @@ export function ProfileImage({
         <div
           className={`relative p-2 shadow-[0_24px_56px_-18px_rgba(0,0,0,0.65)] ${
             isNeutral
-              ? "border border-[#151116]/20 bg-[#F0ECEB]"
-              : "border border-[rgba(173,179,189,0.24)] bg-[#151116]"
+              ? "border border-[#111014]/20 bg-[#EAE5E6]"
+              : "border border-[rgba(216,210,211,0.24)] bg-[#111014]"
           }`}
         >
           {/* Architectural registration ticks */}
@@ -54,20 +54,20 @@ export function ProfileImage({
             aria-hidden="true"
             style={{ transform: "translateZ(18px)" }}
             className={`pointer-events-none absolute -top-px -left-px h-3.5 w-3.5 border-t border-l ${
-              isNeutral ? "border-[#151116]" : "border-[#B9233D]"
+              isNeutral ? "border-[#111014]" : "border-[#B5122B]"
             }`}
           />
           <span
             aria-hidden="true"
             style={{ transform: "translateZ(18px)" }}
             className={`pointer-events-none absolute -right-px -bottom-px h-3.5 w-3.5 border-r border-b ${
-              isNeutral ? "border-[#151116]" : "border-[#B9233D]"
+              isNeutral ? "border-[#111014]" : "border-[#B5122B]"
             }`}
           />
 
           <div
             className={`relative aspect-[1024/948] w-full overflow-hidden ${
-              isNeutral ? "bg-[#E6E6E4]" : "bg-[#08080B]"
+              isNeutral ? "bg-[#E6E6E4]" : "bg-[#070709]"
             }`}
           >
             <Image
@@ -83,7 +83,7 @@ export function ProfileImage({
             {!isNeutral ? (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#151116]/70 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#111014]/70 to-transparent"
               />
             ) : null}
           </div>
@@ -93,8 +93,8 @@ export function ProfileImage({
               style={{ transform: "translateZ(10px)" }}
               className={`mt-2 flex items-center justify-between border-t px-1.5 pt-2 pb-1 font-mono text-[11px] ${
                 isNeutral
-                  ? "border-[#151116]/15 text-[#151116]"
-                  : "border-[rgba(173,179,189,0.12)] text-[#ADB3BD]"
+                  ? "border-[#111014]/15 text-[#111014]"
+                  : "border-[rgba(216,210,211,0.12)] text-[#D8D2D3]"
               }`}
             >
               <span className="inline-flex items-center gap-2 truncate">
@@ -103,7 +103,7 @@ export function ProfileImage({
               </span>
               <span
                 className={`shrink-0 ${
-                  isNeutral ? "text-[#4A3A42]" : "text-[#B9233D]"
+                  isNeutral ? "text-[#4A3A42]" : "text-[#B5122B]"
                 }`}
               >
                 Dhaka, BD

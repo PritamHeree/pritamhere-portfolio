@@ -20,13 +20,13 @@ export function ResumeSection({ onOpenModal }: { onOpenModal: () => void }) {
         <div className="editorial-surface p-7 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs tracking-[0.2em] text-[#B9233D] uppercase">
+              <p className="font-mono text-xs tracking-[0.2em] text-[#B5122B] uppercase">
                 FINALE DOSSIER // CURRICULUM VITAE
               </p>
-              <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#F0ECEB] sm:text-3xl">
+              <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[#EAE5E6] sm:text-3xl">
                 {profile.fullName} — Résumé Sheet
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#ADB3BD]">
+              <p className="mt-2 text-sm leading-relaxed text-[#D8D2D3]">
                 {profile.title} · {educationRecord.institution} (
                 {educationRecord.degree}). {profile.resume.note}
               </p>
@@ -35,7 +35,7 @@ export function ResumeSection({ onOpenModal }: { onOpenModal: () => void }) {
                 {researchInterests.slice(0, 4).map((r) => (
                   <span
                     key={r.id}
-                    className="border border-[rgba(173,179,189,0.18)] bg-[#08080B] px-2.5 py-1 font-mono text-[11px] text-[#ADB3BD]"
+                    className="border border-[rgba(216,210,211,0.18)] bg-[#070709] px-2.5 py-1 font-mono text-[11px] text-[#D8D2D3]"
                   >
                     {r.name}
                   </span>
@@ -48,7 +48,7 @@ export function ResumeSection({ onOpenModal }: { onOpenModal: () => void }) {
                 type="button"
                 onClick={onOpenModal}
                 data-cursor="view"
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#B9233D] px-5 py-3 font-mono text-xs font-semibold tracking-wider text-[#F0ECEB] uppercase transition hover:bg-[#F0ECEB] hover:text-[#08080B]"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#B5122B] px-5 py-3 font-mono text-xs font-semibold tracking-wider text-[#EAE5E6] uppercase transition hover:bg-[#EAE5E6] hover:text-[#070709]"
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 <span>Inspect Dossier</span>
@@ -57,7 +57,7 @@ export function ResumeSection({ onOpenModal }: { onOpenModal: () => void }) {
               <a
                 href={profile.resume.href}
                 download={profile.resume.filename}
-                className="inline-flex items-center gap-2 rounded-[2px] border border-[rgba(173,179,189,0.3)] bg-[#08080B] px-5 py-3 font-mono text-xs font-medium tracking-wider text-[#F0ECEB] uppercase transition hover:border-[#B9233D] hover:text-[#B9233D]"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-[rgba(216,210,211,0.3)] bg-[#070709] px-5 py-3 font-mono text-xs font-medium tracking-wider text-[#EAE5E6] uppercase transition hover:border-[#B5122B] hover:text-[#B5122B]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download PDF</span>
@@ -98,14 +98,14 @@ export function ResumeModal({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 12 }}
         transition={{ duration: 0.3, ease: EASE }}
-        className="flex h-[86vh] w-full max-w-4xl flex-col overflow-hidden border border-[rgba(173,179,189,0.25)] bg-[#151116] shadow-2xl"
+        className="flex h-[86vh] w-full max-w-4xl flex-col overflow-hidden border border-[rgba(216,210,211,0.25)] bg-[#111014] shadow-2xl"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(173,179,189,0.16)] px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(216,210,211,0.16)] px-5 py-3.5">
           <div>
-            <p className="font-mono text-xs font-semibold text-[#F0ECEB]">
+            <p className="font-mono text-xs font-semibold text-[#EAE5E6]">
               {profile.fullName} — Curriculum Vitae
             </p>
-            <p className="font-mono text-[11px] text-[#999096]">
+            <p className="font-mono text-[11px] text-[#ABA3A9]">
               {profile.title} · {profile.location}
             </p>
           </div>
@@ -115,7 +115,7 @@ export function ResumeModal({ onClose }: { onClose: () => void }) {
               href={profile.resume.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 border border-[rgba(173,179,189,0.22)] px-3 py-1.5 font-mono text-[11px] text-[#ADB3BD] hover:border-[#B9233D] hover:text-[#B9233D]"
+              className="inline-flex items-center gap-1 border border-[rgba(216,210,211,0.22)] px-3 py-1.5 font-mono text-[11px] text-[#D8D2D3] hover:border-[#B5122B] hover:text-[#B5122B]"
             >
               <span>Open PDF</span>
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function ResumeModal({ onClose }: { onClose: () => void }) {
             <a
               href={profile.resume.href}
               download={profile.resume.filename}
-              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#B9233D] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#F0ECEB] uppercase hover:bg-[#F0ECEB] hover:text-[#08080B]"
+              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#B5122B] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#EAE5E6] uppercase hover:bg-[#EAE5E6] hover:text-[#070709]"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Download</span>
@@ -134,16 +134,16 @@ export function ResumeModal({ onClose }: { onClose: () => void }) {
               onClick={onClose}
               aria-label="Close resume modal"
               data-cursor="close"
-              className="p-1.5 text-[#ADB3BD] hover:text-[#F0ECEB]"
+              className="p-1.5 text-[#D8D2D3] hover:text-[#EAE5E6]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto bg-[#08080B] p-4 sm:p-6">
-          <div className="mx-auto max-w-3xl space-y-6 border border-[#151116]/15 bg-[#F0ECEB] p-6 text-[#151116] shadow-xl sm:p-9">
-              <div className="border-b border-[#151116]/20 pb-4">
+        <div className="flex-1 overflow-y-auto bg-[#070709] p-4 sm:p-6">
+          <div className="mx-auto max-w-3xl space-y-6 border border-[#111014]/15 bg-[#EAE5E6] p-6 text-[#111014] shadow-xl sm:p-9">
+              <div className="border-b border-[#111014]/20 pb-4">
                 <h3 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
                   DEBABRATA PRITAM
                 </h3>
@@ -193,7 +193,7 @@ export function ResumeModal({ onClose }: { onClose: () => void }) {
                 <div className="mt-2 space-y-1.5 text-xs text-[#4A3A42]">
                   {skillCategories.map((c) => (
                     <p key={c.id}>
-                      <span className="font-semibold text-[#151116]">
+                      <span className="font-semibold text-[#111014]">
                         {c.title}:
                       </span>{" "}
                       {c.items.join(", ")}
@@ -209,7 +209,7 @@ export function ResumeModal({ onClose }: { onClose: () => void }) {
                 <div className="mt-2 space-y-2 text-xs text-[#4A3A42]">
                   {projects.slice(0, 5).map((p) => (
                     <p key={p.slug}>
-                      <span className="font-semibold text-[#151116]">
+                      <span className="font-semibold text-[#111014]">
                         {p.title} ({p.year}):
                       </span>{" "}
                       {p.tagline}

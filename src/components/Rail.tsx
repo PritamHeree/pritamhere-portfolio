@@ -24,7 +24,7 @@ export function RailButtons({
         type="button"
         onClick={() => scrollByAmount(-1)}
         aria-label="Scroll rail left"
-        className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(173,179,189,0.22)] bg-[#08080B]/90 text-[#F0ECEB] opacity-0 shadow-lg backdrop-blur transition-opacity duration-200 group-hover/rail:opacity-100 hover:border-[#B9233D] hover:text-[#B9233D]"
+        className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(216,210,211,0.22)] bg-[#070709]/90 text-[#EAE5E6] opacity-0 shadow-lg backdrop-blur transition-opacity duration-200 group-hover/rail:opacity-100 hover:border-[#B5122B] hover:text-[#B5122B]"
       >
         <ChevronLeft className="h-5 w-5" aria-hidden="true" />
       </button>
@@ -33,7 +33,7 @@ export function RailButtons({
         type="button"
         onClick={() => scrollByAmount(1)}
         aria-label="Scroll rail right"
-        className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(173,179,189,0.22)] bg-[#08080B]/90 text-[#F0ECEB] opacity-0 shadow-lg backdrop-blur transition-opacity duration-200 group-hover/rail:opacity-100 hover:border-[#B9233D] hover:text-[#B9233D]"
+        className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(216,210,211,0.22)] bg-[#070709]/90 text-[#EAE5E6] opacity-0 shadow-lg backdrop-blur transition-opacity duration-200 group-hover/rail:opacity-100 hover:border-[#B5122B] hover:text-[#B5122B]"
       >
         <ChevronRight className="h-5 w-5" aria-hidden="true" />
       </button>

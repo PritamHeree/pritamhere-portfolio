@@ -8,7 +8,7 @@ export function SeriesMark({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <KakashiMotif className="h-5 w-5" />
-      <span className="font-mono text-[10px] font-semibold tracking-[0.32em] text-[#B9233D] uppercase">
+      <span className="font-mono text-[10px] font-semibold tracking-[0.32em] text-[#B5122B] uppercase">
         CALM · SERIES
       </span>
     </span>
@@ -31,26 +31,26 @@ export function GoldenHourArtwork() {
     >
       <defs>
         <radialGradient id="gh-sun-glow" cx="50%" cy="46%" r="48%">
-          <stop offset="0%" stopColor="#F0ECEB" stopOpacity="0.95" />
-          <stop offset="18%" stopColor="#B9233D" stopOpacity="0.82" />
-          <stop offset="48%" stopColor="#999096" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#08080B" stopOpacity="0" />
+          <stop offset="0%" stopColor="#EAE5E6" stopOpacity="0.95" />
+          <stop offset="18%" stopColor="#B5122B" stopOpacity="0.82" />
+          <stop offset="48%" stopColor="#ABA3A9" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#070709" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="gh-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#08080B" />
-          <stop offset="56%" stopColor="#28131B" />
+          <stop offset="0%" stopColor="#070709" />
+          <stop offset="56%" stopColor="#211116" />
           <stop offset="100%" stopColor="#10151A" />
         </linearGradient>
       </defs>
 
       <rect width="640" height="420" fill="url(#gh-sky)" />
       <circle cx="320" cy="190" r="190" fill="url(#gh-sun-glow)" />
-      <circle cx="320" cy="192" r="44" fill="#B9233D" fillOpacity="0.88" />
+      <circle cx="320" cy="192" r="44" fill="#B5122B" fillOpacity="0.88" />
       <circle
         cx="320"
         cy="192"
         r="68"
-        stroke="#B9233D"
+        stroke="#B5122B"
         strokeOpacity="0.32"
         strokeWidth="1"
         strokeDasharray="4 6"
@@ -59,37 +59,37 @@ export function GoldenHourArtwork() {
       {/* Distant calm ridge */}
       <path
         d="M0 242 C95 215, 195 236, 305 224 C420 212, 535 235, 640 220 L640 250 L0 250 Z"
-        fill="#151116"
+        fill="#111014"
         fillOpacity="0.9"
       />
 
       {/* Horizon shimmer reflection & ocean wave contours */}
-      <rect x="0" y="246" width="640" height="174" fill="#08080B" />
-      <ellipse cx="320" cy="258" rx="140" ry="7" fill="#B9233D" fillOpacity="0.36" />
-      <ellipse cx="320" cy="276" rx="95" ry="5" fill="#B9233D" fillOpacity="0.24" />
-      <ellipse cx="320" cy="296" rx="58" ry="4" fill="#B9233D" fillOpacity="0.16" />
+      <rect x="0" y="246" width="640" height="174" fill="#070709" />
+      <ellipse cx="320" cy="258" rx="140" ry="7" fill="#B5122B" fillOpacity="0.36" />
+      <ellipse cx="320" cy="276" rx="95" ry="5" fill="#B5122B" fillOpacity="0.24" />
+      <ellipse cx="320" cy="296" rx="58" ry="4" fill="#B5122B" fillOpacity="0.16" />
 
       <path
         d="M40 264 Q180 254 320 266 T600 262"
-        stroke="#999096"
+        stroke="#ABA3A9"
         strokeOpacity="0.45"
         strokeWidth="1.2"
       />
       <path
         d="M20 294 Q170 282 320 298 T620 290"
-        stroke="#B9233D"
+        stroke="#B5122B"
         strokeOpacity="0.32"
         strokeWidth="1.1"
       />
       <path
         d="M70 330 Q210 318 330 334 T590 326"
-        stroke="#999096"
+        stroke="#ABA3A9"
         strokeOpacity="0.28"
         strokeWidth="1"
       />
       <path
         d="M110 364 Q250 356 340 368 T550 360"
-        stroke="#ADB3BD"
+        stroke="#D8D2D3"
         strokeOpacity="0.18"
         strokeWidth="1"
       />
@@ -145,14 +145,14 @@ export function PosterBackdrop({
         className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
-            "repeating-linear-gradient(0deg, rgba(240, 236, 235,0.4) 0px, rgba(240, 236, 235,0.4) 1px, transparent 1px, transparent 4px)",
+            "repeating-linear-gradient(0deg, rgba(234,229,230,0.4) 0px, rgba(234,229,230,0.4) 1px, transparent 1px, transparent 4px)",
         }}
       />
       {children}
       {/* Deep vignette for crisp foreground text legibility */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080B] via-[#08080B]/45 to-[#08080B]/15"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/45 to-[#070709]/15"
       />
     </div>
   );

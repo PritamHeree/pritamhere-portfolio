@@ -12,7 +12,7 @@ export function KakashiMotif({ className = "h-12 w-12" }: { className?: string }
         cx="32"
         cy="32"
         r="26"
-        stroke="#ADB3BD"
+        stroke="#D8D2D3"
         strokeOpacity="0.4"
         strokeWidth="1.2"
         strokeDasharray="6 4"
@@ -22,7 +22,7 @@ export function KakashiMotif({ className = "h-12 w-12" }: { className?: string }
         cx="32"
         cy="32"
         r="19"
-        stroke="#B9233D"
+        stroke="#B5122B"
         strokeOpacity="0.82"
         strokeWidth="1.4"
       />
@@ -31,13 +31,13 @@ export function KakashiMotif({ className = "h-12 w-12" }: { className?: string }
         <path
           key={deg}
           d="M32 16 C38 21, 39 29, 32 32 C29 27, 29 21, 32 16 Z"
-          fill="#28131B"
-          stroke="#D04A57"
+          fill="#211116"
+          stroke="#D32943"
           strokeWidth="1"
           transform={`rotate(${deg} 32 32)`}
         />
       ))}
-      <circle cx="32" cy="32" r="4.5" fill="#08080B" stroke="#F0ECEB" strokeWidth="1" />
+      <circle cx="32" cy="32" r="4.5" fill="#070709" stroke="#EAE5E6" strokeWidth="1" />
     </svg>
   );
 }

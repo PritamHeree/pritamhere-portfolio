@@ -5,7 +5,7 @@ import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 
 /**
- * Refined static crimson-eclipse SVG fallback used during initial hydration,
+ * Refined static orbital SVG fallback used during initial hydration,
  * on compact mobile viewports, when prefers-reduced-motion is enabled,
  * or if WebGL context initialization fails.
  */
@@ -21,19 +21,19 @@ export function QuietOrbitFallback() {
         fill="none"
       >
         <defs>
-          <radialGradient id="crimson-eclipse-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="36%" stopColor="#08080B" stopOpacity="1" />
-            <stop offset="56%" stopColor="#6F1528" stopOpacity="0.46" />
-            <stop offset="72%" stopColor="#B9233D" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#08080B" stopOpacity="0" />
+          <radialGradient id="orbital-halo-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="36%" stopColor="#070709" stopOpacity="1" />
+            <stop offset="56%" stopColor="#800E20" stopOpacity="0.46" />
+            <stop offset="72%" stopColor="#B5122B" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#070709" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <circle cx="210" cy="210" r="196" fill="url(#crimson-eclipse-glow)" />
+        <circle cx="210" cy="210" r="196" fill="url(#orbital-halo-glow)" />
         <circle
           cx="210"
           cy="210"
           r="178"
-          stroke="#ADB3BD"
+          stroke="#D8D2D3"
           strokeOpacity="0.28"
           strokeWidth="1"
           strokeDasharray="20 8 4 8"
@@ -44,7 +44,7 @@ export function QuietOrbitFallback() {
           rx="186"
           ry="72"
           transform="rotate(-20 210 210)"
-          stroke="#ADB3BD"
+          stroke="#D8D2D3"
           strokeOpacity="0.32"
           strokeWidth="1"
         />
@@ -52,7 +52,7 @@ export function QuietOrbitFallback() {
           cx="210"
           cy="210"
           r="138"
-          stroke="#B9233D"
+          stroke="#B5122B"
           strokeOpacity="0.52"
           strokeWidth="1.4"
         />
@@ -60,22 +60,22 @@ export function QuietOrbitFallback() {
           cx="210"
           cy="210"
           r="124"
-          stroke="#6F1528"
+          stroke="#800E20"
           strokeOpacity="0.44"
           strokeWidth="1"
           strokeDasharray="40 20"
         />
         <path
           d="M336 86 C356 80 374 96 364 114 C350 104 340 102 326 106 C332 98 332 92 336 86 Z"
-          fill="#151116"
-          stroke="#ADB3BD"
+          fill="#111014"
+          stroke="#D8D2D3"
           strokeOpacity="0.3"
           strokeWidth="0.8"
         />
         <path
           d="M78 308 C58 318 46 304 54 286 C66 294 76 296 90 290 C84 298 82 303 78 308 Z"
-          fill="#151116"
-          stroke="#B9233D"
+          fill="#111014"
+          stroke="#B5122B"
           strokeOpacity="0.48"
           strokeWidth="0.8"
         />
@@ -92,11 +92,11 @@ function createSoftGlowTexture(): THREE.CanvasTexture | null {
   if (!ctx) return null;
 
   const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 30);
-  grad.addColorStop(0, "rgba(208, 74, 87, 0.44)");
-  grad.addColorStop(0.35, "rgba(185, 35, 61, 0.18)");
-  grad.addColorStop(0.68, "rgba(111, 21, 40, 0.06)");
-  grad.addColorStop(0.95, "rgba(8, 8, 11, 0)");
-  grad.addColorStop(1, "rgba(8, 8, 11, 0)");
+  grad.addColorStop(0, "rgba(211,41,67, 0.44)");
+  grad.addColorStop(0.35, "rgba(181,18,43, 0.18)");
+  grad.addColorStop(0.68, "rgba(128,14,32, 0.06)");
+  grad.addColorStop(0.95, "rgba(7,7,9, 0)");
+  grad.addColorStop(1, "rgba(7,7,9, 0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 64, 64);
 
@@ -172,17 +172,17 @@ export function QuietOrbitCanvas() {
     renderer.domElement.style.display = "block";
     container.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0x28131b, 1.1));
+    scene.add(new THREE.AmbientLight(0x211116, 1.1));
 
-    const moonKey = new THREE.DirectionalLight(0xadb3bd, 1.9);
+    const moonKey = new THREE.DirectionalLight(0xd8d2d3, 1.9);
     moonKey.position.set(3.6, 4.0, 5.0);
     scene.add(moonKey);
 
-    const crimsonRim = new THREE.PointLight(0xb9233d, 4.4, 14);
+    const crimsonRim = new THREE.PointLight(0xb5122b, 4.4, 14);
     crimsonRim.position.set(-2.4, 0.8, 2.4);
     scene.add(crimsonRim);
 
-    const scarletLight = new THREE.PointLight(0xd04a57, 2.5, 12);
+    const scarletLight = new THREE.PointLight(0xd32943, 2.5, 12);
     scarletLight.position.set(2.6, -1.6, 2.8);
     scene.add(scarletLight);
 
@@ -207,7 +207,7 @@ export function QuietOrbitCanvas() {
     const outerRing = new THREE.Mesh(
       new THREE.TorusGeometry(2.3, 0.012, 16, 128),
       new THREE.MeshStandardMaterial({
-        color: 0xadb3bd,
+        color: 0xd8d2d3,
         metalness: 0.88,
         roughness: 0.18,
         transparent: true,
@@ -219,7 +219,7 @@ export function QuietOrbitCanvas() {
 
     const tickGeo = new THREE.BoxGeometry(0.016, 0.12, 0.012);
     const tickMat = new THREE.MeshStandardMaterial({
-      color: 0xadb3bd,
+      color: 0xd8d2d3,
       metalness: 0.8,
       roughness: 0.24,
       transparent: true,
@@ -240,8 +240,8 @@ export function QuietOrbitCanvas() {
 
     // Primary crimson eclipse ring
     const eclipseRingMat = new THREE.MeshStandardMaterial({
-      color: 0xb9233d,
-      emissive: 0x6f1528,
+      color: 0xb5122b,
+      emissive: 0x800e20,
       emissiveIntensity: 0.85,
       metalness: 0.74,
       roughness: 0.24,
@@ -263,8 +263,8 @@ export function QuietOrbitCanvas() {
     bladeShape.quadraticCurveTo(0.05, 0.21, 0, 0);
     const bladeGeo = new THREE.ShapeGeometry(bladeShape, 12);
     const bladeMat = new THREE.MeshStandardMaterial({
-      color: 0x151116,
-      emissive: 0xb9233d,
+      color: 0x111014,
+      emissive: 0xb5122b,
       emissiveIntensity: 0.42,
       metalness: 0.8,
       roughness: 0.22,
@@ -286,7 +286,7 @@ export function QuietOrbitCanvas() {
     const inclinedRing = new THREE.Mesh(
       new THREE.TorusGeometry(2.08, 0.01, 14, 112),
       new THREE.MeshStandardMaterial({
-        color: 0x999096,
+        color: 0xaba3a9,
         metalness: 0.84,
         roughness: 0.22,
         transparent: true,
@@ -299,8 +299,8 @@ export function QuietOrbitCanvas() {
     // 16 drifting obsidian crow feathers
     const featherGeo = createFeatherGeometry();
     const featherDarkMat = new THREE.MeshStandardMaterial({
-      color: 0x151116,
-      emissive: 0x28131b,
+      color: 0x111014,
+      emissive: 0x211116,
       emissiveIntensity: 0.3,
       metalness: 0.72,
       roughness: 0.34,
@@ -309,8 +309,8 @@ export function QuietOrbitCanvas() {
       opacity: 0.9,
     });
     const featherRimMat = new THREE.MeshStandardMaterial({
-      color: 0x28131b,
-      emissive: 0x6f1528,
+      color: 0x211116,
+      emissive: 0x800e20,
       emissiveIntensity: 0.42,
       metalness: 0.78,
       roughness: 0.26,

@@ -89,7 +89,7 @@ export function PlayIntro({ onClose }: { onClose: () => void }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[130] overflow-hidden bg-[#08080B]"
+      className="fixed inset-0 z-[130] overflow-hidden bg-[#070709]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -123,7 +123,7 @@ export function PlayIntro({ onClose }: { onClose: () => void }) {
       </motion.div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_45%,rgba(185,35,61,0.16),transparent_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_45%,rgba(181,18,43,0.16),transparent_72%)]"
       />
 
       {/* Slide Progress Indicators */}
@@ -135,7 +135,7 @@ export function PlayIntro({ onClose }: { onClose: () => void }) {
               className="h-[3px] flex-1 overflow-hidden rounded bg-white/15"
             >
               <motion.div
-                className="h-full origin-left bg-[#B9233D]"
+                className="h-full origin-left bg-[#B5122B]"
                 style={{
                   scaleX:
                     i === index && phase === "reel"
@@ -162,11 +162,11 @@ export function PlayIntro({ onClose }: { onClose: () => void }) {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.45, ease: EASE }}
             >
-              <p className="mb-3 font-mono text-[11px] font-bold tracking-[0.4em] text-[#B9233D] uppercase sm:text-xs">
+              <p className="mb-3 font-mono text-[11px] font-bold tracking-[0.4em] text-[#B5122B] uppercase sm:text-xs">
                 Episode {String(index + 1).padStart(2, "0")} · {slide.kicker}
               </p>
               <h2
-                className="font-cinema leading-[0.88] text-[#F0ECEB]"
+                className="font-cinema leading-[0.88] text-[#EAE5E6]"
                 style={{ fontSize: "clamp(2.8rem, 9vw, 7.5rem)" }}
               >
                 {slide.title}
@@ -175,7 +175,7 @@ export function PlayIntro({ onClose }: { onClose: () => void }) {
                 {slide.lines.map((line) => (
                   <p
                     key={line}
-                    className="text-base text-[#F0ECEB]/85 sm:text-xl"
+                    className="text-base text-[#EAE5E6]/85 sm:text-xl"
                   >
                     {line}
                   </p>
@@ -186,7 +186,7 @@ export function PlayIntro({ onClose }: { onClose: () => void }) {
                   {slide.chips.map((c) => (
                     <span
                       key={c}
-                      className="border border-[rgba(173,179,189,0.22)] bg-[#151116]/80 px-3 py-1 font-mono text-xs text-[#ADB3BD]"
+                      className="border border-[rgba(216,210,211,0.22)] bg-[#111014]/80 px-3 py-1 font-mono text-xs text-[#D8D2D3]"
                     >
                       {c}
                     </span>
@@ -203,10 +203,10 @@ export function PlayIntro({ onClose }: { onClose: () => void }) {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, ease: EASE }}
             >
-              <p className="font-cinema text-5xl text-[#F0ECEB] sm:text-7xl">
+              <p className="font-cinema text-5xl text-[#EAE5E6] sm:text-7xl">
                 CALM IN CHAOS
               </p>
-              <p className="mt-2 font-mono text-xs font-semibold tracking-[0.35em] text-[#B9233D] uppercase">
+              <p className="mt-2 font-mono text-xs font-semibold tracking-[0.35em] text-[#B5122B] uppercase">
                 DEBABRATA PRITAM
               </p>
             </motion.div>
@@ -241,12 +241,12 @@ export function PlayIntro({ onClose }: { onClose: () => void }) {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? "Resume reel" : "Pause reel"}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 font-mono text-xs text-[#F0ECEB] transition hover:border-[#B9233D] hover:text-[#B9233D]"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 font-mono text-xs text-[#EAE5E6] transition hover:border-[#B5122B] hover:text-[#B5122B]"
             >
               {paused ? "▶" : "❚❚"}
             </button>
           ) : null}
-          <span className="hidden font-mono text-[11px] tracking-[0.18em] text-[#999096] sm:block">
+          <span className="hidden font-mono text-[11px] tracking-[0.18em] text-[#ABA3A9] sm:block">
             SPACE · ← → · ESC
           </span>
         </div>
@@ -255,7 +255,7 @@ export function PlayIntro({ onClose }: { onClose: () => void }) {
           type="button"
           onClick={onClose}
           data-cursor="close"
-          className="rounded-full bg-[#F0ECEB] px-5 py-2.5 font-mono text-xs font-bold tracking-[0.14em] text-[#08080B] uppercase transition hover:bg-[#B9233D] hover:text-[#F0ECEB]"
+          className="rounded-full bg-[#EAE5E6] px-5 py-2.5 font-mono text-xs font-bold tracking-[0.14em] text-[#070709] uppercase transition hover:bg-[#B5122B] hover:text-[#EAE5E6]"
         >
           Back to Portfolio
         </button>
