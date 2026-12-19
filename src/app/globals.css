@@ -189,3 +189,111 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #800E20;
 }
+
+/* ------------------------------------------------------------------ */
+/* Opening live-wallpaper layers (compositor-only transforms/opacity)  */
+/* ------------------------------------------------------------------ */
+
+@keyframes lw-drift {
+  0% {
+    transform: scale(1.045) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.085) translate3d(-1.1%, 0.7%, 0);
+  }
+}
+
+.lw-drift {
+  transform-origin: 50% 45%;
+  animation: lw-drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes lw-cloud {
+  0% {
+    transform: translate3d(-3.5%, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(3.5%, -1.5%, 0) scale(1.05);
+  }
+}
+
+.lw-cloud {
+  animation: lw-cloud 38s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.lw-cloud-reverse {
+  animation: lw-cloud 46s ease-in-out -14s infinite alternate-reverse;
+  will-change: transform;
+}
+
+@keyframes lw-halo {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.055);
+  }
+}
+
+.lw-halo {
+  mix-blend-mode: screen;
+  animation: lw-halo 7.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes lw-seal {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lw-seal {
+  animation: lw-seal 78s linear infinite;
+  transform-origin: 50% 50%;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+@keyframes lw-ember {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate3d(var(--lw-ember-x, 14px), -42vh, 0) scale(0.55);
+    opacity: 0;
+  }
+}
+
+.lw-ember {
+  animation: lw-ember var(--lw-ember-dur, 16s) linear infinite;
+  animation-delay: var(--lw-ember-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.lw-paused,
+.lw-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lw-drift,
+  .lw-cloud,
+  .lw-cloud-reverse,
+  .lw-halo,
+  .lw-seal,
+  .lw-ember {
+    animation: none !important;
+  }
+}

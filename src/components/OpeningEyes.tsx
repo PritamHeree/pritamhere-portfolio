@@ -3,16 +3,25 @@
 import { useEffect, useRef } from "react";
 
 interface OpeningEyesProps {
-  /** Whether to skip animation and render settled open eyes (reduced-motion). */
+  /** Skip the opening/blink motion and render settled, fully open eyes. */
   reducedMotion?: boolean;
-  /** Callback invoked when eyes finish opening & blinking (~2.2s). */
+  /** Called once the first opening sweep reaches fully open. */
   onSequenceReady?: () => void;
 }
 
 /**
- * Large original sculptural pair of closed -> opening -> blinking crimson eyes
- * built with smooth requestAnimationFrame-driven SVG Bezier eyelids.
- * Zero React re-renders per frame; clean disposal on unmount.
+ * Original Sharingan-inspired pair of eyes for the opening screen.
+ *
+ * Timing is modelled on the supplied eye reference (measured with a luminance
+ * envelope: closed -> ~1s opening -> held gaze -> quick blink -> slow close ->
+ * closed rest -> reopen; source loop ≈ 7.5s per cycle). The intro starts the
+ * first opening at 260ms so the identity reveal can begin at ~1s; later cycles
+ * keep the same slow-close / rest / reopen rhythm. We do not embed the
+ * reference video itself: its creator/licence could not be confirmed.
+ *
+ * All per-frame work is tiny SVG attribute writes via requestAnimationFrame;
+ * there are no React re-renders, animations pause while the tab is hidden,
+ * and the effect fully cancels on unmount.
  */
 export function OpeningEyes({
   reducedMotion = false,
@@ -24,47 +33,47 @@ export function OpeningEyes({
   const upperR = useRef<SVGPathElement | null>(null);
   const lowerR = useRef<SVGPathElement | null>(null);
   const clipR = useRef<SVGPathElement | null>(null);
-  const triadL = useRef<SVGGElement | null>(null);
-  const triadR = useRef<SVGGElement | null>(null);
-  const irisGlowL = useRef<SVGCircleElement | null>(null);
-  const irisGlowR = useRef<SVGCircleElement | null>(null);
+  const irisL = useRef<SVGGElement | null>(null);
+  const irisR = useRef<SVGGElement | null>(null);
+  const tomoeL = useRef<SVGGElement | null>(null);
+  const tomoeR = useRef<SVGGElement | null>(null);
   const ambientGlow = useRef<HTMLDivElement | null>(null);
   const readyFired = useRef(false);
 
   useEffect(() => {
-    const applyState = (openness: number, rotDeg: number, glowAmt: number) => {
-      // Sculpted almond eyelid coordinates (each eye socket viewBox: 0 0 220 96, center y=48)
-      const upY = 48 - openness * 37; // Closed: 48 (flat seam), Open: 11 (arched lid)
-      const loY = 48 + openness * 34; // Closed: 48 (flat seam), Open: 82 (soft curve)
+    const closedUpper = "M 10 72 C 66 72 218 70 290 62";
+    const closedLower = "M 10 72 C 68 72 224 74 290 62";
+    const closedClip = `${closedUpper} C 224 74 68 72 10 72 Z`;
 
-      // Slight expressive asymmetry (outer corner slightly raised)
-      const dUpper = `M 14 52 C 58 ${upY.toFixed(2)}, 154 ${(upY - 3).toFixed(2)}, 206 43`;
-      const dLower = `M 14 52 C 62 ${loY.toFixed(2)}, 156 ${(loY - 2).toFixed(2)}, 206 43`;
-      const dClip = `${dUpper} C 156 ${(loY - 2).toFixed(2)}, 62 ${loY.toFixed(2)}, 14 52 Z`;
+    const applyState = (
+      openness: number,
+      gazeX: number,
+      gazeY: number,
+      rotation: number
+    ) => {
+      const topY = 72 - openness * 52;
+      const bottomY = 72 + openness * 36;
 
-      if (upperL.current) upperL.current.setAttribute("d", dUpper);
-      if (lowerL.current) lowerL.current.setAttribute("d", dLower);
-      if (clipL.current) clipL.current.setAttribute("d", dClip);
+      const upper = `M 10 72 C 66 ${topY.toFixed(2)} 218 ${(topY - 2).toFixed(2)} 290 62`;
+      const lower = `M 10 72 C 68 ${bottomY.toFixed(2)} 224 ${(bottomY + 2).toFixed(2)} 290 62`;
+      const clip = `${upper} C 224 ${(bottomY + 2).toFixed(2)} 68 ${bottomY.toFixed(2)} 10 72 Z`;
 
-      // Right eye mirrors left eye horizontally around x=110
-      if (upperR.current) upperR.current.setAttribute("d", dUpper);
-      if (lowerR.current) lowerR.current.setAttribute("d", dLower);
-      if (clipR.current) clipR.current.setAttribute("d", dClip);
+      for (const el of [upperL.current, upperR.current]) el?.setAttribute("d", upper);
+      for (const el of [lowerL.current, lowerR.current]) el?.setAttribute("d", lower);
+      for (const el of [clipL.current, clipR.current]) el?.setAttribute("d", clip);
 
-      const rot = `rotate(${rotDeg.toFixed(1)}deg)`;
-      if (triadL.current) triadL.current.style.transform = rot;
-      if (triadR.current) triadR.current.style.transform = rot;
+      const t = `translate(${gazeX.toFixed(2)}px, ${gazeY.toFixed(2)}px)`;
+      for (const el of [irisL.current, irisR.current]) el?.style.setProperty("transform", t);
+      const r = `rotate(${rotation.toFixed(1)}deg)`;
+      for (const el of [tomoeL.current, tomoeR.current]) el?.style.setProperty("transform", r);
 
-      const op = Math.max(0, Math.min(1, glowAmt)).toFixed(2);
-      if (irisGlowL.current) irisGlowL.current.style.opacity = op;
-      if (irisGlowR.current) irisGlowR.current.style.opacity = op;
       if (ambientGlow.current) {
-        ambientGlow.current.style.opacity = (0.15 + glowAmt * 0.68).toFixed(2);
+        ambientGlow.current.style.opacity = (0.12 + openness * 0.78).toFixed(2);
       }
     };
 
     if (reducedMotion) {
-      applyState(1, 0, 0.85);
+      applyState(1, 0, 0, 0);
       if (!readyFired.current) {
         readyFired.current = true;
         onSequenceReady?.();
@@ -72,73 +81,72 @@ export function OpeningEyes({
       return;
     }
 
-    // Start fully closed
-    applyState(0, -140, 0);
+    // Reset refs to a closed seam (in case the reduced flag flips at runtime).
+    for (const el of [upperL.current, upperR.current]) el?.setAttribute("d", closedUpper);
+    for (const el of [lowerL.current, lowerR.current]) el?.setAttribute("d", closedLower);
+    for (const el of [clipL.current, clipR.current]) el?.setAttribute("d", closedClip);
+    applyState(0, 0, 0, 0);
 
     const easeOutCubic = (x: number) => 1 - Math.pow(1 - x, 3);
     const easeInOut = (x: number) =>
       x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
 
-    const start = performance.now();
+    /** 1 -> closed -> 1 envelope; null when outside the blink window. */
+    const blinkEnvelope = (t: number, start: number, duration: number) => {
+      if (t < start || t >= start + duration) return null;
+      const p = (t - start) / duration;
+      return p < 0.42
+        ? 1 - easeInOut(p / 0.42)
+        : easeInOut((p - 0.42) / 0.58);
+    };
+
+    /** Openness at a point on the source-inspired timeline. */
+    const opennessAt = (t: number) => {
+      if (t < 260) return 0;
+      if (t < 1120) return easeOutCubic((t - 260) / 860);
+      for (const [start, duration] of [
+        [3220, 400],
+        [6040, 420],
+      ] as const) {
+        const b = blinkEnvelope(t, start, duration);
+        if (b !== null) return b;
+      }
+      if (t < 9000) return 1;
+
+      // Repeating after the intro: slow close -> rest -> reopen -> held gaze -> blink.
+      const c = (t - 9000) % 9000;
+      if (c < 1300) return 1 - easeInOut(c / 1300);
+      if (c < 2100) return 0;
+      if (c < 3000) return easeInOut((c - 2100) / 900);
+      const b = blinkEnvelope(c, 5200, 440);
+      return b === null ? 1 : b;
+    };
+
+    let elapsed = 0;
+    let last = performance.now();
     let rafId = 0;
 
-    const tick = () => {
-      const elapsed = performance.now() - start;
-
-      // Continuous calm timeline (ms):
-      // 0..380     : Closed eyes sit calmly in darkness
-      // 380..940   : Smooth synchronous opening revealing crimson iris
-      // 1160..1340 : First crisp natural blink
-      // 1760..1920 : Second subtle settle blink
-      // 1920+      : Calm luminous gaze with periodic soft fade-blink every 4.2s
-      let openness = 0;
-      let rot = -140;
-      let glow = 0.08;
-
-      if (elapsed < 380) {
-        openness = 0;
-        glow = 0.08 + (elapsed / 380) * 0.16;
-      } else if (elapsed < 940) {
-        const p = easeOutCubic((elapsed - 380) / 560);
-        openness = p;
-        rot = -140 + p * 140;
-        glow = 0.24 + p * 0.72;
-      } else if (elapsed >= 1160 && elapsed < 1340) {
-        const bp = (elapsed - 1160) / 180;
-        openness = bp < 0.45 ? 1 - easeInOut(bp / 0.45) : easeInOut((bp - 0.45) / 0.55);
-        rot = (elapsed - 940) * 0.015;
-        glow = 0.52 + openness * 0.46;
-      } else if (elapsed >= 1760 && elapsed < 1920) {
-        const bp = (elapsed - 1760) / 160;
-        openness = bp < 0.45 ? 1 - easeInOut(bp / 0.45) : easeInOut((bp - 0.45) / 0.55);
-        rot = 12 + (elapsed - 1340) * 0.01;
-        glow = 0.58 + openness * 0.38;
-      } else {
-        const cycle = (elapsed - 1920) % 4200;
-        const drift = (elapsed - 940) * 0.001;
-        rot = 14 + Math.sin(drift * 0.55) * 8 + drift * 6;
-        if (cycle >= 2900 && cycle < 3120) {
-          // Periodic natural blink keeping the landing eyes alive
-          const bp = (cycle - 2900) / 220;
-          openness = bp < 0.44 ? 1 - easeInOut(bp / 0.44) : easeInOut((bp - 0.44) / 0.56);
-          glow = 0.36 + openness * 0.62;
-        } else {
-          openness = 1;
-          glow = 0.86 + Math.sin(drift * 1.4) * 0.12;
-        }
+    const tick = (now: number) => {
+      if (document.visibilityState === "visible") {
+        elapsed += Math.min(now - last, 80);
       }
+      last = now;
 
-      if (elapsed >= 1600 && !readyFired.current) {
+      const t = elapsed;
+      const openness = opennessAt(t);
+      // Gentle, slow gaze drift (keeps the pair alive without looking erratic).
+      const gazeX = Math.sin(t / 2300) * 2.1 + Math.sin(t / 700 + 0.7) * 0.5;
+      const gazeY = Math.sin(t / 2900 + 1.4) * 1.15;
+      // Slow rotation of the three-blade iris pattern.
+      const rotation = (t / 100) % 360;
+
+      if (t >= 1120 && !readyFired.current) {
         readyFired.current = true;
         onSequenceReady?.();
       }
 
-      applyState(openness, rot, glow);
-      if (document.visibilityState !== "hidden") {
-        rafId = window.requestAnimationFrame(tick);
-      } else {
-        rafId = window.requestAnimationFrame(tick);
-      }
+      applyState(openness, gazeX, gazeY, rotation);
+      rafId = window.requestAnimationFrame(tick);
     };
 
     rafId = window.requestAnimationFrame(tick);
@@ -146,159 +154,151 @@ export function OpeningEyes({
   }, [reducedMotion, onSequenceReady]);
 
   return (
-    <div className="relative mx-auto flex w-[min(90vw,560px)] items-center justify-center gap-4 sm:gap-10">
-      {/* Subtle controlled crimson glow diffused behind both eyes */}
+    <div
+      aria-hidden="true"
+      className="relative mx-auto flex w-[min(84vw,580px)] items-center justify-center"
+    >
+      {/* Controlled crimson bloom behind the pair */}
       <div
         ref={ambientGlow}
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-10 -inset-y-12 rounded-full blur-3xl transition-opacity"
+        className="pointer-events-none absolute inset-x-8 -inset-y-10 rounded-full blur-3xl transition-opacity duration-700"
         style={{
           opacity: 0.15,
           background:
-            "radial-gradient(50% 50% at 50% 50%, rgba(181,18,43,0.45) 0%, rgba(61,16,25,0.28) 48%, rgba(7,7,9,0) 76%)",
+            "radial-gradient(50% 50% at 50% 50%, rgba(211,41,67,0.42) 0%, rgba(128,14,32,0.28) 46%, rgba(7,7,9,0) 76%)",
         }}
       />
 
-      {[0, 1].map((side) => {
-        const isRight = side === 1;
-        return (
-          <svg
-            key={side}
-            viewBox="0 0 220 96"
-            className="relative z-10 h-auto w-[46%] overflow-visible drop-shadow-[0_0_24px_rgba(181,18,43,0.32)]"
-            style={isRight ? { transform: "scaleX(-1)" } : undefined}
-            aria-hidden="true"
-          >
-            <defs>
-              <radialGradient id={`open-iris-${side}`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#D32943" stopOpacity="1" />
-                <stop offset="62%" stopColor="#B5122B" stopOpacity="1" />
-                <stop offset="88%" stopColor="#800E20" stopOpacity="1" />
-                <stop offset="100%" stopColor="#3D1019" stopOpacity="1" />
-              </radialGradient>
-              <radialGradient id={`open-sclera-${side}`} cx="50%" cy="54%" r="54%">
-                <stop offset="0%" stopColor="#3B2A2F" />
-                <stop offset="56%" stopColor="#1B1317" />
-                <stop offset="100%" stopColor="#070709" />
-              </radialGradient>
-              <clipPath id={`open-clip-${side}`}>
-                <path
-                  ref={isRight ? clipR : clipL}
-                  d="M 14 52 C 58 48, 154 45, 206 43 C 156 46, 62 48, 14 52 Z"
-                />
-              </clipPath>
-            </defs>
+      <svg
+        viewBox="0 0 640 150"
+        className="relative z-10 h-auto w-full overflow-visible drop-shadow-[0_0_28px_rgba(181,18,43,0.34)]"
+        fill="none"
+      >
+        <defs>
+          <radialGradient id="oe-iris" cx="47%" cy="44%" r="58%">
+            <stop offset="0%" stopColor="#F04A63" />
+            <stop offset="26%" stopColor="#D32943" />
+            <stop offset="58%" stopColor="#B5122B" />
+            <stop offset="82%" stopColor="#7A1020" />
+            <stop offset="100%" stopColor="#25080E" />
+          </radialGradient>
+          <linearGradient id="oe-sclera" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#CDC3C4" />
+            <stop offset="45%" stopColor="#EEE7E5" />
+            <stop offset="100%" stopColor="#7D6F73" />
+          </linearGradient>
+          <linearGradient id="oe-lid-shade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#070709" stopOpacity="0.72" />
+            <stop offset="55%" stopColor="#070709" stopOpacity="0" />
+          </linearGradient>
+          <radialGradient id="oe-cornea" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#070709" stopOpacity="0" />
+            <stop offset="72%" stopColor="#070709" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="#070709" stopOpacity="0.68" />
+          </radialGradient>
+          <clipPath id="oe-clip-l">
+            <path ref={clipL} d="M 10 72 C 66 72 218 70 290 62 C 224 74 68 72 10 72 Z" />
+          </clipPath>
+          <clipPath id="oe-clip-r">
+            <path ref={clipR} d="M 10 72 C 66 72 218 70 290 62 C 224 74 68 72 10 72 Z" />
+          </clipPath>
+        </defs>
 
-            {/* Clipped eye interior */}
-            <g clipPath={`url(#open-clip-${side})`}>
-              {/* Dark obsidian-burgundy sclera */}
-              <rect x="0" y="0" width="220" height="96" fill={`url(#open-sclera-${side})`} />
+        {[0, 1].map((side) => {
+          const isRight = side === 1;
+          const clipId = isRight ? "oe-clip-r" : "oe-clip-l";
+          const irisRef = isRight ? irisR : irisL;
+          const tomoeRef = isRight ? tomoeR : tomoeL;
+          return (
+            <g
+              key={side}
+              transform={isRight ? "translate(630 10) scale(-1 1)" : "translate(10 10)"}
+            >
+              <g clipPath={`url(#${clipId})`}>
+                {/* Sclera — soft ivory gradated to a deeper rim for a cinematic finish */}
+                <rect x="0" y="0" width="300" height="132" fill="url(#oe-sclera)" />
+                <rect x="0" y="0" width="300" height="82" fill="url(#oe-lid-shade)" />
 
-              {/* Soft internal iris glow halo */}
-              <circle
-                ref={isRight ? irisGlowR : irisGlowL}
-                cx="112"
-                cy="48"
-                r="42"
-                fill="rgba(181,18,43,0.28)"
-              />
+                {/* Iris + tomoe pattern, shifted together for the subtle gaze drift */}
+                <g ref={irisRef} style={{ transformOrigin: "150px 66px" }}>
+                  <circle cx="150" cy="66" r="44" fill="#16080c" />
+                  <circle cx="150" cy="66" r="43" fill="url(#oe-iris)" stroke="#090608" strokeWidth="3" />
+                  <circle
+                    cx="150"
+                    cy="66"
+                    r="35"
+                    stroke="#070709"
+                    strokeOpacity="0.55"
+                    strokeWidth="1.6"
+                  />
+                  <circle
+                    cx="150"
+                    cy="66"
+                    r="28"
+                    stroke="#D32943"
+                    strokeOpacity="0.28"
+                    strokeWidth="1"
+                    strokeDasharray="5 4"
+                  />
 
-              {/* Crimson Iris */}
-              <circle
-                cx="112"
-                cy="48"
-                r="31"
-                fill={`url(#open-iris-${side})`}
-                stroke="#070709"
-                strokeWidth="2.4"
-              />
-              <circle
-                cx="112"
-                cy="48"
-                r="26"
-                fill="none"
-                stroke="#070709"
-                strokeOpacity="0.55"
-                strokeWidth="1.2"
-              />
-              <circle
-                cx="112"
-                cy="48"
-                r="21"
-                fill="none"
-                stroke="#D32943"
-                strokeOpacity="0.38"
-                strokeWidth="0.9"
-                strokeDasharray="6 4"
-              />
+                  {/* Original three-blade pattern rotating slowly around the pupil */}
+                  <g
+                    ref={tomoeRef}
+                    style={{ transformOrigin: "150px 66px" }}
+                  >
+                    {[0, 120, 240].map((deg) => (
+                      <g key={deg} transform={`rotate(${deg} 150 66)`}>
+                        <circle cx="150" cy="31" r="7.6" fill="#070709" fillOpacity="0.96" />
+                        <path
+                          d="M 155.5 26 C 168 33 165 49 151.5 53 C 158 43 153 33 146 29.5 Z"
+                          fill="#070709"
+                          fillOpacity="0.96"
+                        />
+                      </g>
+                    ))}
+                  </g>
 
-              {/* Original Mangekyo-inspired geometric triad iris (slimmed for vivid red visibility) */}
-              <g
-                ref={isRight ? triadR : triadL}
-                style={{ transformOrigin: "112px 48px" }}
-              >
-                {[0, 120, 240].map((deg) => (
+                  {/* Pupil + subtle inner ember */}
+                  <circle cx="150" cy="66" r="9.2" fill="#070709" />
+                  <circle cx="150" cy="66" r="3" fill="#D32943" fillOpacity="0.72" />
+
+                  {/* Moonlight cornea reflections */}
                   <path
-                    key={deg}
-                    d="M 112 20 C 122 28, 122 40, 112 43 C 106 36, 106 27, 112 20 Z"
-                    fill="#070709"
-                    stroke="#3D1019"
-                    strokeWidth="0.6"
-                    transform={`rotate(${deg} 112 48)`}
+                    d="M 122 46 A 32 32 0 0 1 148 34"
+                    stroke="#F0ECEB"
+                    strokeOpacity="0.7"
+                    strokeWidth="2"
+                    strokeLinecap="round"
                   />
-                ))}
-                {[60, 180, 300].map((deg) => (
-                  <line
-                    key={deg}
-                    x1="112"
-                    y1="22"
-                    x2="112"
-                    y2="34"
-                    stroke="#EAE5E6"
-                    strokeOpacity="0.32"
-                    strokeWidth="0.9"
-                    transform={`rotate(${deg} 112 48)`}
-                  />
-                ))}
+                  <circle cx="166" cy="48" r="3.3" fill="#F0ECEB" fillOpacity="0.9" />
+                  <circle cx="134" cy="83" r="1.5" fill="#D8D2D3" fillOpacity="0.4" />
+                </g>
+
+                {/* Cornea vignette keeps the eye interior from feeling flat */}
+                <rect x="0" y="0" width="300" height="132" fill="url(#oe-cornea)" />
               </g>
 
-              {/* Pupil + Moonlight silver cornea specular reflections */}
-              <circle cx="112" cy="48" r="6.8" fill="#070709" />
-              <circle cx="112" cy="48" r="2.2" fill="#D32943" fillOpacity="0.72" />
+              {/* Sculpted upper / lower eyelid seams */}
               <path
-                d="M 97 36 A 18 18 0 0 1 116 28"
-                stroke="#D8D2D3"
-                strokeOpacity="0.65"
-                strokeWidth="1.6"
+                ref={isRight ? lowerR : lowerL}
+                d="M 10 72 C 68 72 224 74 290 62"
+                stroke="#B3A7A9"
+                strokeOpacity="0.34"
+                strokeWidth="1.4"
                 strokeLinecap="round"
-                fill="none"
               />
-              <circle cx="123" cy="36" r="3.2" fill="#EAE5E6" fillOpacity="0.86" />
-              <circle cx="101" cy="58" r="1.4" fill="#D8D2D3" fillOpacity="0.45" />
+              <path
+                ref={isRight ? upperR : upperL}
+                d="M 10 72 C 66 72 218 70 290 62"
+                stroke="#F0ECEB"
+                strokeOpacity="0.86"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+              />
             </g>
-
-            {/* Crisp upper & lower sculpted eyelids */}
-            <path
-              ref={isRight ? lowerR : lowerL}
-              d="M 14 52 C 62 48, 156 46, 206 43"
-              stroke="#ABA3A9"
-              strokeOpacity="0.42"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <path
-              ref={isRight ? upperR : upperL}
-              d="M 14 52 C 58 48, 154 45, 206 43"
-              stroke="#EAE5E6"
-              strokeOpacity="0.92"
-              strokeWidth="3.2"
-              strokeLinecap="round"
-              fill="none"
-            />
-          </svg>
-        );
-      })}
+          );
+        })}
+      </svg>
     </div>
   );
 }
