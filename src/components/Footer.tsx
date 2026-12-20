@@ -320,7 +320,7 @@ export function Footer() {
 
           <div className="flex flex-col justify-end font-mono text-xs text-[#ABA3A9] sm:col-span-3 sm:text-right">
             <p>{profile.location}</p>
-            <p className="mt-1">
+            <p className="mt-1" suppressHydrationWarning>
               © {new Date().getFullYear()} {profile.fullName}
             </p>
           </div>

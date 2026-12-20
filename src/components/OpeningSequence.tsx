@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useReducedMotionPref } from "@/hooks/useMedia";
 import { useScrollLock } from "@/hooks/smoothScroll";
@@ -34,6 +34,15 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
   const [stage, setStage] = useState(reduced ? 6 : 1);
   const [introFlash, setIntroFlash] = useState(!reduced);
   const [exiting, setExiting] = useState(false);
+  const exitTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (exitTimerRef.current !== null) {
+        window.clearTimeout(exitTimerRef.current);
+      }
+    };
+  }, []);
 
   const triggerExit = useCallback(() => {
     if (reduced) {
@@ -42,16 +51,19 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
     }
     if (exiting) return;
     setExiting(true);
-    window.setTimeout(() => onDone(), EXIT_MS);
+    exitTimerRef.current = window.setTimeout(() => {
+      exitTimerRef.current = null;
+      onDone();
+    }, EXIT_MS);
   }, [onDone, reduced, exiting]);
 
   useEffect(() => {
     if (reduced) return;
-    window.setTimeout(() => {
-      setStage(1);
-      setIntroFlash(true);
-    }, 0);
     const timers: number[] = [
+      window.setTimeout(() => {
+        setStage(1);
+        setIntroFlash(true);
+      }, 0),
       window.setTimeout(() => setIntroFlash(false), FLASH_MS),
       window.setTimeout(() => setStage(2), 240),
       window.setTimeout(() => setStage(3), 620),
