@@ -68,6 +68,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: "https://pritamhere.tech",
+    siteName: profile.fullName,
     title: `${profile.fullName} — ${profile.brandStatement}`,
     description: profile.supportingStatement,
     images: [
