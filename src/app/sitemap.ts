@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 import { publishedBlogPosts } from "@/data/blog";
 
-const BASE_URL = "https://urochithi.me";
+const BASE_URL = "https://pritamhere.tech";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [

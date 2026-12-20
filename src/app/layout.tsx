@@ -45,7 +45,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://urochithi.me"),
+  metadataBase: new URL("https://pritamhere.tech"),
   alternates: {
     canonical: "/",
   },
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     "Explainable AI",
     "Machine Learning",
     "Portfolio",
-    "Urochithi.me",
+    "pritamhere.tech",
   ],
   authors: [{ name: profile.fullName }],
   openGraph: {
@@ -92,7 +92,7 @@ const personJsonLd = {
   "@type": "Person",
   name: profile.fullName,
   jobTitle: profile.title,
-  url: "https://urochithi.me",
+  url: "https://pritamhere.tech",
   email: "mailto:pritamdebabrata@gmail.com",
   alumniOf: {
     "@type": "CollegeOrUniversity",

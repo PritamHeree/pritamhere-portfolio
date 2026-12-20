@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://urochithi.me/sitemap.xml",
+    sitemap: "https://pritamhere.tech/sitemap.xml",
   };
 }
