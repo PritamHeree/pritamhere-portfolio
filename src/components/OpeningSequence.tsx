@@ -146,7 +146,7 @@ export function OpeningSequence({ onDone }: { onDone: () => void }) {
         >
           <p>Department of Computer Science and Engineering</p>
           <p className="text-[#C3BABB]">American International University-Bangladesh (AIUB)</p>
-          <p className="pt-1 text-[#8F858B]">Dhaka, Bangladesh</p>
+          <p className="pt-1 text-[#8F858B]">CSE, AIUB</p>
         </motion.div>
 
         <motion.div

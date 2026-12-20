@@ -503,7 +503,7 @@ export const introSlides = [
     title: "DEBABRATA PRITAM",
     lines: [
       "American International University-Bangladesh (AIUB)",
-      "Computer Science and Engineering · Dhaka, Bangladesh.",
+      "Computer Science and Engineering · CSE, AIUB.",
     ],
     chips: ["Aspiring AI & ML Engineer", "Full-Stack Developer"],
   },

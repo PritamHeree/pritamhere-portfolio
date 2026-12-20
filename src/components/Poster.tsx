@@ -105,7 +105,7 @@ export function PosterBackdrop({
   palette,
   imageSrc,
   imageAlt = "",
-  imageClassName = "object-cover opacity-80 saturate-[0.72] contrast-[1.06]",
+  imageClassName = "object-contain opacity-80 saturate-[0.72] contrast-[1.06]",
   children,
 }: {
   palette: PosterPalette;

@@ -106,7 +106,7 @@ export function ProfileImage({
                   isNeutral ? "text-[#4A3A42]" : "text-[#D8D2D3]"
                 }`}
               >
-                Dhaka, BD
+                CSE, AIUB
               </span>
             </figcaption>
           ) : null}

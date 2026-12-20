@@ -220,7 +220,7 @@ export function Navbar() {
                   <span className="h-1.5 w-1.5 rounded-full bg-[#800E20]" />
                   <span>{profile.availability.status}</span>
                 </span>
-                <span className="text-[#ABA3A9]">Dhaka, BD</span>
+                <span className="text-[#ABA3A9]">CSE, AIUB</span>
               </div>
 
               {navItems.map((item, idx) => {

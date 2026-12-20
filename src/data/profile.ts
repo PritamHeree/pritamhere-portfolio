@@ -16,10 +16,7 @@ export const profile = {
   degree: "Computer Science and Engineering",
   academicPeriod: "Ongoing Undergraduate",
 
-  heroIntroLines: [
-    "PORTFOLIO",
-    "DHAKA, BANGLADESH",
-  ],
+  heroIntroLines: ["PORTFOLIO"],
   brandStatement: "CALM IN CHAOS",
   supportingStatement:
     "A quiet mind. A steady smile. An unstoppable spirit.",

@@ -50,7 +50,7 @@ interface HeroProps {
 const FLOATING_CHIPS = [
   {
     text: "AIUB · B.Sc. CSE",
-    sub: "Dhaka, Bangladesh",
+    sub: "CSE, AIUB",
     pos: "-top-2 right-2",
     depth: 14,
   },
@@ -382,7 +382,7 @@ export function Hero({
 
               <div className="mt-6 flex items-center justify-between border-t border-[#111014]/15 pt-4 font-mono text-xs text-[#4A3A42]">
                 <span>— Debabrata Pritam</span>
-                <span>Dhaka, Bangladesh</span>
+                <span>CSE, AIUB</span>
               </div>
             </motion.div>
           </motion.div>
