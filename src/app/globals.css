@@ -287,6 +287,22 @@ body {
   animation-play-state: paused !important;
 }
 
+@media (max-width: 767px) {
+  .lw-drift,
+  .lw-cloud,
+  .lw-cloud-reverse,
+  .lw-halo,
+  .lw-seal,
+  .lw-ember {
+    will-change: auto;
+  }
+
+  .lw-halo,
+  .lw-seal {
+    mix-blend-mode: normal;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lw-drift,
   .lw-cloud,

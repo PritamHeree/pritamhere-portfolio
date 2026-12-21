@@ -68,7 +68,8 @@ export function BackgroundEffects() {
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const mobile = width < 768;
+      const dpr = mobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       canvas.style.width = `${width}px`;
@@ -209,7 +210,7 @@ export function BackgroundEffects() {
     >
       {/* Upper Calm Blue-Grey Atmosphere (Balanced & subtle per route mood) */}
       <div
-        className={`absolute -top-52 left-1/2 h-[540px] w-[1100px] -translate-x-1/2 rounded-full blur-3xl transition-opacity duration-700 ${
+        className={`absolute -top-52 left-1/2 h-[540px] w-[1100px] -translate-x-1/2 rounded-full transition-opacity duration-700 ${
           isContact ? "opacity-30" : isAbout ? "opacity-40" : "opacity-35"
         }`}
         style={{
@@ -219,14 +220,14 @@ export function BackgroundEffects() {
         }}
       />
       <div
-        className="absolute top-[38%] -left-44 h-[420px] w-[420px] rounded-full opacity-22 blur-3xl"
+        className="absolute top-[38%] -left-44 h-[420px] w-[420px] rounded-full opacity-22"
         style={{
           background:
             "radial-gradient(circle, rgba(128,14,32, 0.24) 0%, transparent 70%)",
         }}
       />
       <div
-        className={`absolute -bottom-52 right-[-120px] h-[460px] w-[640px] rounded-full blur-3xl transition-opacity duration-700 ${
+        className={`absolute -bottom-52 right-[-120px] h-[460px] w-[640px] rounded-full transition-opacity duration-700 ${
           isContact ? "opacity-42" : "opacity-24"
         }`}
         style={{

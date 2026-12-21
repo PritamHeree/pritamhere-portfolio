@@ -215,14 +215,14 @@ export function OpeningLiveWallpaper({
       {!reduced && !failed ? (
         <>
           <div
-            className="lw-cloud absolute -left-1/4 top-[28%] h-[70%] w-[150%] opacity-[0.42] blur-3xl"
+            className="lw-cloud absolute -left-1/4 top-[28%] h-[70%] w-[150%] opacity-[0.42]"
             style={{
               background:
                 "radial-gradient(42% 46% at 34% 54%, rgba(61,16,25,0.72) 0%, rgba(61,16,25,0) 72%), radial-gradient(40% 34% at 70% 48%, rgba(128,14,32,0.3) 0%, rgba(128,14,32,0) 72%)",
             }}
           />
           <div
-            className="lw-cloud-reverse absolute -right-1/4 bottom-[6%] h-[62%] w-[140%] opacity-[0.34] blur-3xl"
+            className="lw-cloud-reverse absolute -right-1/4 bottom-[6%] h-[62%] w-[140%] opacity-[0.34]"
             style={{
               background:
                 "radial-gradient(46% 46% at 62% 52%, rgba(93,22,21,0.5) 0%, rgba(93,22,21,0) 72%), radial-gradient(32% 30% at 28% 46%, rgba(181,18,43,0.2) 0%, rgba(181,18,43,0) 74%)",

@@ -45,7 +45,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const lockCountRef = useRef(0);
 
   useEffect(() => {
-    if (reduced) {
+    if (reduced || window.matchMedia("(pointer: coarse)").matches) {
       lenisRef.current = null;
       return;
     }

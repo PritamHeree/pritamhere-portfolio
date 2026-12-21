@@ -161,7 +161,7 @@ export function OpeningEyes({
       {/* Controlled crimson bloom behind the pair */}
       <div
         ref={ambientGlow}
-        className="pointer-events-none absolute inset-x-8 -inset-y-10 rounded-full blur-3xl transition-opacity duration-700"
+        className="pointer-events-none absolute inset-x-8 -inset-y-10 rounded-full transition-opacity duration-700"
         style={{
           opacity: 0.15,
           background:

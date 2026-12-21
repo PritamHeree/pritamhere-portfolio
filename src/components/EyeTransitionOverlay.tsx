@@ -158,11 +158,11 @@ export function EyeTransitionOverlay({
           y: "-50%",
           background:
             "radial-gradient(circle at 50% 46%, #E53A53 0%, #B5122B 28%, #800E20 52%, #3D1019 76%, #1A0A0F 100%)",
-          boxShadow: "0 0 120px rgba(181,18,43,0.55), inset 0 0 80px rgba(7,7,9,0.5)",
+          boxShadow: "0 0 48px rgba(181,18,43,0.45)",
         }}
         initial={{ scale: 0.16, opacity: 0 }}
         animate={{
-          scale: [0.16, 0.16, 0.94, 1.06, 14],
+          scale: [0.16, 0.16, 0.94, 1.06, 8],
           opacity: [0, 0, 0.95, 1, 1],
         }}
         transition={{
@@ -197,7 +197,7 @@ export function EyeTransitionOverlay({
           className="pointer-events-none absolute top-1/2 left-1/2 aspect-square rounded-full border border-[#D32943]"
           style={{ width: "min(56vmin,340px)", x: "-50%", y: "-50%" }}
           initial={{ scale: 0.2, opacity: 0 }}
-          animate={{ scale: [0.2, 1.1, 6 + i * 2.2], opacity: [0, 0.38, 0] }}
+          animate={{ scale: [0.2, 1.1, 4.5 + i * 1.2], opacity: [0, 0.38, 0] }}
           transition={{
             duration,
             times: [0, 0.42, 1],
